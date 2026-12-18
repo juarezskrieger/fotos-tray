@@ -1,0 +1,46 @@
+modular|XCS2-W0120|Mass m kg 3
+modular|XCS2-W0120|Mass m kg 5.8
+modular|XCS2-W0120|Mass m kg 4.2
+modular|XCS2-W0120|Mass m kg 6.85
+modular|XCS2-W0120|Mass m kg 10.3
+modular|XCS2-W0120|Mass m kg 17
+modular|XCS2-W0120|Mass m kg 27 28
+modular|XCS2-W0120|Mass m kg 5.7
+modular|XCS2-W0120|Mass m kg 2.8
+modular|XCS2-W0120|Mass m kg 4.25
+modular|XCS2-W0120|Mass m kg 3.13
+modular|XCS2-W0120|Mass m kg 6.2
+modular|XCS2-W0120|Mass m kg 11
+modular|XCS2-W0120|Mass m kg 18.9
+modular|XCS2-W0120|Mass m kg 15
+modular|XCS2-W0120|Mass m kg 3.3
+modular|XCS2-W0120|Mass m kg 4.2
+modular|XCS2-W0120|Mass m kg 6.7
+modular|XCS2-W0120|Mass m kg 5
+modular|XCS2-W0120|Mass m kg 5.8
+modular|XCS2-W0120|Mass m kg 16
+modular|XCS2-W0120|Mass m kg 20
+modular|XCS2-W0120|Mass m kg 27
+modular|XCS2-W0120|Mass m kg 6.2
+modular|XCS2-W0120|Mass m kg 16
+modular|XCS2-W0120|Mass m kg 34.5
+modular|XCS2-W0120|Mass m kg 4.25 6.2 18.9
+modular|XCS2-W0120 HNL01.1E-0600-N0032|Mass m kg 4 XNF1-1A: 4.2
+modular|XCS2-W0120 HNL01.1E-0600-N0032|Mass m kg 11 15 27 53
+modular|XCS2-W0120 HNL01.1E-0600-N0032|Mains choke Dimensions [mm] Weight [kg]
+modular|XCS2-W0120 HNL01.1E-0600-N0032|Mass m kg 25 40 57 80
+modular|XCS2-W0120 HNL01.1E-0600-N0032|Mass m kg 3 3.9 7
+hnf||Mass m kg 12 14 17 19 30 33
+hnf||Mass m kg 10 11.5 17 18 16 19.5
+hnf|ROW|HNL01.1E-0100-N0220-A-480 120 1.5
+hnf|HNL01.2E-0400-N0051 HNL01.2E-0240-N0106 HNL01.1E-0100-N0220|Mains choke Dimensions [mm] Weight [kg]
+hnf|ROW|HNL01.2R-0540-C0094-A-480 70 2.5 6 … 12 0.4 … 0.8
+gte|GTE060 GTE080 GTE120 GTE160 GTE040|Mass m kg 0.35 0.35 0.35 0.35 0.35 0.45 0.45 0.45
+gte|GTE080 GTE120 GTE160 GTE040 GTE060|Mass m kg 0.9 0.9 0.9 0.9 0.9 1.1 1.1 1.1
+gte|GTE120 GTE160 GTE040 GTE060 GTE080|Mass m kg 2.1 2.1 2.1 2.1 2.1 2.6 2.6 2.6
+gte|GTE160 GTE040 GTE060 GTE080 GTE120|Mass m kg 6 6 6 6 6 8 8 8
+gte|GTE040 GTE060 GTE080 GTE120 GTE160|Mass m kg 18 18 18 18 22 22 22
+gte|ROW|GTE040 26 M4-12.9 5.3
+gte|ROW|GTE060 40 M5-12.9 10.4
+pr4||Weight 4.6 kg
+pr4||Weight Approx. 8.7 kg Approx. 11.1 kg
