@@ -1,0 +1,31 @@
+https://www.boschrexroth.com/media/22759e32-ac0c-4694-ac5f-c0b335390d8c
+['IndraControl PR31 and VR31 Control cabinet PC and panel PC']
+--- 675
+                                        RS-232, electrically isolated (optional)
+COM interface type                      RS-232
+Host interface                          USB2.0
+Plug-in connector                       2x D-Sub 9-pin, male.
+Insulation protection                   2,000 V DC
+ESD protection                          15 KV
+EFT protection                          2,500 V
+Surge protection                        1,000 V DC
+
+Tab. 7-4: Technical data of the RS-232, electrically isolated
+
+7.2 Panel PC
+                  VR3110             VR3112           VR3115           VR3121
+Display           257 mm TFT (10.1") 307 mm TFT (12") 396 mm TFT (15") 546 mm TFT (21")
+                  1280 × 800 pixels     1280 × 800 pixels 1366 × 768 pixels 1920 × 1080
+                  16.2 million colors   16.2 million colors 16.2 million colors pixels
+                                                                                   16.7 million colors
+
+
+Bosch Rexroth AG R911397433_Edition 02
+IndraControl PR31 and VR31 Control                                                        11/53
+cabinet PC and panel PC                                                               Standards
+
+
+
+Weight           Approx. 4.1 kg        Approx. 5.1 kg     Approx. 7.0 kg       Approx. 9.4 kg
+Operation        Projected capacitive 10-point multitouch
+Surface of the   Chemically strengthened front glass

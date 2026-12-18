@@ -1,0 +1,320 @@
+https://www.boschrexroth.com/media/efc84d1f-cc6f-4b37-b0e8-e0b5af41d80f
+['ctrlX DRIVE Drive Controllers, Supply Units (Translation of the Original Operating Instructions)']
+--- 3003
+
+
+            7               Technical data
+            7.1             Drive controllers
+            7.1.1           XCS
+ Table 21: UL ratings and dimensions (XCS*-W0010 … W0180)
+ Description                                   XCS*- XCS*- XCS*- XCS*- XCS*- XCS*- XCS*- XCS*- XCS*-
+                            Symbol     Unit
+                                               W0010 W0023 W0054 W0070 W0090 W0100 W0120 W0150 W0180
+ Listing according to UL
+                                                                UL 61800-5-1                 tbd                UL 61800-5-1
+ standard
+ Listing according to CSA
+
+
+
+
+                                                                                                                                                Technical data
+                                                           C22.2 No. 274-17                  tbd           C22.2 No. 274-17
+ standard
+ UL files                                                         E134201                    tbd       E134201               E328841
+ Pollution degree                                                                            2
+ Ambient temperature
+                             Tamax      °C                                                   40
+ range with nominal data
+ Mass                         m         kg                3                    5.8          6.85         10.3                   17
+ Device height1)               H       mm                                            309                                      340.5
+ Device depth2)                T       mm                                                   196.5
+--- 3088
+Output current                                AC 3.3      AC 7.7   AC 27     AC 35     AC 45      AC 67   AC 71    AC 100 AC 120
+                             Iout      A
+                                              DC 3.8     DC 3.8 DC 29.4 DC 38.2 DC 49             DC 87   DC 87    DC 118 DC 133
+Maximum allowed DC
+                             Pout      kW              7.99        31.8      41.2       53         67.5    90       88.3     106
+bus power (ULN AC 400V)
+Output frequency
+                             fout      Hz                                            0 … 1600
+range12)
+
+
+
+Table 22: UL ratings and dimensions (XCS*-W0210 … W0375)
+Description                Symbol     Unit    XCS*-W0210       XCS*-W0250       XCS*-W0280           XCS*-W0330        XCS*-W0375
+Listing according to UL
+                                                                                    UL 61800-5-1
+standard
+Listing according to CSA
+                                                                               C22.2 No. 274-17
+standard
+UL files                                                           E134201                                      E328841
+Pollution degree                                                                         2
+Ambient temperature
+                            Tamax      °C                                               40
+range with nominal data
+Mass                         m         kg                            27                                           28
+Device height1)               H       mm                                               340.5
+Device depth2)                T       mm                                               196.5
+--- 3223
+                            the touch guard plates there is a distance of 3 mm (2 × 1.5 mm)
+                       H    Device height
+                       dtop Distance top
+                       dbot Distance bottom
+                       dhor Distance horizontal
+
+
+
+
+Bosch Rexroth AG                                                                    R911392532, Edition 03
+                                                                                                       ctrlX DRIVE      75 / 278
+                                                                                                  Drive controllers
+
+
+
+            7.1.2          XCD
+ Table 23: UL ratings and dimensions (XCD)
+ Designation                             Symbol     Unit                                XCD*-W2323
+ Listing according to UL standard                                                      UL 61800-5-1
+ Listing according to CSA standard                                                    C22.2 No. 274-17
+ UL files                                                                                E134201
+ Pollution degree                                                                            2
+ Ambient temperature range with
+                                          Tamax      °C                                     40
+ nominal data
+ Mass                                      m         kg                                     5.7
+
+
+--- 3343
+
+Bosch Rexroth AG                                                                    R911392532, Edition 03
+                                                                                                           ctrlX DRIVE     77 / 278
+                                                                                                      Drive controllers
+
+
+
+            7.1.3          XMS
+            XMS*-W…
+ Table 24: UL ratings and dimensions (XMS*-W0006 … 0036)
+ Designation                                                    XMS*-     XMS*-        XMS*-          XMS*-    XMS*-      XMS*-
+                                         Symbol     Unit
+                                                                W0006     W0010        W0016          W0023    W0030      W0036
+ Listing according to UL standard                                                        UL 61800-5-1
+ Listing according to CSA standard                                                     C22.2 No. 274-17
+ UL files                                                                                  E134201
+ Pollution degree                                                                               2
+ Ambient temperature range with
+
+
+
+
+                                                                                                                                      Technical data
+                                          Tamax      °C                                         40
+ nominal data
+ Mass                                      m         kg                                         2.8
+ Device height1)                            H       mm                                          309
+ Device depth2)                             T       mm                                      196.5
+--- 3405
+                           8) See information on "Rated power consumption control voltage input at UN3"
+                           9) Mains input L1, L2, L3; For use on a solidly grounded wye source only.
+                           10) Copper wire; PVC-insulation (conductor temperature 75 °C; Ta ≤ 40 °C) in
+                           accordance with NFPA 79 chapter 12 and UL 508A chapter 28
+                           11) Depending on switching frequency which was set in parameter P‑0‑0001
+
+
+
+R911392532, Edition 03                                                                                          Bosch Rexroth AG
+78 / 278   ctrlX DRIVE
+           Drive controllers
+
+
+
+Table 25: UL ratings and dimensions (XMS*-W0054 … 0120)
+Description                        Symbol     Unit    XMS*-W0054 XMS*-W0070 XMS*-W0090 XMS*-W0100 XMS*-W0120
+Listing according to UL standard                                                  UL 61800-5-1
+Listing according to CSA
+                                                                                 C22.2 No. 274-17
+standard
+UL files                                                                            E134201
+Pollution degree                                                                        2
+Ambient temperature range with
+                                    Tamax      °C                                      40
+nominal data
+Mass                                 m         kg                       4.25                                6.2
+Device height1)                       H       mm                                       309
+Device depth2)                        T       mm                                      196.5
+--- 3477
+                                                                                                            ctrlX DRIVE           79 / 278
+                                                                                                       Drive controllers
+
+
+
+ Table 26: UL ratings and dimensions (XMS*-W0150 … 0375)
+ Description                                        XMS*-             XMS*-    XMS*-      XMS*-        XMS*-     XMS*-          XMS*-
+                                 Symbol     Unit
+                                                    W0150             W0180    W0210      W0250        W0280     W0330          W0375
+ Listing according to UL
+                                                                                         UL 61800-5-1
+ standard
+ Listing according to CSA
+                                                                                    C22.2 No. 274-17
+ standard
+ UL files                                                    E328841                      E134201                    E328841
+ Pollution degree                                                                             2
+ Ambient temperature range
+                                  Tamax      °C                                               40
+ with nominal data
+
+
+
+
+                                                                                                                                             Technical data
+ Mass                              m         kg                 11                                        18.9
+ Device height1)                    H       mm                                              340.5
+ Device depth2)                     T       mm                                              196.5
+--- 3566
+                            the touch guard plates there is a distance of 3 mm (2 × 1.5 mm)
+                       H    Device height
+                       dtop Distance top
+                       dbot Distance bottom
+                       dhor Distance horizontal
+
+
+
+
+Bosch Rexroth AG                                                                    R911392532, Edition 03
+                                                                                                   ctrlX DRIVE       81 / 278
+                                                                                              Drive controllers
+
+
+
+          XMS*-C…
+ Table 27: UL ratings and dimensions (XMS*-C0210 … 0280)
+ Description                          Symbol     Unit        XMS*-C0210              XMS*-C0250          XMS*-C0280
+ Listing according to UL standard                                                   UL 61800-5-1
+ Listing according to CSA standard                                                 C22.2 No. 274-17
+ UL files                                                                             E134201
+ Pollution degree                                                                         2
+ Ambient temperature range with
+                                       Tamax      °C                                     40
+ nominal data
+ Mass                                   m         kg                                     15
+
+
+--- 3671
+                                                                                                            Drive controllers
+
+
+
+            7.1.4          XMD
+ Table 28: UL ratings and dimensions (XMD)
+ Description                                  XMD*-      XMD*-          XMD*-      XMD*-          XMD*-          XMD*-      XMD*-       XMD*-
+                           Symbol     Unit
+                                              W0606      W1010          W1616      W2323          W3030          W3636      W5454       W7070
+ Listing according to UL
+                                                           UL 61800-5-1                                     tbd               UL 61800-5-1
+ standard
+ Listing according to
+                                                         C22.2 No. 274-17                                   tbd             C22.2 No. 274-17
+ CSA standard
+ UL files                                                    E134201                                        tbd                 E134201
+ Pollution degree                                                                             2
+ Ambient temperature
+
+
+
+
+                                                                                                                                                        Technical data
+ range with nominal         Tamax      °C                                                    40
+ data
+ Mass                        m         kg                          3.3                                      4.2                       6.7
+ Device height1)              H       mm                                                     309
+ Device depth2)               T       mm                                                    196.5
+--- 3773
+                            the touch guard plates there is a distance of 3 mm (2 × 1.5 mm)
+                       H    Device height
+                       dtop Distance top
+                       dbot Distance bottom
+                       dhor Distance horizontal
+
+
+
+
+Bosch Rexroth AG                                                                    R911392532, Edition 03
+                                                                                                        ctrlX DRIVE        85 / 278
+                                                                                                   Drive controllers
+
+
+
+            7.1.5          XMQ
+ Table 29: UL ratings and dimensions (XMQ)
+ Designation                             Symbol     Unit              XMQ*-WQ001                          XMQ*-WQ002
+ Listing according to UL standard                                                       UL 61800-5-1
+ Listing according to CSA standard                                                     C22.2 No. 274-17
+ UL files                                                                                 E134201
+ Pollution degree                                                                             2
+ Ambient temperature range with
+                                          Tamax      °C                                      40
+ nominal data
+ Mass                                      m         kg                    10                                  15
+
+
+--- 3883
+
+
+
+Bosch Rexroth AG                                                                    R911392532, Edition 03
+                                                                                                        ctrlX DRIVE         87 / 278
+                                                                                                       Supply units
+
+
+
+            7.2            Supply units
+            7.2.1          XVR
+ Table 30: UL ratings and dimensions (XVR)
+ Description                             Symbol     Unit    XVR*-W0019       XVR*-W0048          XVR*-W0072      XVR*-W0100
+ Listing according to UL standard                                   tbd                          UL 61800-5-1
+ Listing according to CSA standard                                  tbd                      C22.2 No. 274-17
+ UL files                                                           tbd                             E328841
+ Pollution degree                                                                            2
+ Ambient temperature range with
+                                          Tamax      °C                                      40
+ nominal data
+
+
+
+
+                                                                                                                                       Technical data
+ Mass                                      m         kg             5.8           16                 20               27
+ Device height1)                            H       mm              309                              340.5
+ Device depth2)                             T       mm                                      196.5
+--- 3988
+
+                      Table 31: Assignment supply unit « mains connection module
+                           Supply unit     XVR*-W0019      XVR*-W0048      XVR*-W0072       XVR*-W0100
+                          Mains connec-   XLI1-1R-W0019   XLI1-1R-W0048   XLI1-1R-W0072    XLI1-1R-W0100
+                           tion module
+
+
+
+
+Bosch Rexroth AG                                                                        R911392532, Edition 03
+                                                                                                         ctrlX DRIVE          89 / 278
+                                                                                                        Supply units
+
+
+
+            7.2.2          XVE
+ Table 32: UL ratings and dimensions (XVE)
+ Description                             Symbol     Unit          XVE*-W0030             XVE*-W0075               XVE*-W0125
+ Listing according to UL standard                                        tbd                         UL 61800-5-1
+ Listing according to CSA standard                                       tbd                        C22.2 No. 274-17
+ UL files                                                                tbd                            E328841
+ Pollution degree                                                                             2
+ Ambient temperature range with
+                                          Tamax      °C                                       40
+ nominal data
+ Mass                                      m         kg                  6.2                  16                       34.5
+

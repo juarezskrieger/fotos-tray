@@ -1,0 +1,60 @@
+https://www.boschrexroth.com/media/d413a385-14c0-444b-84d3-bfaf0a8af0b6
+['ctrlX DRIVE Parameters of Runtime AXS-V-03RS']
+--- 19082
+
+
+
+
+                                                                                    R911409808_Edition 04 Bosch Rexroth AG
+244/1065                                                                           ctrlX DRIVE Parameters of Runtime AXS-V-03RS
+
+       Product-specific parameters
+
+
+
+
+                                         The feedforward value (additive torque/force command value) can be
+                                         smoothed by a subsequent low-pass filter ("P-0-0180").
+
+                                                       This kind of feedforward can, for example, be used to minimize
+                                                       the command value deviation in the acceleration phase.
+
+                                         Input values
+
+                                                       By entering a value greater than "0" into "P-0-1126", acceleration
+                                                       feedforward is activated (P-0-1126 = 0 → deactivated).
+
+                                         For optimum parameterization of the acceleration feedforward control, the fol‐
+                                         lowing values have to be entered in "P-0-1126":
+                                         ●      Total mass (motor + load) in kg (linear motor), and the
+                                         ●      Total mass inertia (motor + load), in relation to the motor output shaft, in
+                                                gm2 (rotary motor)
+--- 53862
+Bosch Rexroth AG R911409808_Edition 04
+ctrlX DRIVE Parameters of Runtime AXS-V-03RS                                                                                747/1065
+
+                                                                                                         Standard parameters
+
+
+
+                        Function    The acceleration feedforward control reduces the lag error during accelera‐
+                                    tion in lagless operation.
+
+                                                  The acceleration feedforward only takes effect in lagless opera‐
+                                                  tion.
+
+                                    The acceleration command value obtained from double differentiation of the
+                                    position command value is multiplied with the content of "S-0-0348" and add‐
+                                    ed to the torque/force command value at the velocity controller output.
+                                    See also Functional Description "Control loop structure"
+                                    See also Functional Description "Position controller"
+                            Use
+                                                  The acceleration feedforward control is activated by entering a
+                                                  value   in    "S-0-0348"       that is   greater    than     "0"
+                                                  (S-0-0348 = 0 ⇒ switched off).
+
+                                    For optimum parameterization of the acceleration feedforward control, the fol‐
+                                    lowing values have to be entered in "S-0-0348":
+                                    ●      Total mass (motor + load) in kg (linear motor)
+                                    ●      Total mass inertia (motor + load), in relation to the motor output shaft, in
+                                           gm2 (rotary motor)

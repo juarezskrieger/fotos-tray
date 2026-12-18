@@ -1,0 +1,147 @@
+https://www.boschrexroth.com/media/7a65f5a1-6001-4cab-8115-58acf472e797
+['GTE Planetary Gearboxes']
+--- 1480
+                                     Symbol       Unit
+                                                                             one-stage                                   two-stage
+Transmission ratio
+                                                   i 6)       3       4         5          8             10      12         20        40
+
+Maximum average drive speed at 50%    nm_max
+                                                  min-1     5000    5000       5000      5000           5000    5000       5000      5000
+T2N 5) and S1 10)                      50%
+
+Maximum average drive speed at        nm_max
+                                                  min-1     5000    5000       5000      5000           5000    5000       5000      5000
+100% T2N 5) and S1 10)                 100%
+
+Max. input speed 5)                   nin_max     min-1    18.000   18.000    18.000     18.000        18.000   18.000    18.000     18.000
+Max. output speed 5)                 nout_max     min-1     6.000   4.500     3.600      2.250         1.800    1.500      900        450
+Nominal input torque 1) 7) 8)        Min_nenn     Nm         3.7     3.8        2.8       0.8           0.5      1.7        1.0       0.5
+Nominal output torque 1) 7) 8)       Mout_nenn    Nm         11      15         14         6              5      20         20        18
+Nominal input torque 1) 9) 7) 9)     Min_max      Nm         5.9     6.0        4.4       1.3           0.8      2.7        1.6       0.7
+Maximum input torque 1) 7) 8) 9)     Mout_max     Nm        17.6     24         22        10              8      32         32        29
+Backlash                               Δφ        arcmin     < 15     < 15      < 15       < 15          < 15     < 19      < 19       < 19
+                                                  Nm/
+Torsion-proof                              D                  1       1         1          1              1      1.1        1.1       1.1
+                                                 arcmin
+Efficiency 4)                              η       %         98      98         98        96             95      96         96        94
+Moment of inertia 11)                      J     kg cm²     0.031   0.022     0.019      0.017         0.016    0.029     0.019      0.016
+Mass                                       m       kg       0.35     0.35      0.35       0.35          0.35     0.45      0.45       0.45
+Lifetime                                   LH                                                  30.000
+Lubrication                                                                                    Lifetime
+--- 1540
+                                         Symbol       Unit
+                                                                                 one-stage                                    two-stage
+Transmission ratio
+                                                       i 6)       3       4         5          8            10         12        20        40
+
+Maximum average drive speed at 50%        nm_max
+                                                      min-1     4.500   4.500     4.500      4.500         4.500     4.500     4.500      4.500
+T2N 5) and S1 10)                          50%
+
+Maximum average drive speed at            nm_max
+                                                      min-1     4.500   4.500     4.500      4.500         4.500     4.500     4.500      4.500
+100% T2N 5) and S1 10)                     100%
+
+Max. input speed 5)                       nin_max     min-1    13.000   13.000    13.000     13.000        13.000    13.000    13.000     13.000
+Max. output speed 5)                     nout_max     min-1     4.333   3.250     2.600      1.625         1.300     1.083      650        325
+Nominal input torque 1) 7) 8)            Min_nenn     Nm         9.3     9.5        8.0       2.3           1.5       3.7        2.2       1.0
+Nominal output torque 1) 7) 8)           Mout_nenn    Nm         28      38         40        18            15         44        44        40
+Nominal input torque 1) 7) 8) 9)         Min_max      Nm        15.0     15.3      12.8       3.6           2.4       5.8        3.5       1.6
+Maximum input torque 1) 7) 8) 9)         Mout_max     Nm         45      61         64        29            24         70        70        64
+Backlash                                   Δφ        arcmin     < 10     < 10      < 10       < 10          < 10      < 12      < 12       < 12
+                                                      Nm/
+Torsion-proof                               D                    2.3     2.3        2.3       2.3           2.3       2.5        2.5       2.5
+                                                     arcmin
+Efficiency 4)                               η          %         98      98         98        97            96         96        96        94
+Moment of inertia 11)                       J        kg cm²     0.135   0.093     0.078      0.065         0.064     0.127     0.075      0.064
+Mass                                        m          kg        0.9     0.9        0.9       0.9           0.9       1.1        1.1       1.1
+Lifetime                                    LH                                                     30.000
+Lubrication                                                                                        Lifetime
+--- 1601
+                                     Symbol       Unit
+                                                                            one-stage                                two-stage
+Transmission ratio
+                                                   i 6)       3       4        5         8             10     12        20        40
+
+Maximum average drive speed at 50%    nm_max
+                                                  min-1     4.000   3.850    4.000      4.000        4.000   4.000    4.000      4.000
+T2N 5) and S1 10)                      50%
+
+Maximum average drive speed at        nm_max
+                                                  min-1     2.700   2.500    3.000      4.000        4.000   3.750    4.000      4.000
+100% T2N 5) and S1 10)                 100%
+
+Max. input speed 5)                   nin_max     min-1     7.000   7.000    7.000      7.000        7.000   7.000    7.000      7.000
+Max. output speed 5)                 nout_max     min-1     2.333   1.750    1.400      875           700    583       350       175
+Nominal input torque 1) 7) 8)        Min_nenn     Nm        28.3    28.8      22.0       6.3          3.8    10.0       6.0       2.8
+Nominal output torque 1) 7) 8)       Mout_nenn    Nm         85      115      110        50            38    120       120       110
+Nominal input torque 1) 7) 8) 9)     Min_max      Nm        45.3    46.0      35.2      10.0          6.1    16.0       9.6       4.4
+Maximum input torque 1) 7) 8) 9)     Mout_max     Nm         136     184      176        80            61    192       192       176
+Backlash                               Δφ        arcmin      <7      <7        <7        <7           <7      <9        <9        <9
+                                                  Nm/
+Torsion-proof                           D                     6       6        6         6              6     6.5       6.5       6.5
+                                                 arcmin
+Efficiency 4)                           η          %         98      98        98        97            96     97        96        94
+Moment of inertia 11)                   J        kg cm²     0.77    0.52      0.45      0.39          0.39   0.72      0.44      0.39
+Mass                                    m          kg        2.1     2.1       2.1       2.1          2.1     2.6       2.6       2.6
+Lifetime                                LH                                                    30.000
+Lubrication                                                                                  Lifetime
+--- 1662
+                                         Symbol       Unit
+                                                                                one-stage                                 two-stage
+Transmission ratio
+                                                       i 6)       3       4        5         8             10       12       20        40
+
+Maximum average drive speed at 50%        nm_max
+                                                      min-1     3.350   3.400    3.500      3.500        3.500    3.500    3.500      3.500
+T2N 5) and S1 10)                          50%
+
+Maximum average drive speed at            nm_max
+                                                      min-1     2.550   2.500    2.500      3.500        3.500    2.650    3.500      3.500
+100% T2N 5) and S1 10)                     100%
+
+Max. input speed 5)                       nin_max     min-1     6.500   6.500    6.500      6.500        6.500    6.500    6.500      6.500
+Max. output speed 5)                     nout_max     min-1     2.167   1.625    1.300      813           650      542      325       163
+Nominal input torque 1) 7) 8)            Min_nenn     Nm        38.3    38.8      39.0      15.0          9.5      21.7     13.0       5.8
+Nominal output torque 1) 7) 8)           Mout_nenn    Nm         115     155      195       120            95      260      260       230
+Nominal input torque 1) 7) 8) 9)         Min_max      Nm        61.3    62.0      62.4      24.0          15.2     34.7     20.8       9.2
+Maximum input torque 1) 7) 8) 9)         Mout_max     Nm         184     248      312       192           152      416      416       368
+Backlash                                   Δφ        arcmin      <7      <7        <7        <7           <7       <9        <9        <9
+                                                      Nm/
+Torsion-proof                               D                    12      12        12        12            12       13       13        13
+                                                     arcmin
+Efficiency 4)                               η          %         98      98        98        97            97       96       96        94
+Moment of inertia 11)                       J        kg cm²     2.63    1.79      1.53      1.32          1.3      2.56      1.5       1.3
+Mass                                        m          kg         6       6        6         6              6       8        8         8
+Lifetime                                    LH                                                    30.000
+Lubrication                                                                                      Lifetime
+--- 1723
+                                     Symbol       Unit
+                                                                      one-stage                         two-stage
+Transmission ratio
+                                                   i 6)       3       4       5         8        12        20        40
+
+Maximum average drive speed at 50%    nm_max
+                                                  min-1     1.350   1.450   1.650     2.150     1.550    2.050      2.950
+T2N 5) and S1 10)                      50%
+
+Maximum average drive speed at        nm_max
+                                                  min-1      900    1.000   1.150     1.550     1.000    1.400      2.300
+100% T2N 5) and S1 10)                 100%
+
+Max. input speed 5)                   nin_max     min-1     6.500   6.500   6.500     6.500     6.500    6.500      6.500
+Max. output speed 5)                 nout_max     min-1     2.167   1.625   1.300      813      542       325        163
+Nominal input torque 1) 7) 8)        Min_nenn     Nm        133.3   112.5   90.0       56.3     66.7      40.0       17.5
+Nominal output torque 1) 7) 8)       Mout_nenn    Nm         400     450     450       450      800       800        700
+Maximum input torque 1) 7) 8) 9)     Min_max      Nm        213.3   180.0   144.0      90.0     106.7     64.0       28.0
+Maximum input torque 1) 7) 8) 9)     Mout_max     Nm         640     720     720       720      1280      1280      1120
+Backlash                               Δφ        arcmin      <6      <6      <6        <6       < 10      < 10       < 10
+                                                  Nm/
+Torsion-proof                           D                    38      38      38        38        41        41        41
+                                                 arcmin
+Efficiency 4)                           η          %         98      98      98        97        96        96        94
+Moment of inertia 11)                   J        kg cm²     12.14   7.78    6.07       4.63     12.37     6.65       5.28
+Mass                                    m          kg        18      18      18        18        22        22        22
+Lifetime                                LH                                            30.000
+Lubrication                                                                          Lifetime

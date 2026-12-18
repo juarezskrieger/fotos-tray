@@ -1,0 +1,60 @@
+https://www.boschrexroth.com/media/ef145e4c-b0eb-42d7-974f-0c68ce115618
+['IndraControl PR4 and VR4 Control cabinet PC and panel PC']
+--- 635
+CPU                         i3-6100U                i5-6300U               i7-6600U
+                            2.3 GHz                 2.4 GHz                2.6 GHz
+                            Dual Core             Dual Core                Dual Core
+GPU                         Intel® HD Graphics 5200
+Memory                      DDR4, 8 GB RAM, 16 GB optional
+Audio                       Analog output
+Bulk memory                 ● 64 GByte or 256 GByte SSD or
+                               2 × 256 GByte SSD (RAID1)
+Mini PCIe (internal)        2 × Mini PCIe
+                            ●   mPCIe interface module
+PCIe slot                   1 x PCIe, 10 W max., card length: 175 m max.
+Ethernet ports              2 × Gbit i210 with synchronous cycle
+                            1 × Gbit i219
+Serial ports                1 × RS-232
+                            1 × RS-232, RS-422, RS-485
+Serial port speed           115 kbps max.
+USB                         2 × USB 2.0
+                            2 × USB 3.0
+Display port                1 × DP
+CDI+tx                      1 × CDI+tx operating display connection at a large distance (optional)
+TPM                         TPM 2.0 (onboard) chip: INFINEON_SLB 9665TT2.0
+RTC battery                 Button cell BR2032
+Mounting                    Front uprights mounting
+Input voltage               24 V DC +25 %, -20 % with IEC 61131-2
+Power consumption           70 W max.
+Weight                      4.6 kg
+Degree of protection        IP20
+
+--- 681
+Host interface                        USB 2.0
+Plug-in connector                     2 x D-Sub, 9-pin, male.
+Insulation protection                 2,000 DC
+ESD protection                        15 KV
+EFT protection                        2,500 V
+Surge protection                      1,000 V DC
+
+Tab. 7-3: Technical data RS-422/485, electrically isolated
+
+
+                                      RS-232, electrically isolated (optional)
+COM interface type                    RS-232
+Host interface                        USB2.0
+Plug-in connector                     2x D-Sub 9-pin, male.
+Insulation protection                 2,000 V DC
+ESD protection                        15 KV
+EFT protection                        2,500 V
+Surge protection                      1,000 V DC
+
+Tab. 7-4: Technical data of the RS-232, electrically isolated
+
+7.2 Panel PC
+Display                        396 mm TFT (15")                  546 mm TFT (21")
+                               1366 × 768 pixels                 1920 × 1080 pixels
+                               16.2 million colors              16.7 million colors
+Weight                         Approx. 8.7 kg                   Approx. 11.1 kg
+Operation                      Projected capacitive 10-point multitouch
+Surface of the front panel     Chemically strengthened front glass

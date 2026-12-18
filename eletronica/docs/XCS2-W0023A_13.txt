@@ -1,0 +1,930 @@
+https://www.boschrexroth.com/media/04dcca00-8839-4c35-b00d-3dcbeb4b54b3
+['ctrlX DRIVE modular Drive Systems']
+--- 3157
+                 G2       180° to the standard mounting position
+                 G3       90° to the standard mounting position
+                 G4       Ground erection; seating on the bottom of the control cabinet
+                 G5       Ceiling suspension; seating at the ceiling of the control cabinet
+
+
+
+
+R911386579– Edition 17                                                           Bosch Rexroth AG
+64 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.2      XCS*-W0010/-W0023
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 19 Cooling and power dissipation data on page 64
+
+        Dimensions, mass, insulation
+Table 18: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit     XCS*-W0010         XCS*-W0023
+Mass                                       m           kg                     3
+Device height1)                            H          mm                     309
+Device depth2)                             T          mm                    196.5
+--- 3257
+                     H    Device height
+                     dtop Distance top
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                           Bosch Rexroth AG
+66 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.3      XCS*-W0054/-W0070
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 21 Cooling and power dissipation data on page 66
+
+        Dimensions, mass, insulation
+Table 20: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit       XCS*-W0054            XCS*-W0070
+Mass                                       m           kg                    5.8
+Device height1)                            H          mm                     309
+Device depth2)                             T          mm                    196.5
+--- 3359
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                           Bosch Rexroth AG
+68 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.4      XCS*-C0054/-C0070
+           Dimensional drawing
+
+
+
+
+dhor            ⮫ Table 23 Cooling and power dissipation data on page 68
+module surfaces Areas of heat-producing power modules
+Coldplate       ⮫ Chapter 9.2 Coldplate on page 198
+
+        Dimensions, mass, insulation
+Table 22: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit     XCS*-C0054            XCS*-C0070
+Mass                                       m           kg                    4.2
+Device height1)                            H          mm                     309
+Device depth2)                             T          mm                    146.5
+--- 3455
+                     H    Device height
+                     dtop Distance top
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                           Bosch Rexroth AG
+70 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.5      XCS*-W0090
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 25 Cooling and power dissipation data on page 70
+
+        Dimensions, mass, insulation
+Table 24: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XCS*-W0090
+Mass                                       m           kg                   6.85
+Device height1)                            H          mm                    309
+Device depth2)                             T          mm                   196.5
+--- 3555
+                     H    Device height
+                     dtop Distance top
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                           Bosch Rexroth AG
+72 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.6      XCS*-W0100/-W0120
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 27 Cooling and power dissipation data on page 72
+
+        Dimensions, mass, insulation
+Table 26: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit     XCS*-W0100            XCS*-W0120
+Mass                                       m           kg                    10.3
+Device height1)                            H          mm                     309
+Device depth2)                             T          mm                    196.5
+--- 3655
+                     H    Device height
+                     dtop Distance top
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                           Bosch Rexroth AG
+74 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.7      XCS*-W0150/-W0180
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 29 Cooling and power dissipation data on page 74
+
+        Dimensions, mass, insulation
+Table 28: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit     XCS*-W0150         XCS*-W0180
+Mass                                       m           kg                     17
+Device height1)                            H          mm                    340.5
+Device depth2)                             T          mm                    196.5
+--- 3757
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                           Bosch Rexroth AG
+76 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.8        XCS*-W0210 … W0375
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 31 Cooling and power dissipation data on page 76
+
+           Dimensions, mass, insulation
+Table 30: Data for mass, dimensions, insulation
+Designation                                                   XCS*- XCS*-  XCS*-  XCS*-    XCS*-
+                                         Symbol        Unit
+                                                              W0210 W0250 W0280 W0330 W0375
+Mass                                        m           kg           27                 28
+Device height1)                             H           mm                 340.5
+Device depth2)                              T           mm                 196.5
+--- 3861
+                     H    Device height
+                     dtop Distance top
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                            Bosch Rexroth AG
+78 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.9      XCD*-W2323
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 33 Cooling and power dissipation data on page 78
+
+           Dimensions, mass, insulation
+Table 32: Data for mass, dimensions, insulation
+Designation                               Symbol      Unit              XCD*-W2323
+Mass                                        m          kg                   5.7
+Device height1)                             H         mm                    309
+Device depth2)                              T         mm                   196.5
+--- 3963
+                     dbot Distance bottom
+                     dhor Distance horizontal
+
+
+
+
+    R911386579– Edition 17                                                           Bosch Rexroth AG
+80 / 582   ctrlX DRIVE modular
+           Mechanical project planning
+
+
+
+           4.2.10     XMS*-W0006 … W0036
+           Dimensional drawing
+
+
+
+
+dhor ⮫ Table 35 Cooling and power dissipation data on page 81
+
+        Dimensions, mass, insulation
+Table 34: Data for mass, dimensions, insulation
+Designation                                     XMS*- XMS*- XMS*- XMS*- XMS*- XMS*-
+                             Symbol      Unit
+                                                W0006 W0010 W0016 W0023 W0030 W0036
+Mass                             m       kg                      2.8
+Device height1)                  H       mm                      309
+Device depth2)                   T       mm                     196.5
+--- 4083
+
+
+
+Bosch Rexroth AG                                                                      R911386579– Edition 17
+                                                                    ctrlX DRIVE modular      83 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.11       XMS*-W0054 … W0090
+        Dimensional drawing
+
+
+
+
+                                                                                                        Combining the individual components
+
+
+
+
+dhor ⮫ Table 37 Cooling and power dissipation data on page 83
+
+        Dimensions, mass, insulation
+Table 36: Data for mass, dimensions, insulation
+Designation                    Symbol        Unit   XMS*-W0054    XMS*-W0070       XMS*-W0090
+Mass                             m            kg                     4.25
+Device height1)                  H           mm                      309
+Device depth2)                   T           mm                     196.5
+--- 4187
+
+Bosch Rexroth AG                                                                         R911386579– Edition 17
+                                                                    ctrlX DRIVE modular      85 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.12       XMS*-C0054 … C0090
+        Dimensional drawing
+
+
+
+
+                                                                                                        Combining the individual components
+
+
+
+
+dhor           ⮫ Table 39 Cooling and power dissipation data on page 85
+module surface Areas of heat-producing power modules
+Coldplate      ⮫ Chapter 9.2 Coldplate on page 198
+
+        Dimensions, mass, insulation
+Table 38: Data for mass, dimensions, insulation
+Designation                    Symbol        Unit   XMS*-C0054     XMS*-C0070      XMS*-C0090
+Mass                             m            kg                      3.13
+Device height1)                  H           mm                       309
+Device depth2)                   T           mm                      146.5
+--- 4285
+
+
+
+Bosch Rexroth AG                                                                         R911386579– Edition 17
+                                                                     ctrlX DRIVE modular         87 / 582
+                                                               Mechanical project planning
+
+
+
+         4.2.13       XMS*-W0100/-W0120
+         Dimensional drawing
+
+
+
+
+                                                                                                            Combining the individual components
+
+
+
+
+dhor ⮫ Table 41 Cooling and power dissipation data on page 87
+
+        Dimensions, mass, insulation
+Table 40: Data for mass, dimensions, insulation
+Designation                          Symbol       Unit    XMS*-W0100              XMS*-W0120
+Mass                                   m           kg                     6.2
+Device height1)                        H          mm                      309
+Device depth2)                         T          mm                     196.5
+--- 4387
+
+
+
+Bosch Rexroth AG                                                                        R911386579– Edition 17
+                                                                     ctrlX DRIVE modular         89 / 582
+                                                               Mechanical project planning
+
+
+
+         4.2.14       XMS*-W0150/-W0180
+         Dimensional drawing
+
+
+
+
+                                                                                                            Combining the individual components
+
+
+
+
+dhor ⮫ Table 43 Cooling and power dissipation data on page 89
+
+         Dimensions, mass, insulation
+Table 42: Data for mass, dimensions, insulation
+Designation                          Symbol       Unit    XMS*-W0150              XMS*-W0180
+Mass                                   m           kg                      11
+Device height1)                        H          mm                     340.5
+Device depth2)                         T          mm                     196.5
+--- 4491
+
+Bosch Rexroth AG                                                                        R911386579– Edition 17
+                                                                         ctrlX DRIVE modular      91 / 582
+                                                                   Mechanical project planning
+
+
+
+          4.2.15        XMS*-W0210 … W0375
+          Dimensional drawing
+
+
+
+
+                                                                                                             Combining the individual components
+
+
+
+
+dhor ⮫ Table 45 Cooling and power dissipation data on page 91
+
+        Dimensions, mass, insulation
+Table 44: Data for mass, dimensions, insulation
+Designation                                                   XMS*- XMS*- XMS*- XMS*- XMS*-
+                                          Symbol       Unit
+                                                              W0210 W0250 W0280 W0330 W0375
+Mass                                         m          kg                  18.9
+Device height1)                              H          mm                 340.5
+Device depth2)                               T          mm                 196.5
+--- 4599
+                                                                            ctrlX DRIVE modular      93 / 582
+                                                                      Mechanical project planning
+
+
+
+          4.2.16        XMS*-C0210 … C0375
+          Dimensional drawing
+
+
+
+
+                                                                                                                Combining the individual components
+
+
+
+
+dhor            ⮫ Table 47 Cooling and power dissipation data on page 93
+module surfaces Areas of heat-producing power modules
+Coldplate       ⮫ Chapter 9.2 Coldplate on page 198
+
+        Dimensions, mass, insulation
+Table 46: Data for mass, dimensions, insulation
+Designation                                                   XMS*-     XMS*-    XMS*- XMS*-        XMS*-
+                                         Symbol        Unit
+                                                              C0210     C0250   C0280 C0330         C0375
+Mass                                        m           kg                         15
+Device height1)                             H           mm                       340.5
+Device depth2)                              T           mm                       146.5
+--- 4701
+
+Bosch Rexroth AG                                                                      R911386579– Edition 17
+                                                                     ctrlX DRIVE modular       95 / 582
+                                                               Mechanical project planning
+
+
+
+        4.2.17       XMD*-W0606 … W2323
+        Dimensional drawing
+
+
+
+
+                                                                                                          Combining the individual components
+
+
+
+
+dhor ⮫ Table 49 Cooling and power dissipation data on page 95
+
+        Dimensions, mass, insulation
+Table 48: Data for mass, dimensions, insulation
+Designation                                                   XMD*-   XMD*-     XMD*-        XMD*-
+                                         Symbol        Unit
+                                                              W0606   W1010    W1616         W2323
+Mass                                        m           kg                  3.3
+Device height1)                             H           mm                  309
+Device depth2)                              T           mm                196.5
+--- 4803
+
+
+
+Bosch Rexroth AG                                                                            R911386579– Edition 17
+                                                                    ctrlX DRIVE modular      97 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.18       XMD*-W3030, -W3636
+        Dimensional drawing
+
+
+
+
+                                                                                                        Combining the individual components
+
+
+
+
+dhor ⮫ Table 51 Cooling and power dissipation data on page 97
+
+        Dimensions, mass, insulation
+Table 50: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit    XMD*-W3030          XMD*-W3636
+Mass                                       m           kg                   4.2
+Device height1)                            H          mm                    309
+Device depth2)                             T          mm                   196.5
+--- 4902
+
+
+
+Bosch Rexroth AG                                                                        R911386579– Edition 17
+                                                                    ctrlX DRIVE modular         99 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.19       XMD*-W5454/-W7070
+        Dimensional drawing
+
+
+
+
+                                                                                                           Combining the individual components
+
+
+
+
+dhor ⮫ Table 53 Cooling and power dissipation data on page 99
+
+        Dimensions, mass, insulation
+Table 52: Data for mass, dimensions, insulation
+Designation                      Symbol        Unit      XMD*-W5454              XMD*-W7070
+Mass                               m            kg                       6.7
+Device height1)                    H           mm                        309
+Device depth2)                     T           mm                       196.5
+--- 5006
+
+Bosch Rexroth AG                                                                       R911386579– Edition 17
+                                                                     ctrlX DRIVE modular        101 / 582
+                                                               Mechanical project planning
+
+
+
+         4.2.20       XMD*-C5454/-C7070
+         Dimensional drawing
+
+
+
+
+                                                                                                            Combining the individual components
+
+
+
+
+dhor            ⮫ Table 55 Cooling and power dissipation data on page 101
+module surfaces Areas of heat-producing power modules
+Coldplate       ⮫ Chapter 9.2 Coldplate on page 198
+
+        Dimensions, mass, insulation
+Table 54: Data for mass, dimensions, insulation
+Designation                              Symbol         Unit   XMD*-C5454             XMD*-C7070
+Mass                                       m             kg                    5
+Device height1)                            H            mm                    309
+Device depth2)                             T            mm                   146.5
+--- 5102
+
+
+
+Bosch Rexroth AG                                                                      R911386579– Edition 17
+                                                                    ctrlX DRIVE modular     103 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.21       XVR*-W0019
+        Dimensional drawing
+
+
+
+
+                                                                                                        Combining the individual components
+
+
+
+
+dhor ⮫ Table 57 Cooling and power dissipation data on page 103
+
+        Dimensions, mass, insulation
+Table 56: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XVR*-W0019
+Mass                                       m           kg                   5.8
+Device height1)                            H          mm                    309
+Device depth2)                             T          mm                   196.5
+--- 5220
+                                                                                                    Combining the individual components
+                 Fig. 24: Power loss vs. Output power
+                 PDiss_cont Power loss at PDC_cont
+                 PN3        Power consumption of control voltage
+
+
+
+
+R911386579– Edition 17                                                          Bosch Rexroth AG
+106 / 582 ctrlX DRIVE modular
+          Mechanical project planning
+
+
+
+          4.2.22     XVR*-W0048
+          Dimensional drawing
+
+
+
+
+dhor ⮫ Table 59 Cooling and power dissipation data on page 106
+
+        Dimensions, mass, insulation
+Table 58: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XVR*-W0048
+Mass                                       m           kg                    16
+Device height1)                            H          mm                   340.5
+Device depth2)                             T          mm                   196.5
+--- 5351
+
+
+
+Bosch Rexroth AG                                                                         R911386579– Edition 17
+                                                                    ctrlX DRIVE modular     109 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.23       XVR*-W0072
+        Dimensional drawing
+
+
+
+
+                                                                                                        Combining the individual components
+
+
+
+
+dhor ⮫ Table 61 Cooling and power dissipation data on page 109
+
+        Dimensions, mass, insulation
+Table 60: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XVR*-W0072
+Mass                                       m           kg                   20
+Device height1)                            H          mm                   340.5
+Device depth2)                             T          mm                   196.5
+--- 5475
+
+                 Fig. 28: Power loss vs. Output power
+                 PDiss_cont Power loss at PDC_cont
+                 PN3        Power consumption of control voltage
+
+
+
+
+R911386579– Edition 17                                                             Bosch Rexroth AG
+112 / 582 ctrlX DRIVE modular
+          Mechanical project planning
+
+
+
+          4.2.24     XVR*-W0100
+          Dimensional drawing
+
+
+
+
+dhor ⮫ Table 63 Cooling and power dissipation data on page 112
+
+        Dimensions, mass, insulation
+Table 62: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XVR*-W0100
+Mass                                       m           kg                    27
+Device height1)                            H          mm                   340.5
+Device depth2)                             T          mm                   196.5
+--- 5603
+
+
+
+Bosch Rexroth AG                                                       R911386579– Edition 17
+                                                                    ctrlX DRIVE modular     115 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.25       XVE*-W0030
+        Dimensional drawing
+
+
+
+
+                                                                                                        Combining the individual components
+
+
+
+
+dhor ⮫ Table 65 Cooling and power dissipation data on page 115
+
+        Dimensions, mass, insulation
+Table 64: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XVE*-W0030
+Mass                                       m           kg                   6.2
+Device height1)                            H          mm                    309
+Device depth2)                             T          mm                   196.5
+--- 5730
+                 Fig. 32: Power dissipation vs. output power
+                 PDiss_cont Power dissipation at PDC_cont
+                 PN3        Power consumption of control voltage
+                 PBleeder Power generated at integrated braking resistor, max. PBD
+
+
+
+
+R911386579– Edition 17                                                            Bosch Rexroth AG
+118 / 582 ctrlX DRIVE modular
+          Mechanical project planning
+
+
+
+          4.2.26     XVE*-W0075
+          Dimensional drawing
+
+
+
+
+dhor ⮫ Table 67 Cooling and power dissipation data on page 118
+
+        Dimensions, mass, insulation
+Table 66: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XVE*-W0075
+Mass                                       m           kg                    16
+Device height1)                            H          mm                   340.5
+Device depth2)                             T          mm                   196.5
+--- 5856
+
+
+
+Bosch Rexroth AG                                                                         R911386579– Edition 17
+                                                                    ctrlX DRIVE modular     121 / 582
+                                                              Mechanical project planning
+
+
+
+        4.2.27       XVE*-W0125
+        Dimensional drawing
+
+
+
+
+                                                                                                        Combining the individual components
+
+
+
+
+dhor ⮫ Table 63 Cooling and power dissipation data on page 112
+
+        Dimensions, mass, insulation
+Table 68: Data for mass, dimensions, insulation
+Designation                              Symbol       Unit              XVE*-W0125
+Mass                                       m           kg                   34.5
+Device height1)                            H          mm                   340.5
+Device depth2)                             T          mm                   196.5
+--- 5997
+
+
+Fig. 38: Dimensional drawing XMV*-W0080
+dhor ⮫ Table 71 Cooling and power dissipation data on page 125
+
+
+
+
+Bosch Rexroth AG                                                 R911386579– Edition 17
+                                                                     ctrlX DRIVE modular      125 / 582
+                                                               Mechanical project planning
+
+
+
+
+                                                                                                          Combining the individual components
+
+
+
+Fig. 39: Dimensional drawing XMV*-W0210
+dhor ⮫ Table 71 Cooling and power dissipation data on page 125
+
+        Dimensions, mass, insulation
+Table 70: Data for mass, dimensions, insulation
+Designation                Symbol Unit       XMV*-W0050       XMV*-W0080        XMV*-W0210
+Mass                         m        kg         4.25              6.2              18.9
+Device height 1)             H       mm                   309                      340.5
+Device depth2)               T       mm                           196.5
+--- 20995
+                        −   Complying with limit values of radiated noise emission depends on the
+                            EMC-compliant control cabinet design, as well as on the arrangement,
+                            grounding and installation of the components.
+                        −   As a standard, the ctrlX DRIVE modular drive system complies with the
+                            category C3 according to EN 61800-3 (considering the EMC measures
+                            defined in the Project Planning Manual).
+                        −   The category C2 (radiated) according to EN 61800-3 can be complied with
+                            by the appropriate drive-external additional measures (e.g., additionally fil‐
+                            tering all connected lines, additionally shielding the housing or the control
+                            cabinet, additional grounding, …).
+
+Table 310: Technical data - currents, voltages, power
+                                                    XNF1-1*-0070 XNF1-1*-0100 XNF1-1*-0100 XNF1-1*-0150
+Designation                     Symbol      Unit
+                                                      N-E0012      N-E0035      N-E0080      N-E0140
+Degree of protection
+                                   ---                                IP20                            IP00
+according to IEC60529
+Listing according to UL
+                                                                           UL 60939-3
+standard
+Listing according to CSA
+                                                                           C22.2 No. 8
+standard
+                                                                                  XNF1-1A: 5.4    XNF1-1A: 9.3
+Mass                               m         kg          4        XNF1-1A: 4.2
+                                                                                  XNF1-1C: 6.4    XNF1-1C: 12
+Mains voltage, three-phase
+--- 21069
+                                  Cab       nF         70                     100                      150
+frequency without mains
+choke
+Maximum allowed Y-capaci‐
+                                  CY        nF       2 × 1200                         2 × 2550
+tance
+                        1) Copper wire; PVC-insulation (conductor temperature 90 °C); table 28.1;
+                        Ta ≤ 40 °C
+                        2) Due to discharging resistors
+
+Table 311: Technical data - currents, voltages, power
+                                                   XNF1-1*-02 XNF1-1*-02 XNF1-1*-11 XNF1-1*-11 XNF1-1*-11
+Designation                     Symbol      Unit
+                                                   40N-E0185 90N-E0080 00N-E0080 00N-E0140 00N-E0210
+Degree of protection
+                                   ---                IP00                            IP20
+according to IEC60529
+Listing according to UL
+                                                                           UL 60939-3
+standard
+Listing according to CSA
+                                                                           C22.2 No. 8
+standard
+                                                   XNF1-1A:
+                                                     12
+Mass                               m         kg                  11            15            27          53
+                                                   XNF1-1C:
+                                                     16.5
+--- 21235
+                 13 Temperature
+                 14 2-D bar code
+                 15 Designation of origin
+                 16 Serial number
+                 17 Manufacturer
+
+
+
+
+R911386579– Edition 17                                                        Bosch Rexroth AG
+502 / 582 ctrlX DRIVE modular
+          XNL mains choke
+
+
+
+          14.2.3    Mechanical data XNL
+                    Allowed mounting positions
+                    Each mounting position is allowed.
+
+
+
+
+Fig. 160: Dimensions
+
+Table 313: Dimensions, weight
+Mains choke                                Dimensions [mm]                        Weight [kg]
+                                 A   B    C    D     E   F       G       S
+XNL1-1E-0600-N0035-A-500        150 66.5 190 113 49.5 6.4        11      M6          4.9
+--- 21536
+Bosch Rexroth AG                             R911386579– Edition 17
+                                                                                 ctrlX DRIVE modular             511 / 582
+                                                                         XLI mains connection module
+
+
+
+         14.4.6           Technical data XLI
+                          Using mains filters in mains grounded via outer conductor
+                          When using mains filters in mains grounded via outer conductor, use an iso‐
+                          lating transformer between mains and mains filter.
+
+Table 318: Technical data
+Description                                                   XLI1-1R-      XLI1-1R-          XLI1-1R-       XLI1-1R-
+                                       Symbol         Unit
+                                                               W0019         W0048             W0072          W0100
+Degree of protection according to
+                                           IP                                          IP20
+IEC 60529
+
+
+
+
+                                                                                                                             Additional components
+Listing according to UL standard                                                UL 61800-5-1
+Listing according to CSA standard                                             C22.2 No. 14-M91
+Mass                                       m          kg        25             40               57              80
+Allowed mounting position                                                              G1
+Average sound pressure level (accu‐
+--- 22357
+
+                     Fig. 173: Dimensions XLC1-W05M0
+
+
+                     Horizontal spacing at the device dhor:
+                     ● 0 mm
+                       For devices in the DC bus group
+                     ● 10 mm
+                       For devices outside of the DC bus group
+
+
+
+
+Bosch Rexroth AG                                                 R911386579– Edition 17
+                                                                            ctrlX DRIVE modular          533 / 582
+                                                                       DC bus capacitor unit XLC
+
+
+
+          14.5.3        Technical data
+Table 333: Data
+Designation                          Symbol       Unit                          Type
+                                                         XLC1-W01M2        XLC1-W02M2         XLC1-W05M0
+Degree of protection according to        -         -                             IP20
+IEC60529
+Mass                                    m          kg          3                 3.9                7
+Allowed mounting position                                                        G1
+Allowed input voltage                  UDC         V                       DC 254 … 750

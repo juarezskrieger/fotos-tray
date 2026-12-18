@@ -1,0 +1,88 @@
+https://www.boschrexroth.com/media/b9f2dfd4-4d9d-4285-8367-bada8d5cff18
+['IndraDrive HNF01.x Mains Filters HNL01.x Mains Chokes']
+--- 1358
+                                                        Using mains filters in mains grounded via outer conductor
+                                                        When using HNF01 mains filters in mains grounded via outer
+                                                        conductor, use an isolating transformer between mains and mains
+                                                        filter.
+                                                        With regenerative supply units, operation at a lower voltage than
+                                                        the specified voltage is not allowed, since this causes saturation
+                                                        phenomena in the input choke due to asymmetric currents. The
+                                                        filter thereby loses its effect, particularly in the higher frequency
+                                                        range.
+
+                                             Technical data - currents, voltages, power
+
+                                                        HNF01.2D HNF01.2D HNF01.2D HNF01.2D HNF01.2D HNF01.2D
+Description                     Symbol          Unit     -F240-   -M900-   -F240-   -M900-   -F240-   -M900-
+                                                         E0051    E0051    E0125    E0125    E0202    E0202
+
+Degree     of    protection
+                                   IP                                                    IP20
+according to IEC 60529
+Listing in accordance with
+                                                                                        UL1283
+UL standard
+Listing in accordance with
+                                                                                    C22.2 No. 8
+CSA standard
+Mass                               m             kg        12          14         17              19      30         33
+Three-phase         mains
+voltage at TN-S, TN-C, TT         ULN             V                                 380 … 480
+--- 1462
+
+
+
+5.4.2           HNF01.2D-xxxx-Rxxxx-A-480-NNNN data for regenerative supply
+                systems
+                                                      Using mains filters in mains grounded via outer conductor
+                                                      When using HNF01 mains filters in mains grounded via outer
+                                                      conductor, use an isolating transformer between mains and mains
+                                                      filter.
+
+                                           Technical data - currents, voltages, power
+
+Description                                           HNF01.2D HNF01.2D HNF01.2D HNF01.2D HNF01.2D HNF01.2D
+                               Symbol         Unit     -F240-   -M900-   -F240-   -M900-   -F240-   -M900-
+                                                       R0026    R0026    R0065    R0065    R0094    R0094
+
+Degree of protection
+                                  IP                                                  IP20
+according to IEC 60529
+Listing in accordance with
+                                                                                     UL1283
+UL standard
+Listing in accordance with
+                                                                                 C22.2 No. 8
+CSA standard
+Mass                              m            kg        10         11.5        17             18     16          19.5
+Three-phase mains                                                                380 … 480
+voltage at TN-S, TN-C, TT        ULN            V
+--- 1832
+
+
+
+                                   1) Short-circuit jumpers
+
+
+
+
+                                                                           R911342564_Edition 05 Bosch Rexroth AG
+40/49                                                                 IndraDrive HNF01.x Mains Filters HNL01.x Mains Chokes
+
+        HNL01.x - mains chokes for supply units and converters
+
+
+
+
+6.3.2           Technical data
+Mechanics and mounting
+        Allowed mounting positions       Every mounting position is allowed.
+
+
+
+
+                                         Fig. 6-4:          Dimensions
+
+Mains choke                                                         Dimensions [mm]                           Weight [kg]
+                                              A      B        B1       C         D      E      F 1)     S

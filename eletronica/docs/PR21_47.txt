@@ -1,0 +1,30 @@
+https://www.boschrexroth.com/media/85a834f1-cf8e-49ab-9aba-9647049f6ee4
+['IndraControl PR21 Embedded Automation Computer']
+--- 478
+    must at least comply with the degree of protection IP 54 according to DIN EN
+    60529.
+●   The device shall be provided in a suitable fire enclosure in the end-use appli-
+    cation.
+
+
+7 Technical data
+                                       PR2100
+CPU                                    Intel Atom Single Core E3815
+                                       1.46 GHz
+GPU                                    Intel® HD Graphics
+Memory                                 Onboard 4G DDR3L, 1066 MHz RAM
+Bulk memory                            32 G eMMC onboard
+                                       Optional: 1 × full size mSATA (support mPCIe)
+Mini PCIe (internal)                   1 × Mini PCIe for the interface module mPCIe
+Ethernet ports                         2 × Realtek RTL8111E GbE
+Serial ports                           Only for variant NC: 2 × RS-232/422/485
+Serial port speed                      Maximum 115.2 kbps
+USB                                    1 × USB 3.0
+                                       Variant NB: In addition 3 x USB 2.0
+Video port                             1 × HDMI
+RTC battery                            Button cell BR2032
+Mounting                               Top-hat rail mounting
+Input voltage                          24 V DC +25 %, -20 %
+Power consumption                      20 W max.
+Weight                                 0.4 kg
+Degree of protection                   IP20

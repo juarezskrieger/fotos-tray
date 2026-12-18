@@ -1,0 +1,234 @@
+https://www.boschrexroth.com/media/e8fb600b-077a-4dfc-b24e-178d6dede88d
+['MS2S Synchronous Servomotors']
+--- 1783
+ Description                                   Symbol       Unit     MS2S02-A0BYN-____0-_N          MS2S02-A0BYN-____1-_N
+ Standstill torque - 60K 1)                     M0 60K      Nm                               0.18
+ Standstill current - 60K                        I0 60K      A                               0.42
+ Standstill torque - 100K 1)                    M0 100K     Nm                               0.23
+ Standstill current - 100K                      I0 100K      A                               0.52
+ Moment of inertia of rotor 1)                    Jrot     kg*m²           0.0000016                      0.0000019
+ Rated speed - 100K                             nN 100K    1/min                             8000
+ Rated torque - 100K 1)                        MN 100K      Nm                               0.19
+ Rated current - 100K                           IN 100K      A                               0.45
+ Rated power - 100K 1)                          PN 100K     kW                               0.16
+ Maximum torque 20 °C (cold) 1)                Mmax 20°C    Nm                               0.78
+ Maximum torque 100K (warm) 1)                 Mmax 100K    Nm                               0.73
+ Maximum current                                 Imax        A                               1.8
+ Maximum speed (electrical)                     nmax el    1/min                             9000
+ Maximum speed (mechanical)                    nmax mech   1/min                             9000
+ Number of pole pairs                              p                                          3
+ Torque constant at 20 °C 1)                      Km       Nm/A                              0.50
+                                                           V/1000                            30.0
+ Voltage constant at 20 °C 1)                     KE
+                                                            min-1
+ Winding resistance at 20 °C                     R12       Ohm                               95.0
+ Winding inductance                             L12_min     mH                               67.5
+ Leakage capacitance of the component            Cab        nF                               0.4
+ Thermal time constant of winding                Tth_W       s                                20
+ Thermal time constant of motor                  Tth_M      min                              3.5
+ Mass                                            mmot        kg               0.6                            0.8
+ Holding brake
+ Holding torque                                   M4        Nm                0.00                          0.45
+--- 1911
+ Description                                  Symbol           Unit    MS2S02-C0BYN-____0-_N           MS2S02-C0BYN-____1-_N
+ Standstill torque - 60K 1)                    M0 60K          Nm                              0.42
+ Standstill current - 60K                       I0 60K          A                              0.68
+ Standstill torque - 100K 1)                   M0 100K         Nm                              0.54
+ Standstill current - 100K                      I0 100K         A                              0.88
+ Moment of inertia of rotor 1)                   Jrot         kg*m²          0.0000040                       0.0000043
+ Rated speed - 100K                            nN 100K        1/min                            8000
+ Rated torque - 100K 1)                        MN 100K         Nm                              0.33
+ Rated current - 100K                          IN 100K          A                               0.6
+ Rated power - 100K 1)                         PN 100K         kW                              0.27
+ Maximum torque 20 °C (cold) 1)               Mmax 20°C        Nm                              2.39
+ Maximum torque 100K (warm) 1)                Mmax 100K        Nm                              2.20
+ Maximum current                                 Imax           A                               3.8
+ Maximum speed (electrical)                    nmax el        1/min                            9000
+ Maximum speed (mechanical)                   nmax mech       1/min                            9000
+ Number of pole pairs                             p                                             3
+ Torque constant at 20 °C                        Km           Nm/A                             0.64
+                                                              V/1000                           41.92
+ Voltage constant at 20 °C 1)                    KE
+                                                               min-1
+ Winding resistance at 20 °C 1)                  R12          Ohm                              43.1
+ Winding inductance                            L12_min         mH                              45.5
+ Leakage capacitance of the component            Cab           nF                               1.0
+ Thermal time constant of winding               Tth_W           s                               12
+ Thermal time constant of motor                 Tth_M          min                              4
+ Mass                                           mmot           kg               0.9                             1.1
+ Holding brake
+ Holding torque                                  M4            Nm              0.00                            0.45
+--- 2134
+             7.2.1               Self-cooling
+             MS2S03-B0BYN
+ Designation                                       Symbol          Unit       MS2S03-B0BYN-____0-_N          MS2S03-B0BYN-____1-_N
+ Standstill torque - 60K 1)                        M0 60K          Nm                                 0.73
+ Standstill current - 60K                           I0 60K          A                                 1.3
+ Standstill torque - 100K 1)                       M0 100K         Nm                                 0.92
+ Standstill current - 100K                          I0 100K         A                                 1.63
+ Moment of inertia of rotor 1)                       Jrot         kg*m2              0.00002                       0.0000218
+ Rated speed - 100K                                nN 100K        1/min                           6,630
+ Rated torque - 100K 1)                            MN 100K         Nm                                 0.54
+ Rated current - 100K                              IN 100K          A                                 1.06
+ Rated power - 100K 1)                             PN 100K         kW                                 0.37
+ Maximum torque 20 °C (cold) 1)                   Mmax 20°C        Nm                                 3.75
+ Maximum torque 100K (warm) 1)                    Mmax 100K        Nm                                 3.46
+ Maximum current                                   Imax(eff)        A                                 7.1
+ Maximum speed (electrical)                        nmax el        1/min                           9,000
+ Maximum speed (mechanical)                       nmax mech       1/min                           9,000
+ Number of pole pairs                                 p                                                5
+ Torque constant at 20 °C 1)                         Km           Nm/A                                0.62
+ Voltage constant at 20 °C 1)                        KE        V/1000 min-1                           37.4
+ Winding resistance at 20 °C                         R12          Ohm                                 14.0
+ Winding inductance                                L12_min         mH                                 20.6
+ Leakage capacitance of the component               C ab           nF                                 0.83
+ Thermal time constant of winding                   Tth_W           s                                 12.1
+ Thermal time constant of motor                     Tth_M          min                                11.3
+ Mass                                               mmot           kg                  1.4                            1.7
+ Holding brake
+ Holding torque                                      M4            Nm                   0                            1.50
+--- 2258
+
+             MS2S03-C0BYN
+ Designation                                       Symbol          Unit       MS2S03-C0BYN-____0-_N         MS2S03-C0BYN-____1-_N
+ Standstill torque - 60K 1)                        M0 60K          Nm                             1.22
+ Standstill current - 60K                           I0 60K          A                             2.16
+ Standstill torque - 100K 1)                       M0 100K         Nm                             1.55
+ Standstill current - 100K                          I0 100K         A                             2.75
+ Moment of inertia of rotor 1)                       Jrot         kg*m2             0.000033                      0.0000348
+ Rated speed - 100K                                nN 100K        1/min                           5,370
+ Rated torque - 100K 1)                            MN 100K         Nm                             0.80
+ Rated current - 100K                              IN 100K          A                             1.56
+ Rated power - 100K 1)                             PN 100K         kW                             0.45
+ Maximum torque 20 °C (cold) 1)                   Mmax 20°C        Nm                                 7.0
+ Maximum torque 100K (warm) 1)                    Mmax 100K        Nm                             6.45
+ Maximum current                                   Imax(eff)        A                             13.0
+ Maximum speed (electrical)                        nmax el        1/min                           9,000
+ Maximum speed (mechanical)                       nmax mech       1/min                           9,000
+ Number of pole pairs                                 p                                               5
+ Torque constant at 20 °C 1)                         Km           Nm/A                            0.61
+ Voltage constant at 20 °C 1)                        KE        V/1000 min-1                       36.2
+ Winding resistance at 20 °C                         R12          Ohm                             5.55
+ Winding inductance                                L12_min         mH                                 9.3
+ Leakage capacitance of the component               C ab           nF                                 1.6
+ Thermal time constant of winding                   Tth_W           s                             12.1
+ Thermal time constant of motor                     Tth_M          min                            15.0
+ Mass                                               mmot           kg                  1.8                           2.2
+ Holding brake
+ Holding torque                                      M4            Nm                   0                           1.50
+--- 2480
+             7.3.1               Self-cooling
+             MS2S04-B0BTN
+ Designation                                       Symbol          Unit       MS2S04-B0BTN-____0-_N          MS2S04-B0BTN-____1-_N
+ Standstill torque - 60K 1)                        M0 60K          Nm                                 1.73
+ Standstill current - 60K                           I0 60K          A                                 2.23
+ Standstill torque - 100K 1)                       M0 100K         Nm                                 2.10
+ Standstill current - 100K                          I0 100K         A                                 2.72
+ Moment of inertia of rotor 1)                       Jrot         kg*m2              0.00006                       0.0000675
+ Rated speed - 100K                                nN 100K        1/min                           5,000
+ Rated torque - 100K 1)                            MN 100K         Nm                                 1.12
+ Rated current - 100K                              IN 100K          A                                 1.58
+ Rated power - 100K 1)                             PN 100K         kW                                 0.58
+ Maximum torque 20 °C (cold) 1)                   Mmax 20°C        Nm                                 6.30
+ Maximum torque 100K (warm) 1)                    Mmax 100K        Nm                                 5.85
+ Maximum current                                   Imax(eff)        A                                 9.9
+ Maximum speed (electrical)                        nmax el        1/min                           6,000
+ Maximum speed (mechanical)                       nmax mech       1/min                           6,000
+ Number of pole pairs                                 p                                                5
+ Torque constant at 20 °C 1)                         Km           Nm/A                                0.85
+ Voltage constant at 20 °C 1)                        KE        V/1000 min-1                           50.0
+ Winding resistance at 20 °C                         R12          Ohm                                 6.37
+ Winding inductance                                L12_min         mH                                 27.5
+ Leakage capacitance of the component               C ab           nF                                 1.1
+ Thermal time constant of winding                   Tth_W           s                                 32.0
+ Thermal time constant of motor                     Tth_M          min                                12.7
+ Mass                                               mmot           kg                  2.5                            3.2
+ Holding brake
+ Holding torque                                      M4            Nm                   0                            3.50
+--- 2598
+
+             MS2S04-C0BTN
+ Designation                                       Symbol          Unit       MS2S04-C0BTN-____0-_N          MS2S04-C0BTN-____1-_N
+ Standstill torque - 60K 1)                        M0 60K          Nm                                 2.80
+ Standstill current - 60K                           I0 60K          A                                 3.12
+ Standstill torque - 100K 1)                       M0 100K         Nm                                 3.50
+ Standstill current - 100K                          I0 100K         A                                 3.9
+ Moment of inertia of rotor 1)                       Jrot         kg*m2              0.0001                        0.0001075
+ Rated speed - 100K                                nN 100K        1/min                           4,000
+ Rated torque - 100K 1)                            MN 100K         Nm                                 1.72
+ Rated current - 100K                              IN 100K          A                                 2.09
+ Rated power - 100K 1)                             PN 100K         kW                                 0.72
+ Maximum torque 20 °C (cold) 1)                   Mmax 20°C        Nm                                 12.8
+ Maximum torque 100K (warm) 1)                    Mmax 100K        Nm                                 11.8
+ Maximum current                                   Imax(eff)        A                                 17.3
+ Maximum speed (electrical)                        nmax el        1/min                           6,000
+ Maximum speed (mechanical)                       nmax mech       1/min                           6,000
+ Number of pole pairs                                 p                                                5
+ Torque constant at 20 °C 1)                         Km           Nm/A                                0.97
+ Voltage constant at 20 °C 1)                        KE        V/1000 min-1                           59.8
+ Winding resistance at 20 °C                         R12          Ohm                                 3.42
+ Winding inductance                                L12_min         mH                                 17.9
+ Leakage capacitance of the component               C ab           nF                                 1.8
+ Thermal time constant of winding                   Tth_W           s                                 32.0
+ Thermal time constant of motor                     Tth_M          min                                16.0
+ Mass                                               mmot           kg                  3.5                            4.2
+ Holding brake
+ Holding torque                                      M4            Nm                   0                            3.50
+--- 2815
+             7.4.1               Self-cooling
+             MS2S05-B0BTN
+ Designation                                       Symbol          Unit       MS2S05-B0BTN-____0-_N          MS2S05-B0BTN-____1-_N
+ Standstill torque - 60K 1)                        M0 60K          Nm                                 3.75
+ Standstill current - 60K                           I0 60K          A                                 4.58
+ Standstill torque - 100K 1)                       M0 100K         Nm                                 4.45
+ Standstill current - 100K                          I0 100K         A                                 5.5
+ Moment of inertia of rotor 1)                       Jrot         kg*m2              0.00015                       0.000173
+ Rated speed - 100K                                nN 100K        1/min                           5,390
+ Rated torque - 100K 1)                            MN 100K         Nm                                 2.42
+ Rated current - 100K                              IN 100K          A                                 3.19
+ Rated power - 100K 1)                             PN 100K         kW                                 1.37
+ Maximum torque 20 °C (cold) 1)                   Mmax 20°C        Nm                             11.55
+ Maximum torque 100K (warm) 1)                    Mmax 100K        Nm                             10.65
+ Maximum current                                   Imax(eff)        A                                 16.8
+ Maximum speed (electrical)                        nmax el        1/min                           6,000
+ Maximum speed (mechanical)                       nmax mech       1/min                           6,000
+ Number of pole pairs                                 p                                                5
+ Torque constant at 20 °C 1)                         Km           Nm/A                                0.89
+ Voltage constant at 20 °C 1)                        KE        V/1000 min-1                           54.2
+ Winding resistance at 20 °C                         R12          Ohm                                 2.68
+ Winding inductance                                L12_min         mH                                 15.8
+ Leakage capacitance of the component               C ab           nF                                 1.21
+ Thermal time constant of winding                   Tth_W           s                                 34.0
+ Thermal time constant of motor                     Tth_M          min                                12.7
+ Mass                                               mmot           kg                  4.1                            5.4
+ Holding brake
+ Holding torque                                      M4            Nm                   0                            7.20
+--- 2936
+
+             MS2S05-C0BTN
+ Designation                                       Symbol          Unit       MS2S05-C0BTN-____0-_N          MS2S05-C0BTN-____1-_N
+ Standstill torque - 60K 1)                        M0 60K          Nm                                 6.00
+ Standstill current - 60K                           I0 60K          A                                 6.9
+ Standstill torque - 100K 1)                       M0 100K         Nm                                 7.15
+ Standstill current - 100K                          I0 100K         A                                 8.3
+ Moment of inertia of rotor 1)                       Jrot         kg*m2              0.00025                       0.000273
+ Rated speed - 100K                                nN 100K        1/min                           4,000
+ Rated torque - 100K 1)                            MN 100K         Nm                                 3.79
+ Rated current - 100K                              IN 100K          A                                 4.69
+ Rated power - 100K 1)                             PN 100K         kW                                 1.59
+ Maximum torque 20 °C (cold) 1)                   Mmax 20°C        Nm                                 22.6
+ Maximum torque 100K (warm) 1)                    Mmax 100K        Nm                                 20.8
+ Maximum current                                   Imax(eff)        A                                 29.6
+ Maximum speed (electrical)                        nmax el        1/min                           6,000
+ Maximum speed (mechanical)                       nmax mech       1/min                           6,000
+ Number of pole pairs                                 p                                                5
+ Torque constant at 20 °C 1)                         Km           Nm/A                                0.94
+ Voltage constant at 20 °C 1)                        KE        V/1000 min-1                           56.1
+ Winding resistance at 20 °C                         R12          Ohm                                 1.27
+ Winding inductance                                L12_min         mH                                 7.9
+ Leakage capacitance of the component               C ab           nF                                 1.5
+ Thermal time constant of winding                   Tth_W           s                                 34.0
+ Thermal time constant of motor                     Tth_M          min                                16.0
+ Mass                                               mmot           kg                  5.7                            7.0
+ Holding brake
+ Holding torque                                      M4            Nm                   0                            7.20

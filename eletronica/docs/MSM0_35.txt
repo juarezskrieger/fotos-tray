@@ -1,0 +1,31 @@
+https://www.boschrexroth.com/media/81d95d2f-7f87-4fce-bdf0-9fd461b92e7a
+['Synchronous Servomotors MSM']
+--- 837
+20/61           Bosch Rexroth AG                                                          DOK-MOTOR*-MSM********-DA05-EN-P
+                                                                                               Synchronous Servomotors MSM
+
+
+Technical data
+
+Designation                         Symbol     Unit                                        Definition
+                                                         Duration of the temperature rise to 63% of the final temperature of the motor
+                                                         housing at motor load with permissible S1 continuous torque. The thermal
+                                                         time constant is determined by the cooling type used.
+
+
+
+
+Thermal time constant                Tth
+
+
+
+
+                                                         ① : Chronological course of the motor housing temperature
+                                                         Θmax : Highest temperature (motor housing)
+                                                         Tth : Thermal time constant
+                                                         Maximum permissible speed of the motor. Centrifugal forces or bearing
+Maximum speed                        nmax      min-1     stress can result in mechanical and DC bus voltage can result in electrical
+                                                         limiting factors.
+Mass3)                                m            kg    Motor mass
+Ambient temperature during opera‐    Tamb                Admissible ambient temperature during operation
+tion

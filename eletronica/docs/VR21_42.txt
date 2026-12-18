@@ -1,0 +1,60 @@
+https://www.boschrexroth.com/media/98da090b-89ce-40ab-b076-052e743949bb
+['Rexroth IndraControl VR 21 Operating Panel']
+--- 471
+Housing                  Sheet steel, zinc-coated
+
+
+6/29                                                                   DOK-SUPPL*-VR21**.01**-IT02-EN-P
+VR 21                                                                           Bosch Rexroth AG
+                                                                                   Technical Data
+
+
+
+                          VR2104 Singletouch        VR2107 Singletouch        VR2109 Singletouch
+Front panel material      Aluminium, brushed, naturally anodized
+Enclosure rating          Front panel IP 65 according to DIN EN 60 529, rear side IP 20
+Central processing unit   ARM Cortex™-A8, 800 MHz with real-time clock
+Flash memory              256 MByte
+LPDDR memory              512 MByte
+Voltage supply            DC 24 V (use a 24 V power supply unit according to DIN EN 60742, classifi-
+                          cation VDE 0551, for example the power supply unit VAP01.1H-
+                          W23-024-010-NN, part number R911171065)
+Current consumption       0.2 A (typically at 24 V) 0.3 A (typically at 24 V) 0.6 A (typically at 24 V)
+                          0.3 A (maximum)         0.4 A (maximum)             0.7 A (maximum)
+Connection value          4.8 W                   7.2 W                       14.4 W
+Fuse                      Semiconductor fuse, resettable
+Reverse voltage protec-   Integrated
+tion
+USB                       Per USB port max. 500 mA, total current at all USB ports is max. 1 A.
+Weight                    Approx. 0.6 kg         Approx. 0.8 kg              Approx. 1.3 kg
+
+Tab. 7-1: Technical data of the VR 21 Singletouch
+--- 512
+Enclosure rating                   Front panel IP 65 according to DIN EN 60 529
+                                   Rear panel IP 20
+Central processing unit            ARM CortexTM-A8, 800 MHz with real-time clock
+Flash memory                       256 MByte
+LPDDR memory                       512 MByte
+
+
+
+DOK-SUPPL*-VR21**.01**-IT02-EN-P                                                                  7/29
+Bosch Rexroth AG                                                                           VR 21
+Standards
+
+
+
+                              VR2107 Multitouch                VR2109 Multitouch
+Voltage supply                DC 24 V (use a 24 V power supply unit according to DIN EN 60742,
+                              classification VDE 0551, for example the power supply unit
+                              VAP01.1H-W23-024-010-NN, part number R911171065)
+Current consumption           0.4 A (typically at 24 V)        0.7 A (typically at 24 V)
+                              0.5 A (maximum)                  0.8 A (maximum)
+Connection value              9.6 W                            16.8 W
+Fuse                          Semiconductor fuse, resettable
+Reverse voltage protection    Integrated
+USB                           Per USB port max. 500 mA, total current at all USB ports is max. 1
+                              A.
+Weight                        Approx. 0.8 kg                   Approx. 1.3 kg
+
+Tab. 7-2: Technical data of the VR 21 Multitouch
