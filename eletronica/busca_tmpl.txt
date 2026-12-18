@@ -1,0 +1,3 @@
+https://www.boschrexroth.com/api/content-search/dc-br-p/search.json?lang=pt&num=10&q=R911326467&getfields=searchdcprd_thumbnail.page_category.Search_dc_subtitle_1.Search_contenttype.Search_dc_thumbnail.description.Search_dc_subtitle_2_prd_grp.Search%252Edc_prd_grp.Search%252Edc_prd_subgrp_lv2.Search_dc_presslocation.Search_dc_pressdisplaydate.Search_dc_presslabelcontent.Search_dc_presslabeltopic.DCSext%252Ewtg_blogpicture.DCSext%252Ewtg_blogcategory.DCSext%252Ewtg_blogauthor.DCSext%252Ewtg_blogdate.Search%252Edc_fileextension.Search%252Edc_title_en.Search%252Edc_subtitle_en.Search%252Edc_subtitle_pt.Search%252Edc_title_pt
+
+{"query":"R911326467","postSearchNavigation":[],"time":1.65}
