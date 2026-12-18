@@ -1,0 +1,176 @@
+[
+ {
+  "ref_lista": "R911328445",
+  "codigo": "HCS01.1E-W0008-A-03-E-S3-EC-NN-NN-NN-FW",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911328446",
+  "codigo": "HCS01.1E-W0018-A-03-E-S3-EC-NN-NN-NN-FW",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911340084",
+  "codigo": "HCS01.1E-W0028-A-03-B-ET-EC-NN-S4-NN-FW",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911298115",
+  "codigo": "MRT360E-3N-0260-NNNN",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911296329",
+  "codigo": "MRT450E-3N-0350-NNNN",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911326017",
+  "codigo": "MST360E-0018-FH-N0KR-NNNN",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911378658",
+  "codigo": "MST450E-0011-NS-N0CN-NNNN",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173249",
+  "codigo": "S20-AI-4-I",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173341",
+  "codigo": "S20-AI-4-RTD",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173256",
+  "codigo": "S20-AI-4-U",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172536",
+  "codigo": "S20-AI-8",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172537",
+  "codigo": "S20-AI-8-RTD",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172545",
+  "codigo": "S20-AI-8-UTH",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173248",
+  "codigo": "S20-AO-4",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172538",
+  "codigo": "S20-AO-8",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172543",
+  "codigo": "S20-DI-16/1",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172533",
+  "codigo": "S20-DI-32/1",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173340",
+  "codigo": "S20-DI-64/1",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173745",
+  "codigo": "S20-DIDO-8/1",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172542",
+  "codigo": "S20-DO-16/1",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172534",
+  "codigo": "S20-DO-16/3",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911172535",
+  "codigo": "S20-DO-32/1",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173742",
+  "codigo": "S20-DO-64/1",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173906",
+  "codigo": "S20-EC-BK",
+  "ref_correta": "",
+  "candidatos": [
+   [
+    "R911385711",
+    "",
+    false
+   ]
+  ]
+ },
+ {
+  "ref_lista": "R911173247",
+  "codigo": "S20-PB-BK",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173318",
+  "codigo": "S20-S3-BK+",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173191",
+  "codigo": "S20-SSDI-8/4",
+  "ref_correta": "",
+  "candidatos": []
+ },
+ {
+  "ref_lista": "R911173192",
+  "codigo": "S20-SSDO-8/3",
+  "ref_correta": "",
+  "candidatos": []
+ }
+]
