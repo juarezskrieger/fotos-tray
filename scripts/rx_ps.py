@@ -4,7 +4,7 @@ H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537
 def ps(ref, lang):
     body={"q":ref,"lang":lang,"country":"BR","offset":0,"size":5,"searchType":"M","sort":"relevance:BR","categoryCountry":"BR","priceLists":{"values":["7180-PRICELIST"],"filterItems":False},"pimLang":lang,"facets":[],"filters":[]}
     try:
-        d=json.loads(urllib.request.urlopen(urllib.request.Request("https://www.boschrexroth.com/api/product-search",data=json.dumps(body).encode(),headers=H),timeout=20).read())
+        d=json.loads(urllib.request.urlopen(urllib.request.Request("https://www.boschrexroth.com/api/product-search",data=json.dumps(body).encode(),headers=H),timeout=15).read())
     except Exception as e: return {"erro":str(e)[:100]}
     it=[i for i in d.get("items",[]) if i.get("sku","").upper()==ref.upper()]
     return it[0] if it else {"n":d.get("totalCount",0)}
@@ -19,7 +19,11 @@ def one(ref):
             "en_short":g(en,"shortDescription") or g(en,"description"),"pt_short":g(pt,"shortDescription") or g(pt,"description"),
             "en_feat":" | ".join(en.get("features",[]) if isinstance(en.get("features"),list) else []),"pt_feat":" | ".join(pt.get("features",[]) if isinstance(pt.get("features"),list) else []),
             "chaves":",".join(sorted(en.keys()))[:300],"erro":en.get("erro","")}
+import time
 refs=open(sys.argv[1]).read().split()
-with cf.ThreadPoolExecutor(6) as ex: rows=list(ex.map(one,refs))
-w=csv.DictWriter(open("eletronica/rx_ps.csv","w",newline="",encoding="utf-8"),fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-print("achou",sum(r["achou"] for r in rows),"de",len(rows))
+f=open("eletronica/rx_ps.csv","w",newline="",encoding="utf-8"); w=None; t0=time.time()
+for i,ref in enumerate(refs):
+    r=one(ref)
+    if w is None: w=csv.DictWriter(f,fieldnames=list(r.keys())); w.writeheader()
+    w.writerow(r); f.flush(); print(i,ref,r["achou"],round(time.time()-t0),flush=True)
+    time.sleep(0.3)
