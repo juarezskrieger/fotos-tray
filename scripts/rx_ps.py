@@ -9,7 +9,7 @@ def ps(ref, lang):
     it=[i for i in d.get("items",[]) if i.get("sku","").upper()==ref.upper()]
     return it[0] if it else {"n":d.get("totalCount",0)}
 def one(ref):
-    en=ps(ref,"en"); pt=ps(ref,"pt")
+    en=ps(ref,"en"); pt={}
     def g(o,*k):
         for x in k:
             o=o.get(x,{}) if isinstance(o,dict) else {}
