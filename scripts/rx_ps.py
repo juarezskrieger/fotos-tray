@@ -4,7 +4,7 @@ H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537
 def ps(ref, lang):
     body={"q":ref,"lang":lang,"country":"BR","offset":0,"size":5,"searchType":"M","sort":"relevance:BR","categoryCountry":"BR","priceLists":{"values":["7180-PRICELIST"],"filterItems":False},"pimLang":lang,"facets":[],"filters":[]}
     try:
-        d=json.loads(urllib.request.urlopen(urllib.request.Request("https://www.boschrexroth.com/api/product-search",data=json.dumps(body).encode(),headers=H),timeout=60).read())
+        d=json.loads(urllib.request.urlopen(urllib.request.Request("https://www.boschrexroth.com/api/product-search",data=json.dumps(body).encode(),headers=H),timeout=20).read())
     except Exception as e: return {"erro":str(e)[:100]}
     it=[i for i in d.get("items",[]) if i.get("sku","").upper()==ref.upper()]
     return it[0] if it else {"n":d.get("totalCount",0)}
