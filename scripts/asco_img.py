@@ -2,7 +2,7 @@
 import json, re, io, os, asyncio
 from PIL import Image
 from playwright.async_api import async_playwright
-B='https://discreteautomation.emerson.com/product/'
+B='https://discreteautomation.emerson.com/product/asco-'
 sl=json.load(open('asco/slugs.json',encoding='utf-8')); os.makedirs('asco/cand',exist_ok=True)
 res={f:[] for f in sl}; seen={}
 jobs=[(f,s) for f,ss in sl.items() for s in ss]

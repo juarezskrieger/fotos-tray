@@ -1,550 +1,80 @@
 {
-"Bobina ?": [
-"asco-43004473",
-"asco-43004472"
-],
-"Bobina EMXX": [
-"asco-400967-002-d"
-],
-"Bobina M12": [
-"asco-400525-125",
-"asco-400914-542",
-"asco-272614-058-d"
-],
-"Bobina M6": [
-"asco-103833-004-b",
-"asco-238214-032-d",
-"asco-400325-242"
-],
-"Bobina MXX": [
-"asco-064982-004-b",
-"asco-400426-128",
-"asco-400425-342"
-],
-"Bobina XM5": [
-"asco-400127-091",
-"asco-400904-542",
-"asco-400127-090"
-],
-"Jogo de Reparo para Bobina": [
-"asco-238714-034d",
-"asco-238714-902d",
-"asco-238214-058d"
-],
-"Jogo de Reparo para Válvula": [
-"asco-212055-v",
-"asco-208441",
-"asco-099266"
-],
-"Operador Solenoide 8003 EF": [
-"asco-efx8003g001v",
-"asco-8003g001v",
-"asco-ef8003g300",
-"asco-8003g300"
-],
-"Operador Solenoide 8003 JPIS": [
-"asco-jpis8003b304",
-"asco-8003b304"
-],
-"Operador Solenoide 8200 EF": [
-"asco-ef8200g001",
-"asco-8200g001"
-],
-"Operador Solenoide 8342 X": [
-"asco-x8342b001",
-"asco-8342b001"
-],
-"Peça": [
-"asco-p699at502467001",
-"asco-162655-013",
-"asco-/kjc131206"
-],
-"Válvula Solenoide 189 -": [
-"asco-18900032-35ac",
-"asco-18900033-01ac"
-],
-"Válvula Solenoide 210 X": [
-"asco-x210520224005f6",
-"asco-210520224005f6"
-],
-"Válvula Solenoide 222 X": [
-"asco-x222520224007hf",
-"asco-222520224007hf",
-"asco-x222520224006hf",
-"asco-222520224006hf"
-],
-"Válvula Solenoide 257 X": [
-"asco-x257519462001f1",
-"asco-257519462001f1"
-],
-"Válvula Solenoide 262 X": [
-"asco-x262527457001f6",
-"asco-262527457001f6",
-"asco-x262520224008f6",
-"asco-262520224008f6"
-],
-"Válvula Solenoide 302 -": [
-"asco-30211106d-04d"
-],
-"Válvula Solenoide 362 -": [
-"asco-8362a101h181cf1"
-],
-"Válvula Solenoide 8210 -": [
-"asco-u8210d001",
-"asco-8210d001",
-"asco-u8210d002",
-"asco-8210d002"
-],
-"Válvula Solenoide 8210 EF": [
-"asco-ef8210g022",
-"asco-8210g022",
-"asco-ef8210g112",
-"asco-8210g112"
-],
-"Válvula Solenoide 8210 PV": [
-"asco-pv8210d004v",
-"asco-8210d004v",
-"asco-pv8210d002",
-"asco-8210d002"
-],
-"Válvula Solenoide 8210 PVX": [
-"asco-pvx8210d009v",
-"asco-8210d009v",
-"asco-pvx8210d004v",
-"asco-8210d004v"
-],
-"Válvula Solenoide 8210 SC": [
-"asco-scx8210c094",
-"asco-8210c094",
-"asco-scx8210c013",
-"asco-8210c013"
-],
-"Válvula Solenoide 8210 SDC": [
-"asco-sdc8210d095a",
-"asco-8210d095a",
-"asco-sdc8210-112a",
-"asco-8210-112a"
-],
-"Válvula Solenoide 8215 SC": [
-"asco-scx8215b070",
-"asco-8215b070",
-"asco-sc8215c053",
-"asco-8215c053"
-],
-"Válvula Solenoide 8222 SC": [
-"asco-sc8222a047",
-"asco-8222a047",
-"asco-sc8222a076",
-"asco-8222a076"
-],
-"Válvula Solenoide 8262 -": [
-"asco-u8262c014",
-"asco-8262c014",
-"asco-u8262d022",
-"asco-8262d022"
-],
-"Válvula Solenoide 8262 EF": [
-"asco-ef8262g142t",
-"asco-8262g142t",
-"asco-ef8262g002",
-"asco-8262g002"
-],
-"Válvula Solenoide 8262 SC": [
-"asco-scx8262c090",
-"asco-8262c090",
-"asco-sc8262d019v",
-"asco-8262d019v"
-],
-"Válvula Solenoide 8262 SDC": [
-"asco-sdc8262d232a",
-"asco-8262d232a"
-],
-"Válvula Solenoide 8262 UX": [
-"asco-ux8262c002",
-"asco-8262c002",
-"asco-ux8262c002e",
-"asco-8262c002e"
-],
-"Válvula Solenoide 8263 EF": [
-"asco-ef8263g331v",
-"asco-8263g331v"
-],
-"Válvula Solenoide 8263 SC": [
-"asco-sc8263b232",
-"asco-8263b232"
-],
-"Válvula Solenoide 8263 SDC": [
-"asco-sdc8263b232a",
-"asco-8263b232a",
-"asco-sdc8263a304a",
-"asco-8263a304a"
-],
-"Válvula Solenoide 8314 EF": [
-"asco-ev8314g301",
-"asco-8314g301",
-"asco-evmf8314g301"
-],
-"Válvula Solenoide 8314 EM": [
-"asco-em8314a300",
-"asco-8314a300"
-],
-"Válvula Solenoide 8314 WSEM": [
-"asco-wsem8314a300",
-"asco-8314a300",
-"asco-wsem8314a301",
-"asco-8314a301"
-],
-"Válvula Solenoide 8314 WSEMT": [
-"asco-wsemt8314a301",
-"asco-8314a301"
-],
-"Válvula Solenoide 8316 EF": [
-"asco-evht8316h301",
-"asco-8316h301",
-"asco-ef8316g301",
-"asco-8316g301"
-],
-"Válvula Solenoide 8316 EM": [
-"asco-em8316a304",
-"asco-8316a304"
-],
-"Válvula Solenoide 8316 JPIS": [
-"asco-jpis8316b301",
-"asco-8316b301"
-],
-"Válvula Solenoide 8316 SC": [
-"asco-sc8316b074",
-"asco-8316b074",
-"asco-scht8316a064",
-"asco-8316a064"
-],
-"Válvula Solenoide 8316 WSEM": [
-"asco-wsem8316a381v",
-"asco-8316a381v"
-],
-"Válvula Solenoide 8316 WSEMT": [
-"asco-wsemt8316a381v",
-"asco-8316a381v",
-"asco-wsemt8316a384v",
-"asco-8316a384v"
-],
-"Válvula Solenoide 8320 -": [
-"asco-u8320a015",
-"asco-8320a015"
-],
-"Válvula Solenoide 8320 EF": [
-"asco-ef8320g194",
-"asco-8320g194",
-"asco-ef8320g192",
-"asco-8320g192"
-],
-"Válvula Solenoide 8320 PV": [
-"asco-pv8320a192",
-"asco-8320a192",
-"asco-pv8320a184",
-"asco-8320a184"
-],
-"Válvula Solenoide 8320 SC": [
-"asco-sc8320a089",
-"asco-8320a089",
-"asco-sc8320a182",
-"asco-8320a182"
-],
-"Válvula Solenoide 8321 EF": [
-"asco-ef8321g002",
-"asco-8321g002",
-"asco-ef8321g001",
-"asco-8321g001"
-],
-"Válvula Solenoide 8321 SC": [
-"asco-sc8321a002",
-"asco-8321a002"
-],
-"Válvula Solenoide 8327 EM": [
-"asco-em8327b101",
-"asco-8327b101"
-],
-"Válvula Solenoide 8327 EMT": [
-"asco-emt8327b102",
-"asco-8327b102",
-"asco-emt8327b101",
-"asco-8327b101"
-],
-"Válvula Solenoide 8327 NF": [
-"asco-nf8327b302",
-"asco-8327b302"
-],
-"Válvula Solenoide 8327 NFX": [
-"asco-nfx8327b102",
-"asco-8327b102"
-],
-"Válvula Solenoide 8327 WSEM": [
-"asco-wsem8327b102",
-"asco-8327b102"
-],
-"Válvula Solenoide 8327 WSEMT": [
-"asco-wsemt8327b102",
-"asco-8327b102"
-],
-"Válvula Solenoide 8327 WSNF": [
-"asco-wsnf8327b102",
-"asco-8327b102"
-],
-"Válvula Solenoide 8342 SC": [
-"asco-sc8342b001",
-"asco-8342b001",
-"asco-sc8342b003",
-"asco-8342b003"
-],
-"Válvula Solenoide 8344 EF": [
-"asco-ef8344g070",
-"asco-8344g070"
-],
-"Válvula Solenoide 8362 -": [
-"asco-8362a101h181cf1",
-"asco-8362a301fs81hf1"
-],
-"Válvula Solenoide 8523 SC": [
-"asco-scx8523-043t",
-"asco-8523-043t"
-],
-"Válvula Solenoide 8551 EF": [
-"asco-ef8551g401",
-"asco-8551g401",
-"asco-ev8551g321",
-"asco-8551g321"
-],
-"Válvula Solenoide 8551 EM": [
-"asco-em8551b301",
-"asco-8551b301"
-],
-"Válvula Solenoide 8551 JPIS": [
-"asco-jpis8551b305",
-"asco-8551b305",
-"asco-jpis8551b313",
-"asco-8551b313"
-],
-"Válvula Solenoide 8551 SC": [
-"asco-schc8551b405",
-"asco-8551b405",
-"asco-sc8551a001ms",
-"asco-8551a001ms"
-],
-"Válvula Solenoide 8551 WSEMT": [
-"asco-wsemt8551a313",
-"asco-8551a313",
-"asco-wsemt8551b301",
-"asco-8551b301"
-],
-"Válvula Solenoide ? X": [
-"asco-x262539622001f1",
-"asco-262539622001f1",
-"asco-x955535567001f1",
-"asco-955535567001f1"
-],
-"Válvula Solenoide A210 EF": [
-"asco-efa210g094",
-"asco-a210g094",
-"asco-8210g094",
-"asco-efa210g095",
-"asco-a210g095",
-"asco-8210g095"
-],
-"Válvula Solenoide A210 SC": [
-"asco-sca210c094",
-"asco-a210c094",
-"asco-8210c094",
-"asco-scxa210c093",
-"asco-a210c093",
-"asco-8210c093"
-],
-"Válvula Solenoide A262 EF": [
-"asco-efa262g002",
-"asco-a262g002",
-"asco-8262g002"
-],
-"Válvula Solenoide A262 SC": [
-"asco-sca262c002",
-"asco-a262c002",
-"asco-8262c002"
-],
-"Válvula Solenoide A262 U": [
-"asco-ua262c013",
-"asco-a262c013",
-"asco-8262c013",
-"asco-ua262c002",
-"asco-a262c002",
-"asco-8262c002"
-],
-"Válvula Solenoide A262 UX": [
-"asco-uxa262c090",
-"asco-a262c090",
-"asco-8262c090",
-"asco-uxa262c002",
-"asco-a262c002",
-"asco-8262c002"
-],
-"Válvula Solenoide A320 EF": [
-"asco-efa320g194",
-"asco-a320g194",
-"asco-8320g194",
-"asco-efhca320g184",
-"asco-a320g184",
-"asco-8320g184"
-],
-"Válvula Solenoide A320 SC": [
-"asco-sca320a194",
-"asco-a320a194",
-"asco-8320a194"
-],
-"Válvula Solenoide G523 SC": [
-"asco-scxg523-043t",
-"asco-g523-043t",
-"asco-8523-043t"
-],
-"Válvula Solenoide G551 EF": [
-"asco-efg551g301",
-"asco-g551g301",
-"asco-8551g301",
-"asco-efg551g401",
-"asco-g551g401",
-"asco-8551g401"
-],
-"Válvula Solenoide G551 PV": [
-"asco-pvg551a017ms",
-"asco-g551a017ms",
-"asco-8551a017ms",
-"asco-pvg551a005ms",
-"asco-g551a005ms",
-"asco-8551a005ms"
-],
-"Válvula Solenoide G551 SC": [
-"asco-scg551a005ms",
-"asco-g551a005ms",
-"asco-8551a005ms",
-"asco-scg551a017ms",
-"asco-g551a017ms",
-"asco-8551a017ms"
-],
-"Válvula Solenoide R210 EF": [
-"asco-efr210g004",
-"asco-r210g004",
-"asco-8210g004",
-"asco-efr210g002",
-"asco-r210g002",
-"asco-8210g002"
-],
-"Válvula Solenoide R210 SC": [
-"asco-scr210c035",
-"asco-r210c035",
-"asco-8210c035"
-],
-"Válvula Solenoide R222 SC": [
-"asco-scr222b004",
-"asco-r222b004",
-"asco-8222b004"
-],
-"Válvula Solenoide R262 EF": [
-"asco-efr262g020v",
-"asco-r262g020v",
-"asco-8262g020v"
-],
-"Válvula Solenoide R262 SC": [
-"asco-scr262d020v",
-"asco-r262d020v",
-"asco-8262d020v",
-"asco-scr262d020",
-"asco-r262d020",
-"asco-8262d020"
-],
-"Válvula Solenoide R314 EF": [
-"asco-efr314g300",
-"asco-r314g300",
-"asco-8314g300"
-],
-"Válvula Solenoide R523 SC": [
-"asco-scxr523-043t",
-"asco-r523-043t",
-"asco-8523-043t",
-"asco-scxr523-043",
-"asco-r523-043",
-"asco-8523-043"
-],
-"Válvula de Assento Angular 290 E": [
-"asco-e290d7250da0000",
-"asco-290d7250da0000",
-"asco-8290d7250da0000",
-"asco-e290d0450da0000",
-"asco-290d0450da0000",
-"asco-8290d0450da0000"
-],
-"Válvula de Pulso 353 -": [
-"asco-g353k211sga00fh",
-"asco-353k211sga00fh",
-"asco-8353k211sga00fh",
-"asco-g353k311s1a00f1",
-"asco-353k311s1a00f1",
-"asco-8353k311s1a00f1"
-],
-"Válvula de Pulso 8353 -": [
-"asco-8353c035j",
-"asco-8353-056j"
-],
-"Válvula de Pulso 8353 EF": [
-"asco-ef8353j039v",
-"asco-8353j039v",
-"asco-ef8353g041j",
-"asco-8353g041j"
-],
-"Válvula de Pulso 8353 PV": [
-"asco-pv8353-041j",
-"asco-8353-041j",
-"asco-pv8353-039j",
-"asco-8353-039j"
-],
-"Válvula de Pulso 8353 PVX": [
-"asco-pvx8353-041j",
-"asco-8353-041j"
-],
-"Válvula de Pulso 8353 SC": [
-"asco-sc8353-141j",
-"asco-8353-141j",
-"asco-sc8353a051j",
-"asco-8353a051j"
-],
-"Válvula de Pulso G353 PV": [
-"asco-pvg353-041j",
-"asco-g353-041j",
-"asco-8353-041j",
-"asco-pvg353-039j",
-"asco-g353-039j",
-"asco-8353-039j"
-],
-"Válvula de Pulso G353 SC": [
-"asco-scg353a050j",
-"asco-g353a050j",
-"asco-8353a050j"
-],
-"Válvula de Pulso R353 -": [
-"asco-r353c035j",
-"asco-353c035j",
-"asco-8353c035j",
-"asco-r353h038j",
-"asco-353h038j",
-"asco-8353h038j"
-],
-"Válvula de Pulso R353 EF": [
-"asco-efr353j039j",
-"asco-r353j039j",
-"asco-8353j039j",
-"asco-efr353g041j",
-"asco-r353g041j",
-"asco-8353g041j"
-],
-"Válvula de Pulso R353 SC": [
-"asco-scr353-041j",
-"asco-r353-041j",
-"asco-8353-041j",
-"asco-scxr353-041j"
+"262": [
+"8262g002",
+"8262g022",
+"8262h002",
+"8263g332",
+"8262g080"
+],
+"320": [
+"8320g184",
+"8320g174",
+"8320g194",
+"8321g001",
+"8314g300",
+"8314g301"
+],
+"353": [
+"8353g041",
+"8353g051",
+"8353g053",
+"8353g050",
+"8353g043",
+"8353g141"
+],
+"222": [
+"8222g047",
+"8222g004",
+"8222g049",
+"8222g002",
+"8220g002"
+],
+"215": [
+"8215g020",
+"8215g050",
+"8215g070",
+"8215b070"
+],
+"523": [
+"8523g043",
+"8523g043t",
+"8523-043"
+],
+"342": [
+"8342g001",
+"8344g070",
+"8344g074",
+"8345g001"
+],
+"290": [
+"290d0450",
+"290d",
+"e290",
+"290-series"
+],
+"189": [
+"189",
+"189-series"
+],
+"003": [
+"8003g001",
+"8003g300",
+"8003g002"
+],
+"8200": [
+"8200g001"
+],
+"210ef": [
+"ef8210g094",
+"ef8210g002",
+"ev8210g094"
+],
+"551": [
+"8551g401",
+"8551a001ms",
+"g551"
+],
+"202": [
+"8202g002"
 ]
 }
