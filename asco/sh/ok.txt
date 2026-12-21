@@ -1,4 +1,1 @@
-ef8210g002|https://d3501hjdis3g5w.cloudfront.net/images/products/zoom/ef8210g002-24v-1.jpg|(448, 448)
-238610-032-d|https://d3501hjdis3g5w.cloudfront.net/images/products/zoom/238610-032-d-1.jpg|(500, 500)
-238710-006-d|https://d3501hjdis3g5w.cloudfront.net/images/products/zoom/238710-006-d-1.jpg|(500, 500)
-272610-032-d|https://d3501hjdis3g5w.cloudfront.net/images/products/zoom/272610-032-d-1.jpg|(500, 500)
+
