@@ -2,7 +2,7 @@ name: Fotos Asco (busca)
 on:
   push:
     branches: ["claude/**"]
-    paths: ["asco/slugs.json", "scripts/asco_img.py", ".github/workflows/asco_fotos.yml"]
+    paths: ["asco/urls.txt", "asco/slugs.json", "scripts/asco_img.py", ".github/workflows/asco_fotos.yml"]
 permissions:
   contents: write
 jobs:
@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pillow playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/asco_urls.py
+        continue-on-error: true
       - run: python scripts/asco_img.py
         timeout-minutes: 40
         continue-on-error: true
