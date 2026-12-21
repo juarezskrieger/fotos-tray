@@ -14,7 +14,7 @@ async def worker(ctx,q):
             await page.goto(B+s,timeout=45000,wait_until='domcontentloaded')
             try: await page.wait_for_selector('img[src*="cms/delivery/media"]',timeout=15000)
             except Exception: pass
-            await page.wait_for_timeout(2500)
+            await page.wait_for_timeout(7000)
             tit=(await page.title())[:120]
             h1=await page.evaluate("()=>{const e=document.querySelector('h1');return e?e.innerText:''}")
             imgs=await page.evaluate("()=>[...document.querySelectorAll('img')].map(i=>[i.currentSrc||i.src,i.alt||'',i.naturalWidth])")
