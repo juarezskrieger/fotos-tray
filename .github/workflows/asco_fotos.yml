@@ -1,0 +1,21 @@
+name: Fotos Asco (busca)
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["asco/slugs.json", "scripts/asco_img.py", ".github/workflows/asco_fotos.yml"]
+permissions:
+  contents: write
+jobs:
+  busca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python scripts/asco_img.py
+        timeout-minutes: 40
+        continue-on-error: true
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add asco
+          git diff --cached --quiet || (git commit -m "Busca fotos Asco" && git push)
