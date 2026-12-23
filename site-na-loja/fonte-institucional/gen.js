@@ -96,9 +96,9 @@ const home=`<section class="fx-hero">${flow}<div class="c"><div class="t"><h1>${
 <section class="fx-sec"><div class="c"><h2>Nossas unidades</h2>${unid()}</div></section>${cta()}`;
 const P={servicos:X.servicos(),solucoes:X.solucoes(),orcamento:X.orcamento(),marcas:X.marcas()};
 for(const m of MENU)for(const i of(m.p?[[m.n,m.p]]:m.i))P[i[1]]=X[i[1]]?X[i[1]]():generic(i[1],D.P[i[1]],m);
-const order=['Empresa','Soluções','Serviços','Marcas','Contato'].map(M);
+const order=['Empresa','Soluções','Serviços','Marcas','Na Prática','Contato'].map(M);
 const nav=order.map(m=>`<li class="fx-i${m.i.length?' s':''}${m.i.length>8?' w':''}"><a href="/?ver=${m.p||hub[m.n]}"><div class="name">${m.n}</div></a>${m.i.length?`<div class="fx-drop">${m.g.map((g,k)=>`<div>${g?`<b>${g}</b>`:''}${m.i.filter(i=>i[3]===k).map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>`:''}</li>`).join('');
-const mob='<strong>Institucional</strong>'+[...order.slice(0,4),M('Na Prática'),order[4]].map(m=>m.i.length?`<details><summary>${m.n}</summary>${hub[m.n]&&m.n!=='Contato'?`<a href="/?ver=${hub[m.n]}">Ver tudo</a>`:''}${m.i.map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</details>`:`<a href="/?ver=${m.p}">${m.n}</a>`).join('')+'<a href="/?ver=orcamento">Solicitar orçamento</a>';
+const mob='<strong>Institucional</strong>'+order.map(m=>m.i.length?`<details><summary>${m.n}</summary>${hub[m.n]&&m.n!=='Contato'?`<a href="/?ver=${hub[m.n]}">Ver tudo</a>`:''}${m.i.map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</details>`:`<a href="/?ver=${m.p}">${m.n}</a>`).join('')+'<a href="/?ver=orcamento">Solicitar orçamento</a>';
 const cols=[M('Soluções'),M('Marcas'),M('Serviços')].map(m=>`<div class="g${m.g.length>1?' d':''}"><a class="h" href="/?ver=${hub[m.n]}">${m.n}</a>${m.g.map((g,k)=>`<div><b>${g}</b>${m.i.filter(i=>i[3]===k).map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>`).join('');
 const painel=`${flow}<div class="c"><div class="big">${[['Empresa','empresa'],['Na Prática','na-pratica'],['Contato','contato'],['Orçamento','orcamento']].map(x=>`<a href="/?ver=${x[1]}">${x[0]}</a>`).join('')}</div>${cols}</div>`;
 const topo=`<div class="container"><ul class="fx-inst">${nav}</ul><p><span>${HOR}</span><a href="tel:+554721033400">(47) 2103-3400</a></p></div>`;
