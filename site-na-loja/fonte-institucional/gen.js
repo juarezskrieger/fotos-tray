@@ -12,7 +12,7 @@ const btn=(t,u,alt)=>`<a class="fx-btn${alt?' alt':''}" ${H(u)}><span>${E(t)}</s
 const split=t=>t.split(' ').map((w,i)=>`<span class="w"><i style="--i:${i}">${E(w)}</i></span>`).join(' ');
 const yt=(id,v)=>`<button type="button" class="fx-yt${v?' v':''}" data-yt="${E(id)}" aria-label="Assistir ao vídeo"><img loading="lazy" src="https://i.ytimg.com/vi/${E(id)}/hqdefault.jpg" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></button>`;
 const name={};MENU.forEach(m=>m.p?name[m.p]=m.n:m.i.forEach(i=>name[i[1]]=i[0]));
-const hub={'Serviços':'servicos','Soluções':'solucoes','Contato':'contato'};
+const hub={'Serviços':'servicos','Soluções':'solucoes','Contato':'contato','Marcas':'marcas'};
 const flow='<canvas class="fx-flow" data-flow aria-hidden="true"></canvas>';
 function hero(t,lead,img,btns,crumb){
  const cr=`<nav class="fx-crumb" aria-label="Caminho"><a href="/?ver=inicio">Início</a>${crumb?`<span>/</span><a href="/?ver=${crumb[1]}">${crumb[0]}</a>`:''}</nav>`;
@@ -51,7 +51,16 @@ const M=n=>MENU.find(m=>m.n===n);
 const linkcards=a=>`<div class="fx-links">${a.map(x=>`<a class="tl" ${H(x[1])}><span>${E(x[0])}${x[2]?`<small>${E(x[2])}</small>`:''}</span>${AR}</a>`).join('')}</div>`;
 const hubPg=(n,lead)=>{const m=M(n);return hero(n,[lead],'',btn('Solicitar orçamento',ORC),null)+m.g.map((g,k)=>wrap(`<h2>${g}</h2><div class="fx-rel">${m.i.filter(i=>i[3]===k).map(x=>`<a class="fx-tile tl" ${H('?ver='+x[1])}>${im(D.P[x[1]].h)}<h3>${E(x[0])}</h3></a>`).join('')}</div>`,'rv')).join('')+cta()};
 const emp=D.P.empresa;
+const LG='https://images.tcdn.com.br/files/1503140/themes/27/img/settings/';
+const BR=[
+['rexroth','Bosch Rexroth',['1-wNOi14vje9'],'Hidráulica e eletrônica para controlar, acionar e mover máquinas, do componente avulso à automação completa.',['Bombas e motores','Válvulas','Servomotores e drives','ctrlX AUTOMATION'],'~2026/10/Banner-Fluipress.png','solucoes-bosch-rexroth',[['Ver produtos','/bosch-rexroth']]],
+['emerson','Emerson',['5-pyHTBoKsZO'],'Pneumática Aventics e controle de fluidos ASCO, com TopWorx, Tescom e Numatics para posição, pressão e válvulas.',['Aventics','ASCO','TopWorx','Tescom','Numatics'],'~2026/12/Hero-desktop-Emerson-correto.jpg','solucoes-emerson',[['Produtos Aventics','/aventics'],['Produtos ASCO','/emerson-asco']]],
+['gemels','Gemels',['2-m2uWdYL4vy'],'Distribuidor autorizado para todo o Brasil. Válvulas de esfera de alta pressão, engates e juntas para sistemas hidráulicos.',['Válvulas de esfera','Engates rápidos','Juntas rotativas','Válvulas hidráulicas'],'~2024/04/IMG_5589-scaled-1.jpg','solucoes-gemels',[['Ver produtos','/gemels']]],
+['hydrotechnik','Hydrotechnik',['4-RMK4MeCBxL'],'Distribuidor autorizado para todo o Brasil. Tomadores de pressão MINIMESS® para medir e coletar amostras sem vazamento.',['Tomadores de pressão','Enchimento de gás','Alta pressão','Hidrogênio'],'~2025/06/minimess-detail2.jpg','solucoes-hydrotechnik',[['Ver produtos','/hydrotechnik']]]];
 const X={
+marcas:()=>`<section class="fx-ph solo fx-mk">${flow}<div class="c"><div class="fx-ph-t"><nav class="fx-crumb" aria-label="Caminho"><a href="/?ver=inicio">Início</a></nav><h1>${split('As marcas por trás do movimento')}</h1><p>Trabalhamos com fabricantes reconhecidos no mundo todo e ajudamos você a escolher o componente certo de cada um.</p></div><div class="lg">${BR.map(b=>`<button type="button" data-go="mk-${b[0]}" aria-label="Ir para ${b[1]}"><img src="${LG+b[2][0]}.png" alt="${b[1]}"></button>`).join('')}</div></div></section>
+<div class="c fx-pil">${BR.map((b,i)=>`<div id="mk-${b[0]}"></div><article style="--n:${i}"><div class="t"><span class="lo"><img src="${LG+b[2][0]}.png" alt=""></span><h2>${b[1]}</h2><p>${b[3]}</p><ul>${b[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="fx-btns">${btn('Conhecer as soluções','?ver='+b[6])}${b[7].map(x=>btn(x[0],x[1],1)).join('')}</div></div><div class="m">${im(b[5])}</div></article>`).join('')}</div>`
+ +wrap('<h2>Também na nossa loja</h2>'+linkcards([['Hengst','/hengst','Filtros hidráulicos e elementos filtrantes'],['Trafag','/trafag','Transmissores e sensores de pressão'],['Settima','/settima','Bombas de fuso'],['Temposonics','/temposonics','Sensores de posição']]),'tint')+cta(),
 servicos:()=>hubPg('Serviços','Manutenção e conserto de componentes hidráulicos, pneumáticos e eletrônicos, na oficina e em campo.'),
 solucoes:()=>hubPg('Soluções','Projeto e fabricação de sistemas para automação industrial, com as marcas que distribuímos.'),
 'na-pratica':()=>hero('Na Prática',['Artigos técnicos e projetos desenvolvidos pela equipe da Fluipress.'],'~2026/12/sistemas-de-filtragem-hidraulica-blog.jpg','')+wrap(`<h2>Artigos</h2><div class="fx-posts">${posts(D.posts.filter(p=>p.i))}</div>`)+wrap(`<h2>Projetos entregues</h2><div class="fx-posts sm">${posts(D.posts.filter(p=>!p.i))}</div>`,'tint')+cta(),
@@ -85,14 +94,14 @@ const home=`<section class="fx-hero">${flow}<div class="c"><div class="t"><h1>${
 <section class="fx-sec tint"><div class="c"><div class="fx-hh"><h2>Na Prática</h2>${btn('Ver todos os artigos','?ver=na-pratica',1)}</div><div class="fx-posts lead rv">${posts(D.posts.slice(0,3))}</div></div></section>
 <section class="fx-sec fx-cli"><div class="c"><h2>Clientes</h2></div><div class="fx-mq"><div class="tr">${[0,1].map(k=>`<div${k?' aria-hidden="true"':''}>${cli.map(u=>im(u)).join('')}</div>`).join('')}</div></div></section>
 <section class="fx-sec"><div class="c"><h2>Nossas unidades</h2>${unid()}</div></section>${cta()}`;
-const P={servicos:X.servicos(),solucoes:X.solucoes(),orcamento:X.orcamento()};
+const P={servicos:X.servicos(),solucoes:X.solucoes(),orcamento:X.orcamento(),marcas:X.marcas()};
 for(const m of MENU)for(const i of(m.p?[[m.n,m.p]]:m.i))P[i[1]]=X[i[1]]?X[i[1]]():generic(i[1],D.P[i[1]],m);
-const order=['Serviços','Soluções','Empresa','Na Prática','Contato'].map(M);
+const order=['Empresa','Soluções','Serviços','Marcas','Contato'].map(M);
 const nav=order.map(m=>`<li class="fx-i${m.i.length?' s':''}${m.i.length>8?' w':''}"><a href="/?ver=${m.p||hub[m.n]}"><div class="name">${m.n}</div></a>${m.i.length?`<div class="fx-drop">${m.g.map((g,k)=>`<div>${g?`<b>${g}</b>`:''}${m.i.filter(i=>i[3]===k).map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>`:''}</li>`).join('');
-const mob='<strong>Institucional</strong>'+order.map(m=>m.i.length?`<details><summary>${m.n}</summary>${m.i.map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</details>`:`<a href="/?ver=${m.p}">${m.n}</a>`).join('')+'<a href="/?ver=orcamento">Solicitar orçamento</a>';
-const cols=[M('Serviços'),M('Soluções')].map(m=>`<div class="g"><a class="h" href="/?ver=${hub[m.n]}">${m.n}</a>${m.g.map((g,k)=>`<div><b>${g}</b>${m.i.filter(i=>i[3]===k).map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>`).join('');
+const mob='<strong>Institucional</strong>'+[...order.slice(0,4),M('Na Prática'),order[4]].map(m=>m.i.length?`<details><summary>${m.n}</summary>${hub[m.n]&&m.n!=='Contato'?`<a href="/?ver=${hub[m.n]}">Ver tudo</a>`:''}${m.i.map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</details>`:`<a href="/?ver=${m.p}">${m.n}</a>`).join('')+'<a href="/?ver=orcamento">Solicitar orçamento</a>';
+const cols=[M('Soluções'),M('Marcas'),M('Serviços')].map(m=>`<div class="g${m.g.length>1?' d':''}"><a class="h" href="/?ver=${hub[m.n]}">${m.n}</a>${m.g.map((g,k)=>`<div><b>${g}</b>${m.i.filter(i=>i[3]===k).map(i=>`<a href="/?ver=${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>`).join('');
 const painel=`${flow}<div class="c"><div class="big">${[['Empresa','empresa'],['Na Prática','na-pratica'],['Contato','contato'],['Orçamento','orcamento']].map(x=>`<a href="/?ver=${x[1]}">${x[0]}</a>`).join('')}</div>${cols}</div>`;
-const topo=`<div class="container"><p><a href="tel:+554721033400">(47) 2103-3400</a><span>${HOR}</span></p><ul class="fx-inst">${nav}</ul></div>`;
+const topo=`<div class="container"><ul class="fx-inst">${nav}</ul><p><span>${HOR}</span><a href="tel:+554721033400">(47) 2103-3400</a></p></div>`;
 const conta=`<div class="hd">${flow}<button type="button" class="x" data-x aria-label="Fechar">&times;</button><h2>Sua conta Fluipress</h2><p>Acompanhe pedidos, repita compras e guarde seus endereços.</p></div><div class="bd"><h3>Já tenho cadastro</h3><p>Entre com e-mail, CPF ou CNPJ.</p>${btn('Entrar','/my-account/login')}<hr><h3>Primeira compra</h3><p>O cadastro serve para pessoa física ou empresa.</p>${btn('Criar conta','/cadastro',1)}<a class="lk" href="/?ver=orcamento">Só quero um orçamento, sem cadastro</a></div>`;
 fs.writeFileSync(__dirname+'/institucional.json',JSON.stringify({css:fs.readFileSync(__dirname+'/ins.css','utf8'),nav,topo,painel,conta,hor:HOR,mob,home,P}));
 console.log(Object.keys(P).length,fs.statSync(__dirname+'/institucional.json').size);

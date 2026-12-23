@@ -51,9 +51,9 @@ function menu(m){modo=m;sessionStorage.setItem('fx_menu',m);var h=document.query
  ['a','b','c'].forEach(function(x){document.documentElement.classList.toggle('fx-m'+x,x===m)});$('.fx-top,.fx-painel,.fx-mbtn,.header .line>.fx-inst').forEach(function(e){e.remove()});
  if(m==='a')bg.prepend(el('div','fx-top',S.topo));
  if(m==='c')h.querySelector('.block-logo').after(el('ul','fx-inst',S.nav));
- if(m==='b'){var b=el('button','fx-mbtn','<i></i>A Fluipress'),p=el('div','fx fx-painel',S.painel);b.type='button';b.setAttribute('aria-expanded','false');ln.querySelector('.search-wrapper').after(b);bg.after(p);flow(p.querySelector('canvas'));
+ if(m==='b'){var b=el('button','fx-mbtn','Institucional<i></i>'),p=el('div','fx fx-painel',S.painel);b.type='button';b.setAttribute('aria-expanded','false');h.querySelector('.block-logo').before(b);bg.after(p);flow(p.querySelector('canvas'));
   var tg=function(o){p.classList.toggle('on',o);b.setAttribute('aria-expanded',o)};b.onclick=function(){tg(!p.classList.contains('on'))};p.addEventListener('click',function(e){if(e.target.closest('a'))tg(false)});document.addEventListener('click',function(e){if(!e.target.closest('.fx-painel,.fx-mbtn'))tg(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')tg(false)})}
- var q=document.querySelector('.fx-sel');if(!q){q=el('div','fx-sel','Rascunho, menu:<button type="button" data-m="a">Faixa no topo</button><button type="button" data-m="b">Bot\u00e3o A Fluipress</button><button type="button" data-m="c">Ao lado do logo</button>');body.appendChild(q);q.addEventListener('click',function(e){if(e.target.dataset.m)menu(e.target.dataset.m)})}
+ var q=document.querySelector('.fx-sel');if(!q){q=el('div','fx-sel','Rascunho, menu:<button type="button" data-m="a">Faixa no topo</button><button type="button" data-m="b">Bot\u00e3o no canto</button><button type="button" data-m="c">Ao lado do logo</button>');body.appendChild(q);q.addEventListener('click',function(e){if(e.target.dataset.m)menu(e.target.dataset.m)})}
  $('button',q).forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
 /* carrinho e conta */
 function gavetas(){var c=document.querySelector('#sidecart');
@@ -64,6 +64,8 @@ function gavetas(){var c=document.querySelector('#sidecart');
  var d=el('dialog','fx fx-conta',S.conta);body.appendChild(d);flow(d.querySelector('canvas'));
  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-x],a[href^="/?ver="]'))d.close()});
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.account,.account a');if(!a||a.closest('.fx-conta'))return;var k=document.querySelector('[data-logged-user="true"]');if(k&&!k.classList.contains('tray-hide')&&getComputedStyle(k).display!=='none')return;if(/cadastro/.test((e.target.closest('a')||{}).href))return;e.preventDefault();e.stopPropagation();d.showModal()},true)}
+/* Na Pratica no rodape */
+function rodape(){$('footer a,.footer a').some(function(a){if(!/Sobre a empresa/.test(a.textContent))return false;var l=a.closest('li'),n=l.cloneNode(true),b=n.querySelector('a');b.href='/?ver=na-pratica';b.setAttribute('href','/?ver=na-pratica');b.title=b.textContent='Na Pr\u00e1tica';l.after(n);return true})}
 /* cadastro e contato da loja + horario novo */
 function lojaForm(){var T={'/cadastro':['Crie sua conta','Leva poucos minutos e vale para pessoa f\u00edsica ou empresa.'],'/contato':['Fale conosco',S.hor+'.']}[location.pathname.replace(/\/$/,'')];
  if(T){body.classList.add('fx-ff');var b=el('div','fx','<section class="fx-ph solo"><canvas class="fx-flow" data-flow aria-hidden="true"></canvas><div class="c"><div class="fx-ph-t"><div class="h1" role="heading" aria-level="1"></div><p></p></div></div></section>');b.querySelector('.h1').textContent=T[0];b.querySelector('p').textContent=T[1];main.prepend(b);wire(b)}
@@ -95,7 +97,7 @@ function init(){
  if(root)main.style.visibility='hidden';
  J.then(function(s){
   S=s;var st=document.createElement('style');st.textContent=s.css;document.head.appendChild(st);if(!calm)document.documentElement.classList.add('fx-js');
-  menu(modo);gavetas();lojaForm();if(mob)mob.appendChild(el('div','fx-mob',s.mob));
+  menu(modo);gavetas();lojaForm();rodape();if(mob)mob.appendChild(el('div','fx-mob',s.mob));
   $('a.logo').forEach(function(a){a.href='/?ver=inicio'});
   if(!root)return;
   home=el('div','fx fx-home',s.home);box=el('div','fx fx-page');

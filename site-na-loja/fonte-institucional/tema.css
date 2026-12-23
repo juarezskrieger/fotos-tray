@@ -21,19 +21,19 @@
 @media(max-width:1180px){.fx-top p span{display:none}}
 .fx-mc .header .line>.fx-inst{width:auto;flex:none;margin:0 1.4rem 0 0}.fx-mc .header .fx-inst .fx-i>a{color:var(--fx-k);line-height:44px;font-size:.98rem}.fx-mc .header .fx-inst .fx-i:hover>a{color:var(--fx-b)}
 .fx-mc .header .line>*:not(.header-menu){margin-left:1rem;margin-right:1rem}
-.fx-mc .header .nav{background:linear-gradient(90deg,#06234f,#0a4fbf 60%,#0b7fd6)}.fx-mc .header .nav .list>.first-level>a{background:#ffffff1f;color:#fff}.fx-mc .header .nav .list>.first-level>a::before{background:#fff}.fx-mc .header .nav .list>.first-level:hover>a{color:var(--fx-d)}
 .fx-mbtn{display:flex;align-items:center;gap:10px;flex:none;width:auto!important;height:48px;padding:0 22px;border:0;border-radius:50px;background:var(--fx-d);color:#fff;font:600 16px Outfit,sans-serif;white-space:nowrap;cursor:pointer;transition:background .3s}.fx-mbtn:hover,.fx-mbtn[aria-expanded=true]{background:var(--fx-b)}
-.fx-mbtn i{position:relative;width:18px;height:12px}.fx-mbtn i::before,.fx-mbtn i::after{content:"";position:absolute;left:0;right:0;top:1px;height:2px;border-radius:2px;background:#fff;transition:.4s var(--fx-e)}.fx-mbtn i::after{top:9px}.fx-mbtn[aria-expanded=true] i::before{transform:translateY(4px) rotate(45deg)}.fx-mbtn[aria-expanded=true] i::after{transform:translateY(-4px) rotate(-45deg)}
-.fx-mb .header .line>*:not(.header-menu){margin-left:1.2rem;margin-right:1.2rem}
+.fx-mbtn i{width:9px;height:9px;margin-top:-4px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);transition:.4s var(--fx-e)}.fx-mbtn[aria-expanded=true] i{margin-top:5px;transform:rotate(-135deg)}
+.fx-mb .header .line>*:not(.header-menu){margin-left:1.2rem;margin-right:1.2rem}.fx-mb .header .line>.fx-mbtn{margin-left:0;margin-right:1.6rem}.fx-mb .header.fixed .line>.fx-mbtn{margin-left:1rem}
+.fx-top .fx-drop,.fx-mc .header .line .fx-drop{right:auto;left:-24px}
 .fx-painel{position:absolute;z-index:5;left:0;right:0;top:88px;max-height:calc(100vh - 88px);overflow:auto;color:#fff;background:linear-gradient(115deg,#06234f 10%,#0a4fbf 75%,#0b7fd6);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--fx-e),visibility 0s .7s}.header.fixed .fx-painel{top:74px}
 .fx-painel.on{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--fx-e)}
 .fx-painel .fx-flow{opacity:.45}
-.fx-painel .c{position:relative;display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:40px;padding:48px 0 56px!important}
+.fx-painel .c{position:relative;display:grid;grid-template-columns:1fr 1.1fr .9fr 1.8fr;gap:40px;padding:48px 0 56px!important}
 .fx-painel a{display:block;color:#dbe8fb;padding:6px 0;font-size:16px;transition:.3s var(--fx-e)}.fx-painel a:hover{color:#fff;transform:translateX(6px)}
-.fx-painel .big a,.fx-painel .h{font:600 32px/1.2 Outfit,sans-serif;color:#fff;letter-spacing:-.02em;padding:4px 0 10px}.fx-painel b{display:block;margin-top:12px;font-weight:500;font-size:15px;color:#a9c8f2}.fx-painel .g{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-content:start}.fx-painel .g .h{grid-column:1/-1}
+.fx-painel .big a,.fx-painel .h{font:600 32px/1.2 Outfit,sans-serif;color:#fff;letter-spacing:-.02em;padding:4px 0 10px}.fx-painel b{display:block;margin-top:12px;font-weight:500;font-size:15px;color:#a9c8f2}.fx-painel .g.d{grid-template-columns:1fr 1fr}.fx-painel .g{display:grid;gap:0 26px;align-content:start}.fx-painel .g .h{grid-column:1/-1}
 .fx-drop{position:absolute;z-index:6;top:100%;right:0;display:flex;gap:28px;padding:22px 24px;background:#fff;border-radius:0 0 18px 18px;box-shadow:0 24px 50px -12px #06234f40;opacity:0;visibility:hidden;transform:translateY(-10px);clip-path:inset(0 -40px 100% -40px);transition:.4s var(--fx-e)}
 .fx-i:hover .fx-drop,.fx-i:has(:focus-visible) .fx-drop{opacity:1;visibility:visible;transform:none;clip-path:inset(0 -60px -80px -60px)}
-.fx-drop b{display:block;padding:0 10px 8px;font-size:.85rem;font-weight:500;color:#5a6b82}
+.fx-drop b{white-space:nowrap;display:block;padding:0 10px 8px;font-size:.85rem;font-weight:500;color:#5a6b82}
 .fx-drop a{display:block;padding:8px 10px;border-radius:8px;font-size:.95rem;color:var(--fx-k);white-space:nowrap;transition:.25s}
 .fx-drop a:hover{background:var(--fx-t);color:var(--fx-b);padding-left:16px}
 }
