@@ -1,0 +1,29 @@
+/* PROPOSTA INSTITUCIONAL inicio - para desfazer, apague ate "PROPOSTA INSTITUCIONAL fim" */
+:root{--fx-d:#06234f;--fx-b:#0a4fbf;--fx-c:#6fe3ff;--fx-k:#0c1a2e;--fx-t:#eef4fb;--fx-e:cubic-bezier(.2,.8,.2,1)}
+
+.header:not(.fixed){border-bottom:1px solid #0c1a2e14}
+@media(min-width:1000px){
+.header>.bg,.header .nav{background:#fff}
+.header .container{max-width:min(1360px,95%)}
+.header .line{height:92px}.header.fixed .line{height:74px}.application.menu-default{padding-top:146px}
+.header .nav .list{justify-content:flex-start;gap:clamp(12px,1.9vw,30px)}
+.header .nav .list>li>a{height:54px;padding:0;font-size:.95rem;white-space:nowrap}
+.header .nav .list>li>a .name{position:relative}
+.header .nav .list>li>a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:3px;border-radius:3px;background:var(--fx-b);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--fx-e)}
+.header .nav .list>li:hover>a::after,.header .nav .list>li.on>a::after{transform:scaleX(1);transform-origin:left}
+.header .nav .list .fx-i{position:relative}.header .nav .list .fx-i:hover>a{color:var(--fx-b)}
+.header .nav .list .fx-i:not(.fx-i~.fx-i){margin-left:auto}
+.fx-drop{position:absolute;top:100%;right:0;display:flex;gap:28px;padding:22px 24px;background:#fff;border-radius:0 0 18px 18px;box-shadow:0 24px 50px -12px #06234f40;opacity:0;visibility:hidden;transform:translateY(-10px);clip-path:inset(0 -40px 100% -40px);transition:.4s var(--fx-e)}
+.fx-i:hover .fx-drop,.fx-i:focus-within .fx-drop{opacity:1;visibility:visible;transform:none;clip-path:inset(0 -60px -80px -60px)}
+.fx-drop b{display:block;padding:0 10px 8px;font-size:.85rem;font-weight:500;color:#5a6b82}
+.fx-drop a{display:block;padding:8px 10px;border-radius:8px;font-size:.95rem;color:var(--fx-k);white-space:nowrap;transition:.25s}
+.fx-drop a:hover{background:var(--fx-t);color:var(--fx-b);padding-left:16px}
+}
+.nav-mobile-wrapper>.nav-mobile{height:auto!important;min-height:0!important}
+.fx-mob{padding:14px 0 28px;font-size:16px}.fx-mob strong{display:block;margin-bottom:6px;color:#5a6b82;font-weight:500;font-size:14px}
+.fx-mob>a,.fx-mob summary{display:block;padding:13px 0;font-weight:600;color:var(--fx-k);border-bottom:1px solid #e6ebf2;cursor:pointer;list-style:none}
+.fx-mob summary::-webkit-details-marker{display:none}.fx-mob summary::after{content:"+";float:right;font-weight:400}.fx-mob [open] summary::after{content:"\2212"}
+.fx-mob details a{display:block;padding:10px 0 10px 14px;color:#33445c}
+@keyframes fx-mostra{to{visibility:visible}}
+.site-main:has(>.section-slideshow){visibility:hidden;min-height:90vh;animation:fx-mostra 0s linear 5s forwards}
+/* PROPOSTA INSTITUCIONAL fim */
