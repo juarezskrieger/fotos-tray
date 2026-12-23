@@ -1,0 +1,1361 @@
+{
+"cats": [
+{
+"nome": "Servomotores",
+"mae": "Eletrônica",
+"slug": "(mantido)",
+"title": "Servomotores Industriais Síncronos, Spindle e de Torque | Fluipress",
+"meta": "Servomotores Rexroth e outras marcas para automação: síncronos, assíncronos (spindle) e motores de torque. Compare torque, rotação e encoder.",
+"desc": "Os servomotores convertem o comando do servodrive em movimento preciso, com controle de posição, velocidade e torque. Aqui você encontra servomotores da Rexroth e de outras marcas para máquinas-ferramenta, embalagem, impressão, manuseio e robótica. Os síncronos atendem à maioria dos eixos de posicionamento, os assíncronos são indicados para fusos (spindle) e os motores de torque acionam a carga sem redutor. Para reposição, tenha em mãos o código completo da plaqueta, pois ele define torque, rotação, encoder, eixo e freio."
+},
+{
+"nome": "Servomotores Síncronos",
+"mae": "Servomotores",
+"slug": "servomotores-sincronos",
+"title": "Servomotores Síncronos com e sem Freio, com Encoder | Fluipress",
+"meta": "Servomotores síncronos Rexroth e outras marcas, com ou sem freio, eixo liso ou com chaveta. Escolha por torque, rotação máxima e encoder.",
+"desc": "Os servomotores síncronos, da Rexroth e de outras marcas, usam ímãs permanentes no rotor. Entregam alto torque em tamanho compacto e aceleram e param com rapidez, por isso são usados em eixos de posicionamento de máquinas-ferramenta, embaladoras, impressoras e robôs. Escolha pelo torque contínuo, pela rotação máxima, pelo tipo de encoder, pelo eixo liso ou com chaveta, pela refrigeração e por ter ou não freio de retenção. O freio segura o eixo parado, como em eixos verticais, e não serve para frear a máquina em movimento."
+},
+{
+"nome": "Servomotores Assíncronos (Spindle)",
+"mae": "Servomotores",
+"slug": "servomotores-assincronos-spindle",
+"title": "Servomotores Assíncronos para Fuso (Motor Spindle) | Fluipress",
+"meta": "Servomotores assíncronos Rexroth e outras marcas para fuso de máquinas-ferramenta (spindle), com encoder e ventilação forçada. Veja os modelos.",
+"desc": "Os servomotores assíncronos, também chamados de motores spindle ou motores de fuso, são usados em eixos principais de máquinas-ferramenta e em outros acionamentos de maior potência. São da Rexroth e de outras marcas. Trabalham em uma faixa ampla de rotação, com encoder para o controle em malha fechada e ventilação forçada para manter o torque também em baixa rotação. Escolha pelo torque contínuo, pela rotação nominal e máxima, pelo tipo de fixação, por flange ou por flange e pés, e pelo eixo liso ou com chaveta."
+},
+{
+"nome": "Motores de Torque",
+"mae": "Servomotores",
+"slug": "motores-de-torque",
+"title": "Motores de Torque: Rotor e Estator (Direct Drive) | Fluipress",
+"meta": "Motores de torque Rexroth e outras marcas em kit, com rotor e estator para montagem na máquina. Acionamento direto, sem redutor.",
+"desc": "Os motores de torque acionam a carga diretamente, sem redutor, correia ou engrenagem. Isso elimina folgas mecânicas e reduz a manutenção em mesas giratórias, cabeçotes e eixos de baixa rotação. São da Rexroth e de outras marcas, fornecidos em kit: o rotor e o estator são peças separadas, montadas dentro da própria máquina, e o encoder e os rolamentos são definidos no projeto. Confira se o rotor e o estator têm o mesmo tamanho e comprimento. Na reposição, compare o código completo da peça instalada."
+},
+{
+"nome": "Servodrives",
+"mae": "Eletrônica",
+"slug": "(mantido)",
+"title": "Servodrives Industriais: Compactos e Modulares | Fluipress",
+"meta": "Servodrives Rexroth e outras marcas para servomotores: compactos, modulares e descentralizados, unidades de controle e acessórios. Confira.",
+"desc": "Os servodrives, também chamados de servoacionamentos ou servoconversores, alimentam o servomotor e controlam posição, velocidade e torque. Aqui você encontra servodrives da Rexroth e de outras marcas. Os compactos ligam direto na rede elétrica, os modulares dividem uma fonte comum entre vários eixos e os descentralizados ficam fora do painel. Há também as unidades de controle, que definem a rede industrial e o encoder aceito. Escolha pela corrente máxima, pela tensão de alimentação e pela comunicação usada na máquina."
+},
+{
+"nome": "Servodrives Compactos",
+"mae": "Servodrives",
+"slug": "servodrives-compactos",
+"title": "Servodrives Compactos com Alimentação Direta da Rede | Fluipress",
+"meta": "Servodrives compactos Rexroth e outras marcas, com fonte integrada e ligação direta na rede. Compare a corrente máxima e a comunicação.",
+"desc": "Os servodrives compactos, também chamados de conversores, reúnem no mesmo aparelho a entrada de rede e a saída para o motor. Por isso são práticos em máquinas com um ou poucos eixos. São da Rexroth e de outras marcas. Escolha pela corrente máxima exigida pelo motor, pela tensão da rede, pela comunicação com o CLP e pelo tipo de encoder. Em alguns modelos a unidade de controle já vem no aparelho, e em outros é uma peça separada. Confira o código completo para saber o que está incluído."
+},
+{
+"nome": "Servodrives Modulares",
+"mae": "Servodrives",
+"slug": "servodrives-modulares",
+"title": "Servodrives Modulares para Máquinas Multieixo | Fluipress",
+"meta": "Servodrives modulares Rexroth e outras marcas, de um ou dois eixos, para barramento CC comum em máquinas com vários servomotores.",
+"desc": "Os servodrives modulares, também chamados de inversores de eixo, são ligados a um barramento de corrente contínua alimentado por uma fonte comum. Assim, a energia de frenagem de um eixo pode ser aproveitada por outro. São indicados para máquinas com vários servomotores e estão disponíveis em versões de um ou dois eixos, da Rexroth e de outras marcas. Escolha pela corrente máxima de cada eixo e pela compatibilidade com a fonte e a unidade de controle do painel. Eles não ligam direto na rede elétrica."
+},
+{
+"nome": "Servodrives Descentralizados",
+"mae": "Servodrives",
+"slug": "servodrives-descentralizados",
+"title": "Servodrives Descentralizados para Montagem fora do Painel | Fluipress",
+"meta": "Servodrives descentralizados Rexroth e outras marcas, IP65, para montagem perto do motor ou integrados a ele. Menos cabos e menos painel.",
+"desc": "Os servodrives descentralizados ficam na própria máquina, fora do painel elétrico. Podem ser montados perto do motor ou já vir integrados a ele, em um único conjunto. São da Rexroth e de outras marcas, com grau de proteção IP65. Essa montagem reduz o tamanho do painel, o calor gerado dentro dele e a quantidade de cabos, principalmente em máquinas longas ou modulares. Na escolha, confira a potência do eixo, a fonte e os cabos do sistema e se o motor já faz parte do conjunto."
+},
+{
+"nome": "Unidades de Controle para Servodrives",
+"mae": "Servodrives",
+"slug": "unidades-de-controle",
+"title": "Unidades de Controle para Servodrives (Control Unit) | Fluipress",
+"meta": "Unidades de controle Rexroth e outras marcas para servodrives, de um ou dois eixos, com Sercos, Multi-Ethernet, Profibus ou CANopen.",
+"desc": "As unidades de controle, também chamadas de control unit ou módulos de controle, são a parte do servodrive que processa os comandos, lê o encoder e conversa com o CLP. São encaixadas na parte de potência e existem em versões para um ou dois eixos, da Rexroth e de outras marcas. Escolha pela rede industrial da máquina, como Sercos, Multi-Ethernet, Profibus ou CANopen, pela entrada de encoder e pelas funções de segurança. Na reposição, confira o código completo da etiqueta e a versão do firmware instalado."
+},
+{
+"nome": "Acessórios para Servodrives",
+"mae": "Servodrives",
+"slug": "acessorios-para-servodrives",
+"title": "Acessórios para Servodrives: Memória e Programa | Fluipress",
+"meta": "Acessórios Rexroth e outras marcas para servodrives, como placas de memória e módulos de programa, para reposição e manutenção.",
+"desc": "Encontre acessórios para servodrives da Rexroth e de outras marcas, como placas de memória e módulos de programa. Essas peças são usadas na manutenção e na reposição de drives já instalados. Um acessório de outra versão pode não funcionar, por isso confira o código da peça atual, o modelo do servodrive e a versão do firmware antes de comprar. Faça também uma cópia dos parâmetros da máquina antes da troca. Se tiver dúvida sobre a compatibilidade, envie à Fluipress uma foto da etiqueta."
+},
+{
+"nome": "Fontes de Alimentação",
+"mae": "Eletrônica",
+"slug": "(mantido)",
+"title": "Fontes de Alimentação para Servodrives e Automação | Fluipress",
+"meta": "Fontes de alimentação Rexroth e outras marcas para servodrives modulares, com ou sem regeneração de energia, e fontes de 24 V para painéis.",
+"desc": "As fontes de alimentação, da Rexroth e de outras marcas, fornecem a energia que os equipamentos do painel precisam. As fontes para servodrives modulares ligam na rede trifásica e alimentam o barramento de corrente contínua de vários eixos. As regenerativas devolvem à rede a energia da frenagem dos motores, e as demais dissipam essa energia em um resistor. Há também fontes de 24 V para comando, CLPs e sensores. Escolha pela potência ou corrente necessária, pela tensão de entrada e pela compatibilidade com os servodrives instalados."
+}
+],
+"prod": {
+"R911273676": "Servomotores Síncronos",
+"R911262307": "Servomotores Síncronos",
+"R911263158": "Servomotores Síncronos",
+"R911279021": "Servomotores Síncronos",
+"R911402659": "Servomotores Síncronos",
+"R911402660": "Servomotores Síncronos",
+"R911402671": "Servomotores Síncronos",
+"R911402678": "Servomotores Síncronos",
+"R911384641": "Servomotores Síncronos",
+"R911388435": "Servomotores Síncronos",
+"R911385949": "Servomotores Síncronos",
+"R911381145": "Servomotores Síncronos",
+"R911384184": "Servomotores Síncronos",
+"R911388458": "Servomotores Síncronos",
+"R911385909": "Servomotores Síncronos",
+"R911383795": "Servomotores Síncronos",
+"R911392217": "Servomotores Síncronos",
+"R911386808": "Servomotores Síncronos",
+"R911384558": "Servomotores Síncronos",
+"R911383544": "Servomotores Síncronos",
+"R911388622": "Servomotores Síncronos",
+"R911385307": "Servomotores Síncronos",
+"R911385238": "Servomotores Síncronos",
+"R911398809": "Servomotores Síncronos",
+"R911387621": "Servomotores Síncronos",
+"R911386802": "Servomotores Síncronos",
+"R911383468": "Servomotores Síncronos",
+"R911386095": "Servomotores Síncronos",
+"R911393900": "Servomotores Síncronos",
+"R911398715": "Servomotores Síncronos",
+"R911403639": "Servomotores Síncronos",
+"R911403640": "Servomotores Síncronos",
+"R911403643": "Servomotores Síncronos",
+"R911403647": "Servomotores Síncronos",
+"R911403648": "Servomotores Síncronos",
+"R911312640": "Servomotores Síncronos",
+"R911321778": "Servomotores Síncronos",
+"R911306385": "Servomotores Síncronos",
+"R911320614": "Servomotores Síncronos",
+"R911306061": "Servomotores Síncronos",
+"R911306387": "Servomotores Síncronos",
+"R911306388": "Servomotores Síncronos",
+"R911309705": "Servomotores Síncronos",
+"R911299937": "Servomotores Síncronos",
+"R911306078": "Servomotores Síncronos",
+"R911312644": "Servomotores Síncronos",
+"R911307216": "Servomotores Síncronos",
+"R911307218": "Servomotores Síncronos",
+"R911306051": "Servomotores Síncronos",
+"R911307220": "Servomotores Síncronos",
+"R911307221": "Servomotores Síncronos",
+"R911315844": "Servomotores Síncronos",
+"R911317757": "Servomotores Síncronos",
+"R911319324": "Servomotores Síncronos",
+"R911299888": "Servomotores Síncronos",
+"R911315978": "Servomotores Síncronos",
+"R911299941": "Servomotores Síncronos",
+"R911299960": "Servomotores Síncronos",
+"R911316883": "Servomotores Síncronos",
+"R911344990": "Servomotores Síncronos",
+"R911331192": "Servomotores Síncronos",
+"R911315342": "Servomotores Síncronos",
+"R911330171": "Servomotores Síncronos",
+"R911312441": "Servomotores Síncronos",
+"R911312443": "Servomotores Síncronos",
+"R911317081": "Servomotores Síncronos",
+"R911314032": "Servomotores Síncronos",
+"R911315705": "Servomotores Síncronos",
+"R911321712": "Servomotores Síncronos",
+"R911316057": "Servomotores Síncronos",
+"R911315903": "Servomotores Síncronos",
+"R911315888": "Servomotores Síncronos",
+"R911312002": "Servomotores Síncronos",
+"R911321983": "Servomotores Síncronos",
+"R911318287": "Servomotores Síncronos",
+"R911378197": "Servomotores Síncronos",
+"R911344209": "Servomotores Síncronos",
+"R911295553": "Servomotores Síncronos",
+"R911295574": "Servomotores Síncronos",
+"R911328477": "Servomotores Assíncronos (Spindle)",
+"R911316225": "Servomotores Assíncronos (Spindle)",
+"R911321940": "Servomotores Assíncronos (Spindle)",
+"R911321749": "Servomotores Assíncronos (Spindle)",
+"R911298115": "Motores de Torque",
+"R911296329": "Motores de Torque",
+"R911326017": "Motores de Torque",
+"R911378658": "Motores de Torque",
+"R911279426": "Servodrives Compactos",
+"R911295607": "Servodrives Compactos",
+"R911295611": "Servodrives Compactos",
+"R911328445": "Servodrives Compactos",
+"R911337327": "Servodrives Compactos",
+"R911325247": "Servodrives Compactos",
+"R911328446": "Servodrives Compactos",
+"R911340084": "Servodrives Compactos",
+"R911346756": "Servodrives Compactos",
+"R911298371": "Servodrives Compactos",
+"R911298374": "Servodrives Compactos",
+"R911298373": "Servodrives Compactos",
+"R911298372": "Servodrives Compactos",
+"R911308417": "Servodrives Compactos",
+"R911308419": "Servodrives Compactos",
+"R911308421": "Servodrives Compactos",
+"R911308415": "Servodrives Compactos",
+"R911426584": "Servodrives Compactos",
+"R911426656": "Servodrives Compactos",
+"R911412189": "Servodrives Compactos",
+"R911412190": "Servodrives Compactos",
+"R911412191": "Servodrives Compactos",
+"R911295322": "Servodrives Modulares",
+"R911298766": "Servodrives Modulares",
+"R911295323": "Servodrives Modulares",
+"R911295324": "Servodrives Modulares",
+"R911295325": "Servodrives Modulares",
+"R911295326": "Servodrives Modulares",
+"R911310462": "Servodrives Modulares",
+"R911297164": "Servodrives Modulares",
+"R911295328": "Servodrives Modulares",
+"R911411256": "Servodrives Modulares",
+"R911412260": "Servodrives Modulares",
+"R911410172": "Servodrives Modulares",
+"R911411261": "Servodrives Modulares",
+"R911412233": "Servodrives Modulares",
+"R911412235": "Servodrives Modulares",
+"R911347286": "Servodrives Descentralizados",
+"R911347327": "Servodrives Descentralizados",
+"R911335848": "Unidades de Controle para Servodrives",
+"R911330229": "Unidades de Controle para Servodrives",
+"R911329606": "Unidades de Controle para Servodrives",
+"R911328080": "Unidades de Controle para Servodrives",
+"R911308373": "Unidades de Controle para Servodrives",
+"R911305634": "Unidades de Controle para Servodrives",
+"R911347853": "Unidades de Controle para Servodrives",
+"R911340354": "Unidades de Controle para Servodrives",
+"R911338332": "Unidades de Controle para Servodrives",
+"R911338542": "Unidades de Controle para Servodrives",
+"R911329605": "Unidades de Controle para Servodrives",
+"R911329430": "Unidades de Controle para Servodrives",
+"R911328491": "Unidades de Controle para Servodrives",
+"R911307286": "Unidades de Controle para Servodrives",
+"R911305499": "Unidades de Controle para Servodrives",
+"R911305274": "Unidades de Controle para Servodrives",
+"R911305275": "Unidades de Controle para Servodrives",
+"R911305276": "Unidades de Controle para Servodrives",
+"R911374448": "Unidades de Controle para Servodrives",
+"R911333190": "Unidades de Controle para Servodrives",
+"R911309709": "Unidades de Controle para Servodrives",
+"R911328094": "Unidades de Controle para Servodrives",
+"R911328096": "Unidades de Controle para Servodrives",
+"R911295332": "Unidades de Controle para Servodrives",
+"R911309730": "Unidades de Controle para Servodrives",
+"R911305536": "Unidades de Controle para Servodrives",
+"R911347702": "Unidades de Controle para Servodrives",
+"R911347703": "Unidades de Controle para Servodrives",
+"R911347705": "Unidades de Controle para Servodrives",
+"R911374794": "Unidades de Controle para Servodrives",
+"R911327024": "Acessórios para Servodrives",
+"R911407342": "Acessórios para Servodrives",
+"R911296724": "Fontes de Alimentação",
+"R911297424": "Fontes de Alimentação",
+"R911296725": "Fontes de Alimentação"
+},
+"car": {
+"R911337327": {
+"E-Comunicação": "Sercos III"
+},
+"R911325247": {
+"E-Comunicação": "MultiEthernet"
+},
+"R911279426": {
+"E-Comunicação": "Analógica"
+},
+"R911295607": {
+"E-Comunicação": "Sercos II"
+},
+"R911295574": {
+"E-Torque Contínuo (Standstill)_Ae": "1,2 Nm",
+"E-Rotação Máxima": "5000 RPM",
+"E-Tipo De Encoder": "M0 - Multiturn (Absoluto)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Refrigeração_Ae": "Natural"
+},
+"R911316883": {
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "17,5 Nm",
+"E-Rotação Máxima": "3200 RPM"
+},
+"R911384641": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "BM - Multiturn (Hiperface)",
+"E-Torque Contínuo (Standstill)_Ae": "1,75 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911340354": {
+"E-Serie_Ae": "CDB",
+"E-Comunicação": "MultiEthernet"
+},
+"R911335848": {
+"E-Serie_Ae": "CDB",
+"E-Comunicação": "Sercos III"
+},
+"R911329606": {
+"E-Serie_Ae": "CDB",
+"E-Comunicação": "Sercos III"
+},
+"R911347853": {
+"E-Serie_Ae": "CDB",
+"E-Comunicação": "MultiEthernet"
+},
+"R911338332": {
+"E-Serie_Ae": "CDB",
+"E-Comunicação": "MultiEthernet"
+},
+"R911374448": {
+"E-Serie_Ae": "CSB",
+"E-Comunicação": "MultiEthernet"
+},
+"R911347702": {
+"E-Serie_Ae": "CSH",
+"E-Comunicação": "MultiEthernet"
+},
+"R911305499": {
+"E-Serie_Ae": "CSB",
+"E-Comunicação": "Sercos II"
+},
+"R911333190": {
+"E-Serie_Ae": "CSH",
+"E-Comunicação": "MultiEthernet"
+},
+"R911295611": {
+"E-Serie_Ae": "DKC",
+"E-Corrente Máxima": "12,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 240Vac"
+},
+"R911374794": {
+"E-Serie_Ae": "CSH",
+"E-Comunicação": "MultiEthernet"
+},
+"R911328096": {
+"E-Serie_Ae": "CSH",
+"E-Comunicação": "Sercos III"
+},
+"R911328445": {
+"E-Serie_Ae": "HCS",
+"E-Corrente Máxima": "8,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 500Vac",
+"E-Comunicação": "Sercos III"
+},
+"R911328446": {
+"E-Serie_Ae": "HCS",
+"E-Corrente Máxima": "18,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 500Vac",
+"E-Comunicação": "Sercos III"
+},
+"R911347703": {
+"E-Serie_Ae": "CSH",
+"E-Comunicação": "MultiEthernet"
+},
+"R911295328": {
+"E-Serie_Ae": "HMS",
+"E-Corrente Máxima": "210,0 A"
+},
+"R911346756": {
+"E-Serie_Ae": "HCS",
+"E-Corrente Máxima": "54,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 500Vac",
+"E-Comunicação": "MultiEthernet"
+},
+"R911347705": {
+"E-Serie_Ae": "CSH",
+"E-Comunicação": "MultiEthernet"
+},
+"R911295332": {
+"E-Serie_Ae": "CSH",
+"E-Comunicação": "Sercos II"
+},
+"R911340084": {
+"E-Serie_Ae": "HCS",
+"E-Corrente Máxima": "28,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 500Vac",
+"E-Comunicação": "MultiEthernet"
+},
+"R911327024": {
+"E-Serie_Ae": "ESM"
+},
+"R911347286": {
+"E-Serie_Ae": "KMS",
+"E-Corrente Máxima": "18,0 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911407342": {
+"E-Serie_Ae": "PFM"
+},
+"R911328477": {
+"E-Serie_Ae": "MAD",
+"E-Tipo De Refrigeração_Ae": "Ventilação forçada",
+"E-Tipo De Encoder": "S2 - Singleturn EnDat 2.1",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "95,0 Nm",
+"E-Rotação Máxima": "3000 RPM"
+},
+"R911316225": {
+"E-Serie_Ae": "MAD",
+"E-Tipo De Refrigeração_Ae": "Ventilação forçada",
+"E-Tipo De Encoder": "S2 - Singleturn EnDat 2.1",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "85,0 Nm",
+"E-Rotação Máxima": "7500 RPM"
+},
+"R911347327": {
+"E-Serie_Ae": "KSM",
+"E-Corrente Máxima": "6,8 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911273676": {
+"E-Serie_Ae": "MHD",
+"E-Torque Contínuo (Standstill)_Ae": "8,0 Nm",
+"E-Rotação Máxima": "6000 RPM",
+"E-Tipo De Encoder": "P - Digital Servo Feedback with integrated multiturn absolute encoder",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio"
+},
+"R911402671": {
+"E-Serie_Ae": "MS2E",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "EM - Multiturn",
+"E-Torque Contínuo (Standstill)_Ae": "6,1 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911321749": {
+"E-Serie_Ae": "MAD",
+"E-Tipo De Refrigeração_Ae": "Ventilação forçada",
+"E-Tipo De Encoder": "S2 - Singleturn EnDat 2.1",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "225,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911392217": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CS - Singleturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "13,0 Nm",
+"E-Rotação Máxima": "4000 RPM"
+},
+"R911386808": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "AS - Singleturn (Hiperface)",
+"E-Torque Contínuo (Standstill)_Ae": "12,8 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911383795": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "13,0 Nm",
+"E-Rotação Máxima": "4000 RPM"
+},
+"R911402678": {
+"E-Serie_Ae": "MS2E",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "EM - Multiturn",
+"E-Torque Contínuo (Standstill)_Ae": "9,7 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911321940": {
+"E-Serie_Ae": "MAD",
+"E-Tipo De Refrigeração_Ae": "Ventilação forçada",
+"E-Tipo De Encoder": "S2 - Singleturn EnDat 2.1",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "155,0 Nm",
+"E-Rotação Máxima": "7500 RPM"
+},
+"R911388435": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "1,75 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911388622": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "11,5 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911385238": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CS - Singleturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "22,0 Nm",
+"E-Rotação Máxima": "4000 RPM"
+},
+"R911402660": {
+"E-Serie_Ae": "MS2E",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "EM - Multiturn",
+"E-Torque Contínuo (Standstill)_Ae": "1,15 Nm",
+"E-Rotação Máxima": "9000 RPM"
+},
+"R911398809": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CS - Singleturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "22,0 Nm",
+"E-Rotação Máxima": "4000 RPM"
+},
+"R911385949": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "BM - Multiturn (Hiperface)",
+"E-Torque Contínuo (Standstill)_Ae": "2,8 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911296329": {
+"E-Serie_Ae": "MRT"
+},
+"R911279021": {
+"E-Serie_Ae": "MKD",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "G - Resolver Feedback",
+"E-Torque Contínuo (Standstill)_Ae": "28,0 Nm",
+"E-Rotação Máxima": "4500 RPM"
+},
+"R911393900": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Ventilação forçada",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "RS - Singleturn",
+"E-Torque Contínuo (Standstill)_Ae": "82,4 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911387621": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "22,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911388458": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CS - Singleturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "7,9 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911403639": {
+"E-Serie_Ae": "MS2S",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "IM - Multiturn (ctrlX SENSE)",
+"E-Torque Contínuo (Standstill)_Ae": "1,22 Nm",
+"E-Rotação Máxima": "9000 RPM"
+},
+"R911386095": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "BS - Singleturn (Hiperface)",
+"E-Torque Contínuo (Standstill)_Ae": "30,2 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911381145": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "2,8 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911298115": {
+"E-Serie_Ae": "MRT"
+},
+"R911321778": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "1,7 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911385307": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "BS - Singleturn (Hiperface)",
+"E-Torque Contínuo (Standstill)_Ae": "22,0 Nm",
+"E-Rotação Máxima": "4000 RPM"
+},
+"R911403648": {
+"E-Serie_Ae": "MS2S",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "IM - Multiturn (ctrlX SENSE)",
+"E-Torque Contínuo (Standstill)_Ae": "6,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911386802": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "22,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911402659": {
+"E-Serie_Ae": "MS2E",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "ES - Singleturn",
+"E-Torque Contínuo (Standstill)_Ae": "0,73 Nm",
+"E-Rotação Máxima": "9000 RPM"
+},
+"R911384184": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "7,9 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911383468": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "BM - Multiturn (Hiperface)",
+"E-Torque Contínuo (Standstill)_Ae": "22,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911398715": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CS - Singleturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "85,0 Nm",
+"E-Rotação Máxima": "2000 RPM"
+},
+"R911312644": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "5,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911307221": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "8,0 Nm",
+"E-Rotação Máxima": "4900 RPM"
+},
+"R911312640": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "0,8 Nm",
+"E-Rotação Máxima": "9000 RPM"
+},
+"R911299888": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M2 - Multiturn EnDat 2.1",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "13,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911384558": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "BM - Multiturn (Hiperface)",
+"E-Torque Contínuo (Standstill)_Ae": "12,8 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911306078": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "5,0 Nm",
+"E-Rotação Máxima": "4700 RPM"
+},
+"R911403647": {
+"E-Serie_Ae": "MS2S",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "IM - Multiturn (ctrlX SENSE)",
+"E-Torque Contínuo (Standstill)_Ae": "6,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911306387": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "2,7 Nm",
+"E-Rotação Máxima": "7500 RPM"
+},
+"R911403640": {
+"E-Serie_Ae": "MS2S",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Tipo De Encoder": "IM - Multiturn (ctrlX SENSE)",
+"E-Torque Contínuo (Standstill)_Ae": "1,22 Nm",
+"E-Rotação Máxima": "9000 RPM"
+},
+"R911315705": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "28,0 Nm",
+"E-Rotação Máxima": "4750 RPM"
+},
+"R911315903": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S2 - Singleturn EnDat 2.1",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "50,0 Nm",
+"E-Rotação Máxima": "3400 RPM"
+},
+"R911344990": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Líquido",
+"E-Tipo De Encoder": "M2 - Multiturn EnDat 2.1",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "17,5 Nm",
+"E-Rotação Máxima": "3800 RPM"
+},
+"R911321712": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "38,0 Nm",
+"E-Rotação Máxima": "4500 RPM"
+},
+"R911317081": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "28,0 Nm",
+"E-Rotação Máxima": "4100 RPM"
+},
+"R911315978": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "17,5 Nm",
+"E-Rotação Máxima": "4900 RPM"
+},
+"R911315342": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "23,0 Nm",
+"E-Rotação Máxima": "3400 RPM"
+},
+"R911315888": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "50,0 Nm",
+"E-Rotação Máxima": "4600 RPM"
+},
+"R911330171": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Líquido",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "23,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911312002": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "50,0 Nm",
+"E-Rotação Máxima": "4600 RPM"
+},
+"R911403643": {
+"E-Serie_Ae": "MS2S",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "IM - Multiturn (ctrlX SENSE)",
+"E-Torque Contínuo (Standstill)_Ae": "2,8 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911309705": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "3,0 Nm",
+"E-Rotação Máxima": "4300 RPM"
+},
+"R911307216": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "5,0 Nm",
+"E-Rotação Máxima": "4800 RPM"
+},
+"R911378658": {
+"E-Serie_Ae": "MST"
+},
+"R911378197": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Ventilação forçada",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "152,0 Nm",
+"E-Rotação Máxima": "3300 RPM"
+},
+"R911319324": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "8,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911307218": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "5,0 Nm",
+"E-Rotação Máxima": "4800 RPM"
+},
+"R911307220": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "8,0 Nm",
+"E-Rotação Máxima": "4900 RPM"
+},
+"R911295553": {
+"E-Serie_Ae": "MSM",
+"E-Torque Contínuo (Standstill)_Ae": "0,64 Nm",
+"E-Rotação Máxima": "5000 RPM",
+"E-Tipo De Encoder": "M0 - Multiturn (Absoluto)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Refrigeração_Ae": "Natural"
+},
+"R911299941": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "17,5 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911426584": {
+"E-Serie_Ae": "XCS2",
+"E-Corrente Máxima": "10,0 A",
+"E-Tensão De Alimentação_Ae": "1x / 3x 100Vac - 240Vac",
+"E-Comunicação": "MultiEthernet"
+},
+"R911412191": {
+"E-Serie_Ae": "XCS2",
+"E-Corrente Máxima": "70,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 500Vac",
+"E-Comunicação": "MultiEthernet"
+},
+"R911426656": {
+"E-Serie_Ae": "XCS2",
+"E-Corrente Máxima": "19,0 A",
+"E-Tensão De Alimentação_Ae": "1x / 3x 100Vac - 240Vac",
+"E-Comunicação": "MultiEthernet"
+},
+"R911412190": {
+"E-Serie_Ae": "XCS2",
+"E-Corrente Máxima": "54,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 500Vac",
+"E-Comunicação": "MultiEthernet"
+},
+"R911412189": {
+"E-Serie_Ae": "XCS2",
+"E-Corrente Máxima": "23,0 A",
+"E-Tensão De Alimentação_Ae": "3x 200Vac - 500Vac",
+"E-Comunicação": "MultiEthernet"
+},
+"R911411256": {
+"E-Serie_Ae": "XMD2",
+"E-Corrente Máxima": "10,0 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911412260": {
+"E-Serie_Ae": "XMD2",
+"E-Corrente Máxima": "16,0 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911412233": {
+"E-Serie_Ae": "XMS2",
+"E-Corrente Máxima": "16,0 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911410172": {
+"E-Serie_Ae": "XMD2",
+"E-Corrente Máxima": "23,0 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911411261": {
+"E-Serie_Ae": "XMD2",
+"E-Corrente Máxima": "54,0 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911412235": {
+"E-Serie_Ae": "XMS2",
+"E-Corrente Máxima": "36,0 A",
+"E-Comunicação": "MultiEthernet"
+},
+"R911385909": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CS - Singleturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "9,7 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911383544": {
+"E-Serie_Ae": "MS2N",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Eixo_Ae": "Com chaveta (Padrão DIN 6885-1)",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Encoder": "CM - Multiturn (ACURO Link)",
+"E-Torque Contínuo (Standstill)_Ae": "11,5 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911306051": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "5,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911299960": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "S1 - Singleturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Com Freio",
+"E-Torque Contínuo (Standstill)_Ae": "23,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+},
+"R911344209": {
+"E-Serie_Ae": "MSM",
+"E-Torque Contínuo (Standstill)_Ae": "0,16 Nm",
+"E-Rotação Máxima": "5000 RPM",
+"E-Tipo De Encoder": "M5 - Multiturn (Absoluto)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Tipo De Refrigeração_Ae": "Natural"
+},
+"R911326017": {
+"E-Serie_Ae": "MST"
+},
+"R911318287": {
+"E-Serie_Ae": "MSK",
+"E-Tipo De Refrigeração_Ae": "Natural",
+"E-Tipo De Encoder": "M1 - Multiturn (Hiperface)",
+"E-Tipo De Eixo_Ae": "Liso sem Chaveta",
+"E-Freio_Ae": "Sem freio",
+"E-Torque Contínuo (Standstill)_Ae": "70,0 Nm",
+"E-Rotação Máxima": "6000 RPM"
+}
+},
+"opc": [
+[
+"E-Corrente Máxima",
+"10,0 A"
+],
+[
+"E-Corrente Máxima",
+"16,0 A"
+],
+[
+"E-Corrente Máxima",
+"19,0 A"
+],
+[
+"E-Corrente Máxima",
+"23,0 A"
+],
+[
+"E-Corrente Máxima",
+"6,8 A"
+],
+[
+"E-Corrente Máxima",
+"8,0 A"
+],
+[
+"E-Rotação Máxima",
+"2000 RPM"
+],
+[
+"E-Rotação Máxima",
+"3000 RPM"
+],
+[
+"E-Rotação Máxima",
+"3200 RPM"
+],
+[
+"E-Rotação Máxima",
+"3300 RPM"
+],
+[
+"E-Rotação Máxima",
+"3800 RPM"
+],
+[
+"E-Rotação Máxima",
+"4000 RPM"
+],
+[
+"E-Rotação Máxima",
+"4300 RPM"
+],
+[
+"E-Rotação Máxima",
+"4500 RPM"
+],
+[
+"E-Rotação Máxima",
+"4750 RPM"
+],
+[
+"E-Rotação Máxima",
+"4800 RPM"
+],
+[
+"E-Rotação Máxima",
+"4900 RPM"
+],
+[
+"E-Rotação Máxima",
+"9000 RPM"
+],
+[
+"E-Serie_Ae",
+"ESM"
+],
+[
+"E-Serie_Ae",
+"KMS"
+],
+[
+"E-Serie_Ae",
+"KSM"
+],
+[
+"E-Serie_Ae",
+"MAD"
+],
+[
+"E-Serie_Ae",
+"MHD"
+],
+[
+"E-Serie_Ae",
+"MRT"
+],
+[
+"E-Serie_Ae",
+"MS2E"
+],
+[
+"E-Serie_Ae",
+"MS2N"
+],
+[
+"E-Serie_Ae",
+"MS2S"
+],
+[
+"E-Serie_Ae",
+"MST"
+],
+[
+"E-Serie_Ae",
+"PFM"
+],
+[
+"E-Serie_Ae",
+"XCS2"
+],
+[
+"E-Serie_Ae",
+"XMD2"
+],
+[
+"E-Serie_Ae",
+"XMS2"
+],
+[
+"E-Tensão De Alimentação_Ae",
+"1x / 3x 100Vac - 240Vac"
+],
+[
+"E-Tipo De Encoder",
+"AS - Singleturn (Hiperface)"
+],
+[
+"E-Tipo De Encoder",
+"BM - Multiturn (Hiperface)"
+],
+[
+"E-Tipo De Encoder",
+"BS - Singleturn (Hiperface)"
+],
+[
+"E-Tipo De Encoder",
+"CM - Multiturn (ACURO Link)"
+],
+[
+"E-Tipo De Encoder",
+"CS - Singleturn (ACURO Link)"
+],
+[
+"E-Tipo De Encoder",
+"EM - Multiturn"
+],
+[
+"E-Tipo De Encoder",
+"ES - Singleturn"
+],
+[
+"E-Tipo De Encoder",
+"G - Resolver Feedback"
+],
+[
+"E-Tipo De Encoder",
+"IM - Multiturn (ctrlX SENSE)"
+],
+[
+"E-Tipo De Encoder",
+"M0 - Multiturn (Absoluto)"
+],
+[
+"E-Tipo De Encoder",
+"M2 - Multiturn EnDat 2.1"
+],
+[
+"E-Tipo De Encoder",
+"M5 - Multiturn (Absoluto)"
+],
+[
+"E-Tipo De Encoder",
+"P - Digital Servo Feedback with integrated multiturn absolute encoder"
+],
+[
+"E-Tipo De Encoder",
+"RS - Singleturn"
+],
+[
+"E-Tipo De Refrigeração_Ae",
+"Ventilação forçada"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"0,16 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"0,64 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"0,73 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"0,8 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"1,15 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"1,2 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"1,22 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"1,75 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"11,5 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"12,8 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"13,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"152,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"155,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"17,5 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"2,8 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"22,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"225,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"30,2 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"38,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"5,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"6,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"6,1 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"7,9 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"70,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"82,4 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"85,0 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"9,7 Nm"
+],
+[
+"E-Torque Contínuo (Standstill)_Ae",
+"95,0 Nm"
+]
+]
+}
