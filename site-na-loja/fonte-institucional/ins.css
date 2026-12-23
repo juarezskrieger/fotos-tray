@@ -103,7 +103,7 @@
 .fx-serv .ph img.pv{clip-path:inset(0);z-index:1;transform:none;transition:none}.fx-serv .ph img.on{clip-path:inset(0);transform:none;z-index:2}
 /* foto que cresce */
 .fx-grow{height:210vh;position:relative}.fx-grow .st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;align-items:end;color:#fff}
-.fx-grow .f{position:absolute;inset:0;clip-path:inset(calc((1 - var(--p,1))*24%) calc((1 - var(--p,1))*26%) round 30px)}
+.fx-grow .f{position:absolute;inset:0;clip-path:inset(calc((1 - var(--p,1))*24%) calc((1 - var(--p,1))*26%) round calc((1 - var(--p,1))*30px))}
 .fx-grow .f img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.25 - var(--p,1)*.25))}
 .fx-grow .f::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06234fe6,transparent 65%);opacity:var(--p,1)}
 .fx-grow .c{position:relative;padding-bottom:9vh;opacity:calc(var(--p,1)*3 - 2);transform:translateY(calc((1 - var(--p,1))*60px))}
@@ -162,7 +162,7 @@ body.fx-on .fx-home,.site-main>.section-brands,.site-main>.section-banners-grid{
 .fx-posts.lead{grid-template-columns:1fr}
 }
 @media(max-width:760px){
-.fx-areas{flex-direction:column;height:auto}.fx-areas .a{flex:none;height:96px;border-radius:20px;transition:height .7s var(--fx-e)}.fx-areas .a.on{height:380px}.fx-areas .x{left:20px;right:20px;bottom:30px}.fx-areas .on .x{bottom:18px}
+.fx-areas{flex-direction:column;height:auto}.fx-areas .a{flex:none;height:96px;border-radius:20px;transition:height .7s var(--fx-e)}.fx-areas .a.on{height:380px}.fx-areas .x{left:20px;right:20px;bottom:30px}.fx-areas .on .x{bottom:20px}.fx-areas .s a{padding:7px 13px;font-size:14px}.fx-areas .s a:nth-of-type(n+5){display:none}
 .fx-two,.fx-mvv,.fx-posts,.fx-posts.sm{grid-template-columns:1fr}.fx-two.rev>.fx-fig{order:0}.fx-posts.lead .fx-post:not(:first-child){grid-template-columns:110px 1fr;gap:16px}.fx-posts.lead .fx-post:not(:first-child) p{display:none}.fx-post h3{font-size:19px}
 .fx-gal a{grid-column:span 3}.fx-gal:has(a:last-child:nth-child(odd)) a:first-child{grid-column:span 6}
 .fx-ph-img::after{background:linear-gradient(0deg,#06234ff2 20%,#06234f8c)}.fx .fx-btn{padding:0 22px}.fx-mq img{height:48px;width:116px}
