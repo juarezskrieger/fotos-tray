@@ -42,7 +42,7 @@ function wire(root){
  if(fine)$('.tl',root).forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;t.style.setProperty('--mx',a*100+'%');t.style.setProperty('--my',b*100+'%');if(!calm&&t.classList.contains('fx-tile'))t.style.transform='perspective(1000px) rotateX('+(.5-b)*5+'deg) rotateY('+(a-.5)*5+'deg)'});t.addEventListener('pointerleave',function(){t.style.transform=''})});
  $('.fx-ba input',root).forEach(function(i){i.addEventListener('input',function(){i.parentNode.style.setProperty('--x',i.value+'%')})});
  $('.fx-hist',root).forEach(function(h){var d=null;h.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')d={x:e.clientX,s:h.scrollLeft}});window.addEventListener('pointermove',function(e){if(d){h.classList.add('drag');h.scrollLeft=d.s-(e.clientX-d.x)}});window.addEventListener('pointerup',function(){d=null;h.classList.remove('drag')});$('[data-h]',root).forEach(function(b){b.onclick=function(){h.scrollBy({left:b.dataset.h*336,behavior:calm?'auto':'smooth'})}})});
- $('[data-orc]',root).forEach(orc);$('[data-car]',root).forEach(car);
+ $('[data-orc]',root).forEach(orc);/* fx-zapj: abre a janelinha de WhatsApp da loja */$('a[href*="whatsapp.com"],a[href*="wa.me"]',root).forEach(function(a){var b=el('button',a.className,a.innerHTML);b.type='button';b.onclick=function(){var z=document.querySelector('.flp-zap-flut');if(z)z.click()};a.replaceWith(b)});$('[data-car]',root).forEach(car);$('[data-cp]',root).forEach(function(c){c.lastElementChild.addEventListener('input',function(){c.style.setProperty('--x',this.value+'%')})});
  onScroll();
 }
 /* cabecalho, painel de produtos e rodape: iguais no site e na loja */
