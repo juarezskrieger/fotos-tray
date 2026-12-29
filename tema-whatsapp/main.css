@@ -60,7 +60,7 @@
 }
 /* SUPER-MENU ARVORE COMPLETA fim */
 /* COTACAO FLUIPRESS inicio */
-.flp-produto,.flp-flut,.flp-cot{--flp-azul:#0a4fc0;--flp-zap:#0b7a41;font-family:Outfit,sans-serif;font-size:16px;line-height:1.4;color:#222}
+.flp-produto,.flp-flut,.flp-cot{--flp-azul:#0a4fc0;--flp-zap:#25d366;font-family:Outfit,sans-serif;font-size:16px;line-height:1.4;color:#222}
 .flp-cot *,.flp-produto *,.flp-flut *{box-sizing:border-box}
 .flp-cot [hidden],.flp-cot[hidden],.flp-flut [hidden]{display:none!important}
 .flp-cot button,.flp-flut button,.flp-add{font-family:inherit;cursor:pointer}
@@ -71,17 +71,18 @@
 .flp-add.flp-tem{background:#fff;color:#0a4fc0}
 .product>.flp-add{min-height:44px;position:relative;margin:-18px auto 0;max-width:230px;font-size:14px;background:#fff;color:#0a4fc0;border-width:1px}
 .product>.flp-add:hover,.product>.flp-add.flp-tem{background:#0a4fc0;color:#fff}
-.flp-zap{border:0;font-family:inherit;line-height:1.2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;padding:8px 14px;border-radius:26px;font-size:16px;font-weight:600;background:var(--flp-zap);color:#fff;text-decoration:none}
-.flp-zap:hover{background:#086334;color:#fff}
+.flp-zap{border:0;font-family:inherit;line-height:1.2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;padding:8px 14px;border-radius:26px;font-size:16px;font-weight:600;background:var(--flp-zap);color:#0b2417;text-decoration:none}
+.flp-zap:hover{background:#1fbd5a;color:#0b2417}
 .flp-zap svg{width:22px;height:22px;flex:none}
 .flp-oculto{display:none!important}
 .flp-produto h2{margin:0;font-size:20px;font-weight:600;color:#222;text-align:left}
 .flp-produto p{margin:0 0 6px;font-size:16px;color:#333}
 .flp-com-preco .flp-add{background:#fff;color:#0a4fc0}
+.flp-flut.flp-escondido{display:none}
 .flp-flut{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:10px}
 .flp-minha{min-height:52px;padding:0 20px;border:0;border-radius:26px;background:var(--flp-azul);color:#fff;font-size:16px;font-weight:600;box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .flp-zap-flut{padding:0;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--flp-zap);color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.28)}
-.flp-zap-flut:hover{color:#fff;background:#086334}
+.flp-zap-flut:hover{color:#fff;background:#1fbd5a}
 .flp-zap-flut svg{width:32px;height:32px}
 .flp-aberto,.flp-aberto body{overflow:hidden}
 .flp-cot{position:fixed;inset:0;z-index:1040}
@@ -135,6 +136,25 @@
 @media(max-width:420px){.flp-triagem .flp-campos{gap:8px 12px}.flp-triagem label{margin-bottom:2px}}
 .flp-triagem .flp-aviso{font-weight:600;color:#a51616}
 .flp-triagem small{display:block;margin-top:10px;font-size:13px;color:#555;text-align:center}
+.flp-ou{margin-top:4px;font-size:15px;color:#444}
+.flp-direto{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.flp-por-email{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 14px;border:2px solid #0a4fc0;border-radius:26px;background:#fff;color:#0a4fc0;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer}
+.flp-por-email:hover{background:#eaf1ff}
+.flp-por-email svg{width:22px;height:22px;flex:none}
+.flp-voltar{width:100%;min-height:44px;border:0;background:none;color:#0a4fc0;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.flp-pronto .flp-voltar{margin-top:12px;border:2px solid #0a4fc0;border-radius:26px;text-decoration:none}
+.flp-extra{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;margin-bottom:12px}
+.flp-extra input{width:100%;min-height:46px;margin:0;padding:8px 12px;border:1px solid #8d97a6;border-radius:8px;background:#fff;color:#222;font:inherit;font-size:16px}
+.flp-triagem .flp-ok h3{margin:14px 0 4px;font-size:18px;font-weight:600;color:#222}
+.flp-triagem.flp-enviado form,.flp-triagem.flp-enviado header+p,.flp-triagem.flp-enviado .flp-priv{display:none}
+.flp-triagem .flp-priv{margin-top:8px}
+.flp-triagem .flp-hora{margin-top:4px}
+.flp-recado{inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px)) auto;z-index:1030;width:min(380px,calc(100vw - 32px));display:grid;grid-template-columns:1fr 44px;align-items:center;padding:8px 8px 14px 18px;border-radius:14px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.32)}
+.flp-recado strong{font-size:17px;font-weight:600}
+.flp-recado div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-right:10px}
+.flp-recado div button{min-height:46px;margin:0;padding:6px 8px;border-radius:24px;font-size:15px;line-height:1.15}
+.flp-recado .flp-voltar{border:2px solid #0a4fc0;text-decoration:none}
+.flp-campos :is(input,select):not([aria-invalid=true]),.flp-avulso input,.flp-dados textarea,.flp-extra input{border-color:#8d97a6!important}
 /* COTACAO FLUIPRESS fim */
 /* LAYOUT CELULAR FLUIPRESS inicio - so telas ate 767px; para desfazer, apague ate "LAYOUT CELULAR FLUIPRESS fim" */
 @media (max-width:767px){
@@ -233,3 +253,6 @@ html .cart-sidebar .botao-commerce{background:#0a4fc0!important;border-color:#0a
 .footer .copy .container{flex-direction:column;gap:6px;justify-content:center!important;text-align:center}
 }
 /* LAYOUT CELULAR FLUIPRESS fim */
+/* BUSCA AJUSTE 29-12 */
+.fbusca-form .suggestion{display:none!important}.fbusca-form.fbusca-tray .suggestion:has(.suggestion-product){display:block!important}
+@media(max-width:767.9px){.header:has(.fbusca-lista:not([hidden])){position:relative;z-index:60}}

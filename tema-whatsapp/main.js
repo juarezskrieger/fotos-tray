@@ -93,7 +93,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* CARRINHO SESSAO fim */
 
 /* BUSCA FLUIPRESS inicio */
-!function(t){"use strict";var e=[[/\beletro ?v[a]lvulas?\b/g,"valvula solenoide"],[/\bservo ?motor(es)?\b/g,"servomotor"],[/\bbos(c)?h ?rexroth\b/g,"rexroth"],[/\bbos(c)?h\b/g,"rexroth"],[/\bmicra(s)?\b/g,"um"],[/\bboschrexroth\b/g,"rexroth"],[/\bvalv\.?(?=\s|$)/g,"valvula"],[/\bdirec\.?(?=\s|$)/g,"direcional"],[/\bcilindo/g,"cilindro"]],n={pronta:1,entrega:1,de:1,da:1,do:1,das:1,dos:1,para:1,com:1,e:1,em:1,a:0};function r(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}function i(t){return r(t).replace(/[^a-z0-9]/g,"")}function Z(t){return r(t).replace(/(^|\D)0+(?=\d)/g,"$1")}function o(t){var e=[];return t.forEach(function(t){e=e.concat(t.match(/[a-z]+|\d+/g)||[])}),"%"+e.join("%")+"%"}function a(t){return/\d/.test(t)}function c(t,e,n){return fetch("/web_api/products?"+t+"="+encodeURIComponent(e)+"&available=1&limit=50&page="+(n||1)).then(function(t){return t.json()}).then(function(t){return{total:+t.paging.total,itens:t.Products.map(function(t){var e=t.Product,n=e.ProductImage&&e.ProductImage[0];return{id:e.id,nome:e.name,url:e.url&&e.url.https||"/"+e.slug,img:n?n.thumbs&&n.thumbs[90]&&n.thumbs[90].https||n.https:"",txt:r(e.name),col:i(e.name),colz:i(Z(e.name))}})}})}function u(t,e,n){var r=i(n.join("")),o=i(e),c=t.filter(function(t){return t.col.indexOf(r)>=0||t.col.indexOf(o)>=0});if(c.length&&a(r))return c;if(a(r)){var l=i(Z(n.join(" "))),d=t.filter(function(t){return t.colz.indexOf(l)>=0});if(d.length)return d}return t.filter(function(t){return n.every(function(e){return function(t,e){return/^[^a-z]*\d+\/\d+$/.test(e)?new RegExp("(^|[^\\d])"+e.replace(/^[^\d]+/,"").replace("/","\\/")+"(?!\\d)").test(t.txt):t.col.indexOf(i(e))>=0||/[a-z]\d/.test(i(e))&&t.colz.indexOf(i(Z(e)))>=0}(t,e)})})}function s(t){var s=function(t){return t=r(t),e.forEach(function(e){t=t.replace(e[0],e[1])}),t.split(/[\s,;"']+/).filter(function(t){return i(t)&&!n[t]}).map(function(t){return/^[a-z]{5,}s$/.test(t)?t.slice(0,-1):t})}(t);if(i(s.join("")).length<3)return Promise.resolve({itens:[],total:0});var l=s.filter(function(t){return!a(t)}).concat(s.filter(a)),d=s.slice().sort(function(t,e){return a(e)-a(t)||i(e).length-i(t).length})[0],f=[["name",o(s)]];return o(l)!==o(s)&&f.push(["name",o(l)]),o(s.map(Z))!==o(s)&&f.push(["name",o(s.map(Z))]),s.length>1&&(f.push(["name",o(s.slice().reverse())]),f.push(["name",o([d])])),f.push(["reference",o(s)]),a(s.join(""))&&f.push(["name","%"+i(s.join("")).split("").join("%")+"%"]),function e(n,g){if(n>=f.length)return Promise.resolve({itens:[],total:0});var r=f[n];return c(r[0],r[1],g).then(function(i){var o="reference"===r[0]?i.itens:u(i.itens,t,s);if(!o.length)return 0===n&&/\d/.test(s.join(""))&&i.total>50*(g||1)&&(g||1)<4?e(0,(g||1)+1):e(n+1);var a=function(t){return s.filter(function(e){return new RegExp("(^|[^a-z0-9])"+e.replace(/[^a-z0-9]/g,"\\$&")).test(t.txt)}).length};return{itens:o=o.map(function(t,e){return[a(t),e,t]}).sort(function(t,e){return e[0]-t[0]||t[1]-e[1]}).map(function(t){return t[2]}),total:i.total>50&&o.length===i.itens.length?i.total:o.length,mais:i.total>50&&o.length<i.itens.length,proxima:function(e){return e+=(g||1)-1,50*(e-1)>=i.total?Promise.resolve([]):c(r[0],r[1],e).then(function(e){return u(e.itens,t,s)})}}})}(0)}if(t.BuscaFluipress={buscar:s},"undefined"!=typeof document){var l="fluipress_busca";"loading"===document.readyState?document.addEventListener("DOMContentLoaded",v):v()}function d(t,e,n){var r=document.createElement(t);return e&&(r.className=e),n&&(r.textContent=n),r}function f(t,e){var n=d("a",e);n.href=t.url;var r=d("img");return r.alt="",r.loading="lazy",t.img&&(r.src=t.img),n.appendChild(r),n.appendChild(d("span","",t.nome)),n}function h(t){return(t.mais?"mais de ":"")+t.total+(1===t.total?" produto":" produtos")}function p(t){var e=t.querySelector('[name="palavra_busca"]');if(e){var n=d("div","fbusca-lista");n.hidden=!0,t.appendChild(n),"static"===getComputedStyle(t).position&&(t.style.position="relative");var r,o=0;e.addEventListener("input",function(){clearTimeout(r);var t=e.value.trim(),a=++o;i(t).length<3?n.hidden=!0:r=setTimeout(function(){s(t).then(function(t){if(a===o)if(n.textContent="",t.itens.length){t.itens.slice(0,6).forEach(function(t){n.appendChild(f(t,"fbusca-item"))});var e=d("button","fbusca-todos","Ver "+h(t));e.type="submit",n.appendChild(e),n.hidden=!1}else n.hidden=!0}).catch(function(){n.hidden=!0})},300)}),t.addEventListener("submit",function(){!function(t){try{sessionStorage.setItem(l,t)}catch(t){}}(e.value.trim())}),document.addEventListener("click",function(e){t.contains(e.target)||(n.hidden=!0)}),e.addEventListener("keydown",function(t){"Escape"===t.key&&(n.hidden=!0)})}}function m(t,e){var n=d("section","fbusca-bloco");n.appendChild(d("h2","fbusca-titulo","Encontramos "+h(e)+' para "'+t+'"'));var r=d("div","fbusca-grade"),i=0,o=1,a=d("button","fbusca-mais","Mostrar mais");function c(){e.itens.slice(i,i+12).forEach(function(t){r.appendChild(f(t,"fbusca-card"))}),i+=12,a.hidden=i>=e.itens.length,a.hidden&&o&&e.proxima&&e.proxima(++o).then(function(t){t.length?(e.itens=e.itens.concat(t),a.hidden=!1,i=Math.min(i,e.itens.length-t.length)):o=0}).catch(function(){})}return a.type="button",a.addEventListener("click",c),c(),n.appendChild(r),n.appendChild(a),n}function g(){var t=document.querySelector(".result-not-found");if(t){var e=function(){try{return sessionStorage.getItem(l)||""}catch(t){return""}}();if(!e)return;var w=d("p","fbusca-aviso",'Procurando "'+e+'"...');t.hidden=!0,t.parentNode.insertBefore(w,t);var z=function(){w.remove(),t.hidden=!1};s(e).then(function(n){n.itens.length?(w.remove(),t.parentNode.replaceChild(m(e,n),t)):z()}).catch(z)}else if(/\/loja\/busca\.php/.test(location.pathname)){var n=/[?&]palavra_busca=([^&]*)/.exec(location.search);if(n&&!/[?&]pg=/.test(location.search)){var r;try{r=decodeURIComponent(n[1].replace(/\+/g," "))}catch(t){r=unescape(n[1].replace(/\+/g," "))}if(/\d/.test(r))document.querySelector(".product-name")&&s(r).then(function(t){if(t.itens.length&&!(t.itens.length>12)){var e=document.querySelector("main.site-main");e&&e.insertBefore(m(r,t),e.firstChild)}}).catch(function(){})}}}function v(){Array.prototype.forEach.call(document.querySelectorAll('form[data-search="suggestion"]'),p),g()}}("undefined"!=typeof window?window:globalThis);
+!function(t){"use strict";var e=[[/\beletro ?v[a]lvulas?\b/g,"valvula solenoide"],[/\bservo ?motor(es)?\b/g,"servomotor"],[/\bbos(c)?h ?rexroth\b/g,"rexroth"],[/\bbos(c)?h\b/g,"rexroth"],[/\bmicra(s)?\b/g,"um"],[/\bboschrexroth\b/g,"rexroth"],[/\bvalv\.?(?=\s|$)/g,"valvula"],[/\bdirec\.?(?=\s|$)/g,"direcional"],[/\bcilindo/g,"cilindro"]],n={pronta:1,entrega:1,de:1,da:1,do:1,das:1,dos:1,para:1,com:1,e:1,em:1,a:0};function r(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}function i(t){return r(t).replace(/[^a-z0-9]/g,"")}function o(t){return r(t).replace(/(^|\D)0+(?=\d)/g,"$1")}function a(t){return t=i(t),/[a-z]/.test(t)&&/\d/.test(t)}function c(t){return a(t)&&!/^\d+v(cc|dc|ca|ac)?$/.test(t)}function u(t,o){t=r(t),e.forEach(function(e){t=t.replace(e[0],e[1])}),o&&(t=t.replace(/(\d) +(v(cc|dc|ca|ac)?)(?=\s|$)/g,"$1$2"));var u=t.split(/[\s,;"']+/).filter(i);if(o){var s=/^(\d{2,3})v(cc|dc|ca|ac)?$/,d=u.some(c)&&u.some(function(t){return s.test(t)});if(d&&(u=u.filter(function(t){return!/^v(cc|dc|ca|ac)?$/.test(t)}).map(function(t){return t.replace(s,"$1")})),!(u=function(t){for(var e=1;e<t.length;e++)if(/^[a-z]$/.test(t[e])&&(!t[e+1]||l(t[e+1]))){for(var n=e-1;n>0&&/^\d+$/.test(t[n]);)n--;if(a(t[n]))return t.slice(0,n).concat(t.slice(n,e+1).join(""),t.slice(e+1))}return null}(u)||(d?u:null)))return null}return u.filter(function(t){return!n[t]}).map(function(t){return/^[a-z]{5,}s$/.test(t)?t.slice(0,-1):t})}function s(t){var e=[];return t.forEach(function(t){e=e.concat(t.match(/[a-z]+|\d+/g)||[])}),"%"+e.join("%")+"%"}function l(t){return/\d/.test(t)}function d(t,e){return/^[^a-z]*\d+\/\d+$/.test(e)?new RegExp("(^|[^\\d])"+e.replace(/^[^\d]+/,"").replace("/","\\/")+"(?!\\d)").test(t.txt):t.col.indexOf(i(e))>=0||/[a-z]\d/.test(i(e))&&t.colz.indexOf(i(o(e)))>=0}function f(t,e,n){return fetch("/web_api/products?"+t+"="+encodeURIComponent(e)+"&available=1&limit=50&page="+(n||1)).then(function(t){return t.json()}).then(function(t){return{total:+t.paging.total,itens:t.Products.map(function(t){var e=t.Product,n=e.ProductImage&&e.ProductImage[0];return{id:e.id,nome:e.name,url:e.url&&e.url.https||"/"+e.slug,img:n?n.thumbs&&n.thumbs[90]&&n.thumbs[90].https||n.https:"",txt:r(e.name),col:i(e.name),colz:i(o(e.name))}})}})}function h(t,e,n){var r=i(n.join("")),c=i(e),u=t.filter(function(t){return t.col.indexOf(r)>=0||t.col.indexOf(c)>=0});if(u.length&&l(r))return n.some(function(t,e){return e&&a(n[e-1])&&/\d$/.test(n[e-1])&&/^\d/.test(t)})?u.concat(t.filter(function(t){return u.indexOf(t)<0&&n.every(function(e){return d(t,e)})})):u;if(l(r)){var s=i(o(n.join(" "))),f=t.filter(function(t){return t.colz.indexOf(s)>=0});if(f.length)return f}return t.filter(function(t){return n.every(function(e){return d(t,e)})})}function p(t){var e=u(t,!0);return e?m(t,e).then(function(e){return e.itens.length?e:m(t,u(t))}):m(t,u(t))}function m(t,e){if(i(e.join("")).length<3)return Promise.resolve({itens:[],total:0});var n=e.filter(function(t){return!l(t)}).concat(e.filter(l)),r=e.slice().sort(function(t,e){return l(e)-l(t)||i(e).length-i(t).length})[0],a=[["name",s(e)]];s(n)!==s(e)&&a.push(["name",s(n)]);var c=s(e.map(o));return c!==s(e)&&a.push(["name",c]),e.length>1&&(a.push(["name",s(e.slice().reverse())]),a.push(["name",s([r])])),a.push(["reference",s(e)]),l(e.join(""))&&a.push(["name","%"+i(e.join("")).split("").join("%")+"%"]),function n(r,o){if(r>=a.length)return Promise.resolve({itens:[],total:0});var c=a[r];return f(c[0],c[1],o).then(function(a){var u="reference"===c[0]?a.itens:h(a.itens,t,e);if(!u.length&&0===r&&l(e.join(""))&&a.total>50*(o||1)&&(o||1)<4)return n(0,(o||1)+1);if(!u.length)return n(r+1);var s=function(t){return e.filter(function(e){return new RegExp("(^|[^a-z0-9])"+e.replace(/[^a-z0-9]/g,"\\$&")).test(t.txt)}).length+e.filter(function(e){return/^\d+$/.test(e)?new RegExp("(^|\\D)"+e+"(?!\\d)").test(t.txt):/\d[a-z]$/.test(e)&&new RegExp("(^|[^a-z0-9])"+i(e).split("").join("[^a-z0-9]*")+"(?![a-z0-9])").test(t.txt)}).length};return{itens:u=u.map(function(t,e){return[s(t),e,t]}).sort(function(t,e){return e[0]-t[0]||t[1]-e[1]}).map(function(t){return t[2]}),total:a.total>50&&u.length===a.itens.length?a.total:u.length,mais:a.total>50&&u.length<a.itens.length,proxima:function(n){var r=n+(o||1)-1;return 50*(r-1)>=a.total?Promise.resolve([]):f(c[0],c[1],r).then(function(n){return h(n.itens,t,e)})}}})}(0)}if(t.BuscaFluipress={buscar:p},"undefined"!=typeof document){var g="fluipress_busca";"loading"===document.readyState?document.addEventListener("DOMContentLoaded",E):E()}function v(t,e,n){var r=document.createElement(t);return e&&(r.className=e),n&&(r.textContent=n),r}function b(t,e){var n=v("a",e);n.href=t.url;var r=v("img");return r.alt="",r.loading="lazy",t.img&&(r.src=t.img),n.appendChild(r),n.appendChild(v("span","",t.nome)),n}function x(t){return(t.mais?"mais de ":"")+t.total+(1===t.total?" produto":" produtos")}function y(t){var e=t.querySelector('[name="palavra_busca"]');if(e){var n=v("div","fbusca-lista");n.hidden=!0,t.appendChild(n),t.classList.add("fbusca-form"),"static"===getComputedStyle(t).position&&(t.style.position="relative");var r,o=0;e.addEventListener("input",function(){clearTimeout(r);var t=e.value.trim(),c=++o;a(!1),i(t).length<3?n.hidden=!0:r=setTimeout(function(){p(t).then(function(t){if(c===o){if(n.textContent="",!t.itens.length)return n.hidden=!0,void a(!0);t.itens.slice(0,6).forEach(function(t){n.appendChild(b(t,"fbusca-item"))});var e=v("button","fbusca-todos","Ver "+x(t));e.type="submit",n.appendChild(e),n.hidden=!1}}).catch(function(){n.hidden=!0,a(!0)})},300)}),t.addEventListener("submit",function(){!function(t){try{sessionStorage.setItem(g,t)}catch(t){}}(e.value.trim())}),document.addEventListener("click",function(e){t.contains(e.target)||(n.hidden=!0,a(!1))}),e.addEventListener("keydown",function(t){"Escape"===t.key&&(n.hidden=!0,a(!1))})}function a(e){t.classList.toggle("fbusca-tray",!!e)}}function z(t,e){var n=v("section","fbusca-bloco");n.appendChild(v("h2","fbusca-titulo","Encontramos "+x(e)+' para "'+t+'"'));var r=v("div","fbusca-grade"),i=0,o=1,a=v("button","fbusca-mais","Mostrar mais");function c(){e.itens.slice(i,i+12).forEach(function(t){r.appendChild(b(t,"fbusca-card"))}),i+=12,a.hidden=i>=e.itens.length,a.hidden&&o&&e.proxima&&e.proxima(++o).then(function(t){t.length?(e.itens=e.itens.concat(t),a.hidden=!1,i=Math.min(i,e.itens.length-t.length)):o=0}).catch(function(){})}return a.type="button",a.addEventListener("click",c),c(),n.appendChild(r),n.appendChild(a),n}function C(){var t=document.querySelector(".result-not-found");if(t){var e=function(){try{return sessionStorage.getItem(g)||""}catch(t){return""}}();if(!e)return;var n=v("p","fbusca-aviso",'Procurando "'+e+'"...');t.hidden=!0,t.parentNode.insertBefore(n,t);var r=function(){n.remove(),t.hidden=!1};p(e).then(function(i){i.itens.length?(n.remove(),t.parentNode.replaceChild(z(e,i),t)):r()}).catch(r)}else if(/\/loja\/busca\.php/.test(location.pathname)){var i=/[?&]palavra_busca=([^&]*)/.exec(location.search);if(i&&!/[?&]pg=/.test(location.search)){var o;try{o=decodeURIComponent(i[1].replace(/\+/g," "))}catch(t){o=unescape(i[1].replace(/\+/g," "))}if(/\d/.test(o))document.querySelector(".product-name")&&p(o).then(function(t){if(t.itens.length&&!(t.itens.length>12)){var e=document.querySelector("main.site-main");e&&e.insertBefore(z(o,t),e.firstChild)}}).catch(function(){})}}}function E(){Array.prototype.forEach.call(document.querySelectorAll('form[data-search="suggestion"]'),y),C()}}("undefined"!=typeof window?window:globalThis);
 /* BUSCA FLUIPRESS fim */
 /* BUSCA EXEMPLOS inicio */
 (function(){var ex=["4WE6D","MSK061","A10VSO100","v\u00e1lvula solenoide"];function ini(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.querySelectorAll(".header-search-wrapper .input-search").forEach(function(el){if(el.dataset.exemplos)return;el.dataset.exemplos="1";var base=el.placeholder,n=0,c=0,back=false;if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Buscar produtos");function passo(){var t=90;if(document.activeElement===el||el.value){if(el.placeholder!==base)el.placeholder=base;c=0;back=false;t=500}else if(document.hidden){t=1000}else{var w=ex[n];c+=back?-1:1;el.placeholder="Busque por "+w.slice(0,c)+(back?"":"|");if(!back&&c>=w.length){back=true;t=1800}else if(back){t=40;if(c<=0){back=false;n=(n+1)%ex.length;t=300}}}setTimeout(passo,t)}el.addEventListener("focus",function(){el.placeholder=base});setTimeout(passo,1500)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini()})();
@@ -112,6 +112,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     BA: '', SE: '', AL: '', PE: '', PB: '', RN: '', CE: '', PI: '', MA: '',
     AM: '', PA: '', AC: '', RO: '', RR: '', AP: '', TO: ''
   };
+  /* Planilha do Google que guarda os pedidos: endereco do Apps Script (termina em /exec). Vazio desliga. */
+  var PLANILHA = 'https://script.google.com/macros/s/AKfycbzCmbD-lUU9kfAlpqFZW5ta50K62wQEs6gcuUCsOc73YOT9AePfoEtNwMWs9khAJXMe/exec';
   var HORARIO = 'Atendimento de segunda a sexta, das 8h \u00e0s 12h e das 13h \u00e0s 17h30.';
   var CHAVE = 'fluipress-cotacao';
   var CAMPOS = [
@@ -130,7 +132,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     uso: ['Selecione', 'Uso e consumo', 'Revenda', 'Industrializa\u00e7\u00e3o']
   };
   var ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.5-.4z"/></svg>';
-  var lista = [], contato = {}, painel, triagem, flutuante, voltarFoco, enviando = false;
+  var ENVELOPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>';
+  var lista = [], contato = {}, painel, triagem, flutuante, recado, voltarFoco, enviando = false;
 
   function ler() {
     try {
@@ -183,6 +186,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     d.img = i ? i.src : '';
     return d;
   }
+  function qtdDaPagina() {
+    var q = document.querySelector('#form_comprar #quant');
+    return Math.max(1, Math.min(9999, parseInt(q && q.value, 10) || 1));
+  }
   function codigos(p) {
     var c = [];
     if (p.modelo) c.push(p.modelo);
@@ -192,10 +199,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function textoProduto(p) {
     var c = codigos(p);
-    return 'Quero uma cota\u00e7\u00e3o deste produto:\n' + p.nome + (c ? '\nC\u00f3digo: ' + c : '') + '\n' + p.url;
+    return 'Quero uma cota\u00e7\u00e3o deste produto:\n' + p.nome + (c ? '\nC\u00f3digo: ' + c : '') + (p.qtd > 1 ? '\nQuantidade: ' + p.qtd : '') + '\n' + p.url;
   }
-  function textoLista(comLinks) {
-    return lista.map(function (p, i) {
+  function textoLista(comLinks, itens) {
+    return (itens || lista).map(function (p, i) {
       var c = codigos(p);
       return (i + 1) + ') ' + p.qtd + ' un. - ' + p.nome + (c ? '\n   C\u00f3digo: ' + c : '') + (comLinks && p.url ? '\n   ' + p.url : '');
     }).join('\n');
@@ -238,7 +245,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function valido(k) { return k === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contato.email || '') : !!contato[k]; }
   function triado() { return TRIAGEM.every(valido); }
   function mensagem(texto) {
-    return 'Ol\u00e1! Vim pela loja da Fluipress.\n\n' + (triado() ? 'Nome: ' + contato.nome + '\nEmpresa: ' + contato.empresa +
+    return '*Ol\u00e1, vim da loja Fluipress!*\n\n' + (triado() ? 'Nome: ' + contato.nome + '\nEmpresa: ' + contato.empresa +
       '\nE-mail: ' + contato.email + '\nCidade: ' + contato.cidade + '/' + contato.uf + '\nFinalidade: ' + contato.uso + '\n\n' : '') + texto;
   }
   function paginaAtual() {
@@ -251,8 +258,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var h = document.querySelector('h1'), t = h ? limpo(h.textContent) : '';
     return 'P\u00e1gina: ' + (t ? t + '\n' : '') + paginaAtual();
   }
+  /* Guarda o pedido na planilha sem esperar resposta: se falhar, o atendimento segue igual. */
+  function registrar(canal, itens, obs) {
+    if (!PLANILHA) return;
+    var d = { canal: canal, pagina: paginaAtual(), itens: (itens || []).slice(0, 60).map(function (p) {
+      return { qtd: p.qtd || 1, nome: p.nome, codigo: codigos(p), url: p.url || '' };
+    }) };
+    TRIAGEM.concat('fone', 'cnpj', 'obs').forEach(function (k) { d[k] = contato[k] || ''; });
+    if (obs != null) d.obs = obs;
+    try {
+      fetch(PLANILHA, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }).catch(function () {});
+    } catch (e) {}
+  }
   /* E um botao, sem link: nada abre o WhatsApp antes da janela preenchida.
-     pedido() devolve { texto, evento, dados } na hora do clique. */
+     pedido() devolve { texto, itens, evento, dados } na hora do clique. Com email: true, a janela envia por e-mail. */
+  function botaoEmail(classe, rotulo, pedido) {
+    var b = botao(classe, '', function () { triagem.abrir(pedido()); });
+    b.innerHTML = ENVELOPE + '<span>' + rotulo + '</span>';
+    return b;
+  }
   function botaoWhats(classe, rotulo, pedido) {
     var b = botao(classe, '', function () { triagem.abrir(pedido()); });
     b.innerHTML = ICONE + (rotulo ? '<span>' + rotulo + '</span>' : '');
@@ -277,26 +301,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     caixa.querySelectorAll('[data-campo]').forEach(function (i) { i.value = contato[i.dataset.campo] || ''; });
   }
   function criarTriagem() {
-    var pedido, foco, cx, ir, falta;
+    var pedido, foco, cx, ir, falta, mandar, extra, qtd, obs;
     triagem = el('div', 'flp-cot flp-triagem');
     triagem.hidden = true;
     triagem.innerHTML = '<div class="flp-fundo"></div><section role="dialog" aria-modal="true" aria-labelledby="flp-tri-titulo" tabindex="-1">' +
       '<header><h2 id="flp-tri-titulo">Fale com a Fluipress</h2><button type="button" class="flp-fechar" aria-label="Fechar">\u00d7</button></header>' +
-      '<p>Preencha seus dados para agilizar o atendimento.</p><form novalidate><div class="flp-campos"></div><p class="flp-aviso" role="status"></p></form><small></small></section>';
+      '<p>Preencha seus dados para agilizar o atendimento.</p><form novalidate><div class="flp-campos"></div>' +
+      '<div class="flp-extra"><div><label for="flp-tri-qtd">Quantidade</label><input id="flp-tri-qtd" type="number" min="1" max="9999"></div>' +
+      '<div><label for="flp-tri-obs">Observa\u00e7\u00f5es</label><input id="flp-tri-obs" type="text" maxlength="500" autocomplete="off"></div></div>' +
+      '<p class="flp-aviso" role="status"></p></form><div class="flp-ok" hidden><h3>Pedido enviado</h3><p>Nossa equipe responde pelo e-mail informado.</p></div>' +
+      '<small class="flp-priv">Seus dados s\u00e3o usados pela Fluipress para atender este pedido.</small><small class="flp-hora"></small></section>';
+    extra = triagem.querySelector('.flp-extra'); qtd = triagem.querySelector('#flp-tri-qtd'); obs = triagem.querySelector('#flp-tri-obs');
     cx = triagem.querySelector('.flp-campos');
     function aviso(t) { triagem.querySelector('.flp-aviso').textContent = t; }
     CAMPOS.filter(function (c) { return TRIAGEM.indexOf(c[0]) >= 0; }).forEach(function (c) {
       cx.appendChild(campo([c[0], c[1].replace(' *', '') + ' *'].concat(c.slice(2)), 'flp-tri-', function () { aviso(''); liberar(); }));
     });
-    triagem.querySelector('small').textContent = HORARIO;
+    triagem.querySelector('.flp-hora').textContent = HORARIO;
     /* Dois controles iguais na tela: o botao enquanto falta dado, o link so com tudo preenchido. */
     falta = botao('flp-zap', '', conferir);
     ir = el('a', 'flp-zap');
     ir.target = '_blank'; ir.rel = 'noopener';
     ir.innerHTML = falta.innerHTML = ICONE + '<span>Continuar no WhatsApp</span>';
     function liberar() {
-      var pronto = triado();
-      ir.hidden = !pronto; falta.hidden = pronto;
+      var pronto = triado() && !pedido.email;
+      ir.hidden = !pronto; falta.hidden = pronto || !!pedido.email; mandar.hidden = extra.hidden = !pedido.email;
       if (pronto) ir.href = linkWhats(mensagem(pedido.texto)); else ir.removeAttribute('href');
     }
     function conferir() {
@@ -307,17 +336,37 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         return !valido(i.dataset.campo);
       });
       gravar(); liberar();
-      if (vazios.length) { vazios[0].focus(); aviso(vazios.length === 1 && vazios[0].value ? 'Confira o e-mail.' : 'Preencha os campos marcados.'); } else ir.click();
+      if (vazios.length) { vazios[0].focus(); aviso(vazios.length === 1 && vazios[0].value ? 'Confira o e-mail.' : 'Preencha os campos marcados.'); }
+      else if (pedido.email) enviarUm(); else ir.click();
+    }
+    function enviarUm() {
+      if (enviando) return;
+      var este = pedido, item = pedido.itens[0];
+      item.qtd = Math.max(1, Math.min(9999, parseInt(qtd.value, 10) || 1));
+      mandar.disabled = true; aviso('Enviando...');
+      enviarPedido([item], limpo(obs.value)).then(function () {
+        medir(este.evento, este.dados); registrar('E-mail', [item], limpo(obs.value)); preencher(painel);
+        if (pedido !== este) return;
+        aviso('');
+        triagem.classList.add('flp-enviado'); triagem.querySelector('.flp-ok').hidden = false;
+        triagem.querySelector('section').focus();
+      }, function () {
+        if (pedido === este) aviso('N\u00e3o conseguimos confirmar o envio. Tente de novo' + (WHATS ? ' ou pe\u00e7a pelo WhatsApp.' : '.'));
+      }).then(function () { mandar.disabled = false; });
     }
     ir.addEventListener('click', function () {
       medir(pedido.evento, pedido.dados);
+      registrar('WhatsApp', pedido.itens, pedido.evento === 'cotacao_whatsapp' ? null : '');
       preencher(painel);
       setTimeout(sair, 0);
     });
     var form = triagem.querySelector('form');
-    form.appendChild(falta); form.appendChild(ir);
+    mandar = botao('flp-email', 'Enviar pedido por e-mail', conferir);
+    form.appendChild(falta); form.appendChild(ir); form.appendChild(mandar);
+    triagem.querySelector('.flp-ok').appendChild(botao('flp-email', 'Continuar comprando', function () { sair(); continuar(); }));
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     cx.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); conferir(); } });
+    extra.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); conferir(); } });
     function sair() {
       triagem.hidden = true;
       if (painel.hidden) document.documentElement.classList.remove('flp-aberto');
@@ -328,6 +377,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     document.addEventListener('keydown', function (e) { prender(e, triagem, sair); });
     triagem.abrir = function (p) {
       pedido = p; foco = document.activeElement;
+      triagem.classList.remove('flp-enviado'); triagem.querySelector('.flp-ok').hidden = true;
+      triagem.querySelector('h2').textContent = p.email ? 'Cota\u00e7\u00e3o por e-mail' : 'Fale com a Fluipress';
+      if (p.email) { qtd.value = p.itens[0].qtd || 1; obs.value = ''; }
       preencher(triagem); aviso(''); liberar();
       cx.querySelectorAll('[aria-invalid]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
       triagem.hidden = false;
@@ -361,9 +413,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       '<form class="flp-avulso"><label for="flp-cod">N\u00e3o achou o item? Digite o c\u00f3digo</label><div><input id="flp-cod" maxlength="80" autocomplete="off" placeholder="Ex.: 4WE6D"><button type="submit">Incluir</button></div></form>' +
       '<form class="flp-dados" novalidate><h3>Seus dados</h3><div class="flp-campos"></div>' +
       '<label for="flp-obs">Observa\u00e7\u00f5es</label><textarea id="flp-obs" rows="3" maxlength="1000"></textarea></form></div>' +
-      '<footer><p class="flp-aviso" role="status"></p><button type="button" class="flp-email">Enviar pedido de cota\u00e7\u00e3o</button>' +
-      '<small></small></footer>' +
-      '<div class="flp-pronto" hidden><h3>Pedido enviado</h3><p>Recebemos sua lista. Nossa equipe responde pelo e-mail informado.</p></div></section>';
+      '<footer><p class="flp-aviso" role="status"></p><button type="button" class="flp-email">Enviar por e-mail</button>' +
+      '<button type="button" class="flp-voltar">Continuar comprando</button><small></small></footer>' +
+      '<div class="flp-pronto" hidden><h3>Pedido enviado</h3><p>Recebemos sua lista. Nossa equipe responde pelo e-mail informado.</p><button type="button" class="flp-voltar">Continuar comprando</button></div></section>';
+    painel.querySelectorAll('.flp-voltar').forEach(function (b) { b.addEventListener('click', function () { fechar(); continuar(); }); });
     painel.querySelector('small').textContent = HORARIO;
     var cx = painel.querySelector('.flp-campos');
     CAMPOS.forEach(function (c) { cx.appendChild(campo(c, 'flp-', function () { aviso(''); })); });
@@ -375,8 +428,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     painel.querySelector('.flp-dados').addEventListener('submit', function (e) { e.preventDefault(); enviarEmail(); });
     painel.querySelector('.flp-email').addEventListener('click', enviarEmail);
     if (WHATS) painel.querySelector('footer').insertBefore(botaoWhats('flp-zap', 'Enviar pelo WhatsApp', function () {
-      return { texto: textoCotacao() + '\n\n' + textoPagina(), evento: 'cotacao_whatsapp', dados: { cotacao_itens: lista.length } };
-    }), painel.querySelector('small'));
+      return { texto: textoCotacao() + '\n\n' + textoPagina(), itens: lista.slice(), evento: 'cotacao_whatsapp', dados: { cotacao_itens: lista.length } };
+    }), painel.querySelector('footer .flp-voltar'));
     painel.querySelector('.flp-avulso').addEventListener('submit', function (e) {
       e.preventDefault();
       var i = painel.querySelector('#flp-cod'), t = limpo(i.value);
@@ -387,7 +440,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     document.addEventListener('keydown', function (e) { if (triagem.hidden) prender(e, painel, fechar); });
     document.body.appendChild(painel);
   }
+  /* Continuar comprando: no produto, volta para a pagina de onde a pessoa veio na loja ou, sem isso, para a categoria. Nas listas, so fecha. */
+  function continuar() {
+    if (!document.querySelector('#form_comprar')) return;
+    var de = document.referrer, cat = [].filter.call(document.querySelectorAll('.breadcrumb a[href]'), function (a) { return new URL(a.href).pathname !== '/'; }).pop();
+    var naLoja = de.indexOf(location.origin + '/') === 0 && de.split('#')[0] !== location.href.split('#')[0] && !/\/(checkout|carrinho|cart|central|login|admin)\b/i.test(de);
+    if (naLoja && history.length > 1) history.back(); else location.href = cat ? cat.href : '/';
+  }
+  function criarRecado() {
+    var tempo;
+    recado = el('div', 'flp-cot flp-recado');
+    recado.hidden = true; recado.setAttribute('role', 'status');
+    function some() { clearTimeout(tempo); recado.hidden = true; flutuante.classList.remove('flp-escondido'); }
+    recado.some = some;
+    recado.mostrar = function () {
+      recado.textContent = '';
+      recado.hidden = false; flutuante.classList.add('flp-escondido');
+      var x = botao('flp-fechar', '\u00d7', some), l = el('div');
+      x.setAttribute('aria-label', 'Fechar aviso');
+      l.appendChild(botao('flp-voltar', 'Continuar comprando', function () { some(); continuar(); }));
+      l.appendChild(botao('flp-email', 'Ver cota\u00e7\u00e3o (' + lista.length + ')', function () { some(); abrir(); }));
+      recado.appendChild(el('strong', '', 'Item adicionado \u00e0 cota\u00e7\u00e3o')); recado.appendChild(x); recado.appendChild(l);
+      clearTimeout(tempo);
+      tempo = setTimeout(function fim() { if (recado.matches(':hover,:focus-within')) tempo = setTimeout(fim, 4000); else some(); }, 12000);
+    };
+    document.body.appendChild(recado);
+  }
   function abrir() {
+    recado.some();
     voltarFoco = document.activeElement;
     painel.querySelector('.flp-pronto').hidden = true;
     painel.classList.remove('flp-enviado');
@@ -448,33 +528,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       document.head.appendChild(s);
     });
   }
-  function enviarEmail() {
-    if (enviando) return;
-    if (!lista.length) return aviso('Inclua pelo menos um item na lista.');
-    var ruim = ['nome', 'email'].map(function (k) { return painel.querySelector('#flp-' + k); }).filter(function (i) {
-      var mal = !limpo(i.value) || !i.checkValidity();
-      if (mal) i.setAttribute('aria-invalid', 'true');
-      return mal;
-    });
-    if (ruim.length) { ruim[0].focus(); return aviso(ruim[0].id === 'flp-nome' ? 'Preencha seu nome.' : 'Preencha um e-mail v\u00e1lido.'); }
-    var botaoEnviar = painel.querySelector('.flp-email');
-    enviando = true; botaoEnviar.disabled = true; aviso('Enviando...');
-    var url;
-    Promise.all(lista.map(completar)).then(function () {
-      var base = lista.filter(function (p) { return p.id; })[0];
+  /* Envia os itens com os dados do contato. Rejeita com 'avulso' quando so ha codigos digitados. */
+  function enviarPedido(itens, obs) {
+    enviando = true;
+    return Promise.all(itens.map(completar)).then(function () {
+      var base = itens.filter(function (p) { return p.id; })[0];
       if (!base) throw 'avulso';
-      url = '/mvc/store/product/question?loja=' + document.documentElement.getAttribute('data-store') + '&IdProd=' + encodeURIComponent(base.id);
-      return fetch(url, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      return fetch('/mvc/store/product/question?loja=' + document.documentElement.getAttribute('data-store') + '&IdProd=' + encodeURIComponent(base.id),
+        { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
     }).then(function (r) { return r.text(); }).then(function (html) {
       var f = new DOMParser().parseFromString(html, 'text/html').querySelector('form[data-ajax]');
       var chave = (html.match(/storeReCaptcha\.init\(\s*["']([^"']+)/) || [])[1];
       if (!f || !chave) throw 0;
       return captcha(chave).then(function (token) {
-        var v = new URLSearchParams(), linhas = ['PEDIDO DE COTA\u00c7\u00c3O COM ' + lista.length + (lista.length > 1 ? ' ITENS' : ' ITEM'), '', textoLista(true)];
+        var v = new URLSearchParams(), linhas = ['PEDIDO DE COTA\u00c7\u00c3O COM ' + itens.length + (itens.length > 1 ? ' ITENS' : ' ITEM'), '', textoLista(true, itens)];
         if (contato.uso) linhas.push('', 'Finalidade: ' + contato.uso);
         if (contato.cnpj) linhas.push('', 'CNPJ: ' + contato.cnpj);
         if (contato.fone) linhas.push('', 'Telefone: ' + contato.fone);
-        if (contato.obs) linhas.push('', 'Observa\u00e7\u00f5es: ' + contato.obs);
+        if (obs) linhas.push('', 'Observa\u00e7\u00f5es: ' + obs);
         v.set('user_name', contato.nome); v.set('user_company', contato.empresa || ''); v.set('user_email', contato.email);
         v.set('user_city', contato.cidade || ''); v.set('user_state', contato.uf || ''); v.set('user_phone', (contato.fone || '').replace(/\s/g, '').slice(0, 14));
         v.set('message', linhas.join('\n')); v.set('product_id', f.querySelector('[name=product_id]').value);
@@ -487,7 +558,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }).then(function (html) {
       /* A Tray devolve o formulario nos dois casos: .blocoSucesso quando enviou, .blocoAlerta quando recusou (testado em 29/12). */
       if (!new DOMParser().parseFromString(html, 'text/html').querySelector('.blocoSucesso')) throw 0;
+    }).then(function () { enviando = false; }, function (m) { enviando = false; throw m; });
+  }
+  function enviarEmail() {
+    if (enviando) return;
+    if (!lista.length) return aviso('Inclua pelo menos um item na lista.');
+    var ruim = ['nome', 'email'].map(function (k) { return painel.querySelector('#flp-' + k); }).filter(function (i) {
+      var mal = !limpo(i.value) || !i.checkValidity();
+      if (mal) i.setAttribute('aria-invalid', 'true');
+      return mal;
+    });
+    if (ruim.length) { ruim[0].focus(); return aviso(ruim[0].id === 'flp-nome' ? 'Preencha seu nome.' : 'Preencha um e-mail v\u00e1lido.'); }
+    var botaoEnviar = painel.querySelector('.flp-gaveta .flp-email');
+    botaoEnviar.disabled = true; aviso('Enviando...');
+    enviarPedido(lista, contato.obs).then(function () {
       medir('cotacao_email', { cotacao_itens: lista.length });
+      registrar('E-mail (lista)', lista);
       lista = []; delete contato.obs; painel.querySelector('#flp-obs').value = '';
       gravar(); atualizar(); aviso('');
       painel.classList.add('flp-enviado');
@@ -497,7 +583,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       aviso(m === 'avulso'
         ? (WHATS ? 'Para enviar s\u00f3 c\u00f3digos digitados, use o WhatsApp.' : 'Para enviar, inclua tamb\u00e9m pelo menos um produto da loja na lista.')
         : 'N\u00e3o conseguimos confirmar o envio. Sua lista continua aqui: tente de novo' + (WHATS ? ' ou envie pelo WhatsApp.' : '.'));
-    }).then(function () { enviando = false; botaoEnviar.disabled = false; });
+    }).then(function () { botaoEnviar.disabled = false; });
   }
 
   /* ---------- botoes na loja ---------- */
@@ -505,7 +591,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var b = botao('flp-add', '', function (e) {
       e.preventDefault(); e.stopPropagation();
       if (b.classList.contains('flp-tem')) return abrir();
-      completar(adicionar(pegar(), 1));
+      var p = pegar();
+      completar(adicionar(p, p.qtd || 1));
+      recado.mostrar();
     });
     b.dataset.url = url;
     marcar(b);
@@ -515,13 +603,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var p = produtoAberto(), form = document.querySelector('#form_comprar');
     if (p && form && !document.querySelector('.flp-produto')) {
       var cx = el('div', 'flp-produto');
-      cx.appendChild(botaoAdicionar(function () { return p; }, p.url));
-      if (WHATS) cx.appendChild(botaoWhats('flp-zap', 'Cotar pelo WhatsApp', function () {
-        return { texto: textoProduto(p), evento: 'whatsapp_produto', dados: { cotacao_codigo: p.modelo || p.ref } };
+      var pegar = function () { p.qtd = qtdDaPagina(); return p; };
+      var direto = el('div', 'flp-direto'), dados = { cotacao_codigo: p.modelo || p.ref };
+      cx.appendChild(botaoAdicionar(pegar, p.url));
+      cx.appendChild(el('span', 'flp-ou', 'Ou cote s\u00f3 este produto:'));
+      if (WHATS) direto.appendChild(botaoWhats('flp-zap', 'WhatsApp', function () {
+        return { texto: textoProduto(pegar()), itens: [Object.assign({}, p)], evento: 'whatsapp_produto', dados: dados };
       }));
+      direto.appendChild(botaoEmail('flp-por-email', 'E-mail', function () {
+        return { email: true, itens: [Object.assign({}, pegar())], evento: 'email_produto', dados: dados };
+      }));
+      direto.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-label', 'Cotar por ' + b.textContent); });
+      cx.appendChild(direto);
       if (form.querySelector('.botao-sob-consulta')) {
         /* Sem preco: estes botoes entram no lugar do formulario de um item so e do "avise-me". */
-        cx.insertBefore(el('p', '', 'Monte uma lista com tudo o que precisa e pe\u00e7a uma cota\u00e7\u00e3o s\u00f3' + (WHATS ? ', ou fale com a nossa equipe pelo WhatsApp.' : '.')), cx.firstChild);
+        cx.insertBefore(el('p', '', 'Monte uma lista com tudo o que precisa e pe\u00e7a uma cota\u00e7\u00e3o s\u00f3.'), cx.firstChild);
         cx.insertBefore(el('h2', '', 'Pre\u00e7o sob consulta'), cx.firstChild);
         form.classList.add('flp-oculto');
       } else cx.classList.add('flp-com-preco');
@@ -543,13 +639,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (WHATS) {
       var z = botaoWhats('flp-zap-flut', '', function () {
         var p = produtoAberto();
-        return { texto: p ? textoProduto(p) : 'Preciso de ajuda.\n' + textoPagina(), evento: 'whatsapp_flutuante', dados: {} };
+        if (p) p.qtd = qtdDaPagina();
+        return { texto: p ? textoProduto(p) : 'Preciso de ajuda.\n' + textoPagina(), itens: p ? [p] : [], evento: 'whatsapp_flutuante', dados: {} };
       });
       z.setAttribute('aria-label', 'Falar com a Fluipress pelo WhatsApp');
       flutuante.appendChild(z);
     }
     document.body.appendChild(flutuante);
-    criarPainel(); criarTriagem(); montar(); atualizar();
+    criarRecado(); criarPainel(); criarTriagem(); montar(); atualizar();
     var espera;
     new MutationObserver(function () { clearTimeout(espera); espera = setTimeout(montar, 150); }).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('storage', function (e) { if (e.key === CHAVE) { ler(); atualizar(); } });
