@@ -54,7 +54,7 @@ html.fx-in{--fx-d:#0b2340;--fx-b:#0a6d9b;--fx-l:#0e86b8;--fx-t:#edf5f9}
 }
 @keyframes fx-bu{from{opacity:0;transform:translateY(-14px)}}
 @media(max-width:999.9px){.fx-inst{display:none!important}.fx-in .header-menu-icon>div{background:#fff!important}}
-@media(min-width:1000px) and (max-width:1240px){.fx-mc:not(.fx-in) .header .search-wrapper{flex:1 1 auto!important}.fx-mc:not(.fx-in) .header .account_cart{flex:0 0 auto!important;width:auto!important}.fx-mc:not(.fx-in) .header .account{width:40px!important;overflow:hidden}}
+@media(min-width:1000px) and (max-width:1240px){.fx-mc:not(.fx-in) .header .search-wrapper{flex:1 1 auto!important}.fx-mc:not(.fx-in) .header .account_cart{flex:0 0 auto!important;width:auto!important}.fx-mc:not(.fx-in) .header .account{width:40px!important;min-width:0!important}}
 @keyframes fx-mostra{to{visibility:visible}}
 html:not(.fx-ok) .site-main:has(>.section-slideshow){visibility:hidden;min-height:90vh;animation:fx-mostra 0s linear 5s forwards}
 /* PROPOSTA INSTITUCIONAL fim */
