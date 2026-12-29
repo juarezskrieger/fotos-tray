@@ -55,7 +55,7 @@ html.fx-in{--fx-d:#0b2340;--fx-b:#0a6d9b;--fx-l:#0e86b8;--fx-t:#edf5f9}
 }
 @keyframes fx-bu{from{opacity:0;transform:translateY(-14px)}}
 @media(max-width:999.9px){.fx-inst{display:none!important}.fx-in .header-menu-icon>div{background:#fff!important}}
-@media(min-width:1000px) and (max-width:1240px){.fx-mc:not(.fx-in) .header .search-wrapper{flex:1 1 auto!important}.fx-mc:not(.fx-in) .header .account_cart{flex:0 0 auto!important;width:auto!important}}
+@media(min-width:1000px) and (max-width:1240px){.fx-mc:not(.fx-in) .header .search-wrapper{flex:1 1 auto!important}.fx-mc:not(.fx-in) .header .account_cart{flex:0 0 auto!important;width:auto!important}.fx-mc:not(.fx-in) .header .account{width:40px!important;overflow:hidden}}
 /* gaveta do carrinho e da conta */
 .cart-sidebar{max-width:480px!important;border-radius:28px 0 0 28px;overflow:hidden;box-shadow:none!important;transition:transform .6s var(--fx-e)!important}.cart-sidebar.active{box-shadow:-30px 0 80px -20px #06234f66!important}.cart-sidebar::before{display:none!important}
 .cart-sidebar>div{max-width:none!important;padding:0!important;color:var(--fx-k)}
