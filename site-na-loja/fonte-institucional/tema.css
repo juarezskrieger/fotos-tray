@@ -384,6 +384,8 @@ html:not(.fx-busca) .header .search-wrapper{display:none!important}.fx-busca .he
 .fx-car{overflow:clip}.fx-car .fx-btns{align-items:center}.fx-car .ph img[src*="/img/"]{object-position:100% 50%}
 @media(max-width:1000px){.fx-car{height:670px}.fx-car .mos .ph{bottom:calc(100% - 250px)}.fx-car .ph{bottom:calc(100% - 330px)!important}.fx-car .mos .ph{bottom:calc(100% - 245px)!important}.fx-car .mos .ph b{bottom:10px}.fx-car .ph img[src*="/img/"]{object-position:92% 50%}}
 @media(max-width:1000px){.fx-car .mos .ph a:first-child b{left:34px}.fx-car .mos .ph a:last-child b{right:30px}}
+
+.fx .fx-btns .fx-btn.fx-wa.fx-wa,.fx .fx-btn.fx-wa.fx-wa,.fx .fx-btn.fx-wa.fx-wa:hover{background:#25d366!important;color:#101a30!important;box-shadow:none}.fx .fx-btn.fx-wa.fx-wa::before{background:#fff!important}.fx .fx-btn.fx-wa:hover svg{transform:none}.fx .fx-btn.fx-wa svg{width:22px;height:22px;flex:none}
 @keyframes fx-mostra{to{visibility:visible}}
 html:not(.fx-ok) .site-main:has(>.section-slideshow){visibility:hidden;min-height:90vh;animation:fx-mostra 0s linear 5s forwards}
 /* PROPOSTA INSTITUCIONAL fim */
