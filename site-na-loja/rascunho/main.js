@@ -100,6 +100,64 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* BUSCA EXEMPLOS fim */
 
 /* COTACAO FLUIPRESS inicio: WhatsApp no produto e cotacao com varios itens - para desfazer, apague ate "COTACAO FLUIPRESS fim" */
+/* ===== PADRAO FLUIPRESS: o que o cliente digita vira MAIUSCULA, sem acento e sem simbolo =====
+   Uso: flpPadrao(texto, tipo). Tipos: nome, empresa, cidade, email, fone, cnpj, documento, codigo, texto.
+   Nunca usar em senha, no e-mail de cadastro (login) nem em nome e codigo de produto que vem da loja. */
+(function () {
+  if (window.flpPadrao) return;
+  function ascii(t) {
+    return t.replace(/[\u200b-\u200f\u2060\ufeff]/g, '').replace(/(\d)\s*[\u00b0\u00ba\u00aa]/g, '$1').replace(/\u00b0/g, '')
+      .replace(/(\d)([\u00bc\u00bd\u00be])/g, '$1 $2').replace(/[\u00f8\u00d8\u2300]/g, ' DIAM ').replace(/[\u00b5\u03bc]/g, 'u').replace(/\u00d7/g, 'x').replace(/\u00b1/g, '+/-')
+      .replace(/\u00df/g, 'ss').replace(/[\u00e6\u00c6]/g, 'ae').replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/[\u201c\u201d\u2033]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\u2044/g, '/').toUpperCase();
+  }
+  function junta(t) { return t.replace(/[^\S\n]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }
+  var regra = {
+    nome: function (t) { return ascii(t).replace(/&/g, ' E ').replace(/['.]|\/(?=A\b)/g, '').replace(/[^A-Z0-9]+/g, ' '); },
+    /* Letras, numeros e . _ % + - @ */
+    email: function (t) { return ascii(t).replace(/[^A-Z0-9.!#$%&'*+\/=?^_`{|}~@-]/g, ''); },
+    fone: function (t) {
+      var d = t.replace(/\D/g, '');
+      if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+      if (d.length > 10 && d[0] === '0') d = d.slice(1);
+      return d.length === 10 || d.length === 11 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, -4) + '-' + d.slice(-4) : ascii(t).replace(/[^0-9()+ -]/g, '');
+    },
+    /* Aceita tambem o CNPJ novo, com letras. */
+    cnpj: function (t) {
+      var d = ascii(t).replace(/[^A-Z0-9]/g, '');
+      return d.length === 14 ? d.replace(/^(..)(...)(...)(....)(..)$/, '$1.$2.$3/$4-$5') : d;
+    },
+    documento: function (t) { return ascii(t).replace(/[^A-Z0-9.\/ -]/g, ''); },
+    codigo: function (t) { return ascii(t).replace(/[<>]|[^\x20-\x7e]/g, ' '); },
+    /* Texto livre: guarda a pontuacao dos codigos e medidas; aspas depois de numero sao polegadas; links ficam como estao. */
+    texto: function (t) {
+      return t.split(/(https?:\/\/[^\s<>]+)/).map(function (p, i) {
+        return i % 2 ? p : ascii(p).replace(/(^|[\s(])"([^"\n]*)"/g, '$1$2').replace(/(\d)\s*(?:"|'')/g, '$1 POL ')
+          .replace(/["']/g, '').replace(/!/g, '.').replace(/[^A-Z0-9\n .,;:?()\/\\+*=%#_@&$-]/g, ' ').replace(/ +([.,;:?])/g, '$1');
+      }).join('');
+    }
+  };
+  regra.empresa = regra.cidade = regra.nome;
+  window.flpPadrao = function (t, tipo) {
+    t = String(t == null ? '' : t);
+    /* Nome so com letras de outro alfabeto ficaria vazio: nesse caso, guarda como foi escrito. */
+    return junta((regra[tipo] || regra.texto)(t)) || junta(t.replace(/[<>]/g, ' ')).toUpperCase();
+  };
+
+  /* Paginas da propria Tray que usam o tema: /contato e /cadastro. O e-mail do cadastro e o login, por isso fica fora. */
+  var TRAY = {
+    nome_contato: 'nome', empresa: 'empresa', email_contato: 'email', assunto: 'texto', mensagem_contato: 'texto',
+    razao_social: 'empresa', pj_nome_cliente: 'nome', pf_nome_cliente: 'nome', ie: 'documento', pj_rg_cliente: 'documento', pf_rg_cliente: 'documento'
+  };
+  document.addEventListener('change', function (e) {
+    var i = e.target, f = i && i.form;
+    if (!f || !TRAY.hasOwnProperty(i.name) || !/^(form1|frm2)$/.test(f.getAttribute('id'))) return;
+    var v = window.flpPadrao(i.value, TRAY[i.name]);
+    if (i.maxLength > 0) v = v.slice(0, i.maxLength);
+    if (v !== i.value) i.value = v;
+  }, true);
+})();
+
 (function () {
   'use strict';
   /* Numero do WhatsApp: 55 + DDD + numero. Para tirar o WhatsApp da loja, deixe vazio (''). */
@@ -140,6 +198,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var d = JSON.parse(localStorage.getItem(CHAVE)) || {};
       lista = Array.isArray(d.lista) ? d.lista : [];
       contato = d.contato || {};
+      for (var k in PADRAO) if (contato[k]) contato[k] = padrao(k, contato[k]);
     } catch (e) { lista = []; contato = {}; }
   }
   function gravar() {
@@ -158,6 +217,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return b;
   }
   function limpo(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+  /* O que o cliente digita sai em maiuscula, sem acento e sem simbolo (padronizar.js). A finalidade guarda o texto da opcao e muda so na saida. */
+  var PADRAO = { nome: 'nome', empresa: 'empresa', email: 'email', fone: 'fone', cnpj: 'cnpj', cidade: 'cidade', obs: 'texto' };
+  function padrao(k, t) { return PADRAO[k] ? window.flpPadrao(t, PADRAO[k]) : limpo(t); }
+  function finalidade() { return contato.uso ? window.flpPadrao(contato.uso, 'nome') : ''; }
   function medir(evento, dados) {
     window.dataLayer = window.dataLayer || [];
     var o = { event: evento };
@@ -199,12 +262,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function textoProduto(p) {
     var c = codigos(p);
-    return 'Quero uma cota\u00e7\u00e3o deste produto:\n' + p.nome + (c ? '\nC\u00f3digo: ' + c : '') + (p.qtd > 1 ? '\nQuantidade: ' + p.qtd : '') + '\n' + p.url;
+    return 'Quero uma cota\u00e7\u00e3o deste produto:\n' + p.nome + (c ? '\nC\u00f3digo: ' + c : '') + (p.qtd > 1 ? '\nQuantidade: ' + p.qtd : '') + '\n' + linkCartao(p.url);
   }
   function textoLista(comLinks, itens) {
     return (itens || lista).map(function (p, i) {
       var c = codigos(p);
-      return (i + 1) + ') ' + p.qtd + ' un. - ' + p.nome + (c ? '\n   C\u00f3digo: ' + c : '') + (comLinks && p.url ? '\n   ' + p.url : '');
+      return (i + 1) + ') ' + p.qtd + ' un. - ' + p.nome + (c ? '\n   C\u00f3digo: ' + c : '') + (comLinks && p.url ? '\n   ' + linkCartao(p.url) : '');
     }).join('\n');
   }
   function textoCotacao() {
@@ -244,19 +307,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* ---------- WhatsApp: a janela pergunta nome, empresa, cidade e UF, e so depois a conversa abre ---------- */
   function valido(k) { return k === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contato.email || '') : !!contato[k]; }
   function triado() { return TRIAGEM.every(valido); }
+  /* O WhatsApp guarda o cartao (logo e textos) de cada endereco. Trocou a imagem ou o texto do cartao? Aumente o numero. */
+  function linkCartao(u) { return u ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'z=2' : ''; }
+  /* A marca invisivel \u200e segura a linha em branco entre o cartao e a saudacao: sem ela o WhatsApp pode cortar a linha. */
   function mensagem(texto) {
-    return '*Ol\u00e1, vim da loja Fluipress!*\n\n' + (triado() ? 'Nome: ' + contato.nome + '\nEmpresa: ' + contato.empresa +
-      '\nE-mail: ' + contato.email + '\nCidade: ' + contato.cidade + '/' + contato.uf + '\nFinalidade: ' + contato.uso + '\n\n' : '') + texto;
+    return '\u200e\n*Ol\u00e1, vim da loja Fluipress!*\n\n' + (triado() ? 'Nome: ' + contato.nome + '\nEmpresa: ' + contato.empresa +
+      '\nE-mail: ' + contato.email + '\nCidade: ' + contato.cidade + '/' + contato.uf + '\nFinalidade: ' + finalidade() + '\n\n' : '') + texto;
   }
   function paginaAtual() {
     var u = new URL(location.href);
     u.hash = '';
-    Array.from(u.searchParams.keys()).forEach(function (k) { if (/^(utm_|gclid|gbraid|wbraid|fbclid)/.test(k)) u.searchParams.delete(k); });
+    Array.from(u.searchParams.keys()).forEach(function (k) { if (/^(utm_|gclid|gbraid|wbraid|fbclid|z$)/.test(k)) u.searchParams.delete(k); });
     return u.href;
   }
   function textoPagina() {
     var h = document.querySelector('h1'), t = h ? limpo(h.textContent) : '';
-    return 'P\u00e1gina: ' + (t ? t + '\n' : '') + paginaAtual();
+    return 'P\u00e1gina: ' + (t ? t + '\n' : '') + linkCartao(paginaAtual());
   }
   /* Guarda o pedido na planilha sem esperar resposta: se falhar, o atendimento segue igual. */
   function registrar(canal, itens, obs) {
@@ -265,6 +331,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return { qtd: p.qtd || 1, nome: p.nome, codigo: codigos(p), url: p.url || '' };
     }) };
     TRIAGEM.concat('fone', 'cnpj', 'obs').forEach(function (k) { d[k] = contato[k] || ''; });
+    d.uso = finalidade();
     if (obs != null) d.obs = obs;
     try {
       fetch(PLANILHA, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }).catch(function () {});
@@ -291,8 +358,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     i.dataset.campo = c[0];
     if (/\*/.test(c[1])) i.required = true;
     i.addEventListener(c[2] === 'select' ? 'change' : 'input', function () {
-      contato[c[0]] = limpo(i.value); i.removeAttribute('aria-invalid'); gravar(); aoMudar();
+      contato[c[0]] = padrao(c[0], i.value); i.removeAttribute('aria-invalid'); gravar(); aoMudar();
     });
+    if (PADRAO[c[0]]) i.addEventListener('change', function () { i.value = contato[c[0]] = padrao(c[0], i.value).slice(0, c[4]); gravar(); aoMudar(); });
     d.className = 'flp-c-' + c[0];
     d.appendChild(l); d.appendChild(i);
     return d;
@@ -331,7 +399,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     function conferir() {
       var vazios = [].filter.call(cx.querySelectorAll('[data-campo]'), function (i) {
         /* Le de novo: o preenchimento automatico do navegador nem sempre avisa. */
-        contato[i.dataset.campo] = limpo(i.value);
+        i.value = contato[i.dataset.campo] = padrao(i.dataset.campo, i.value);
         if (!valido(i.dataset.campo)) i.setAttribute('aria-invalid', 'true');
         return !valido(i.dataset.campo);
       });
@@ -343,6 +411,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if (enviando) return;
       var este = pedido, item = pedido.itens[0];
       item.qtd = Math.max(1, Math.min(9999, parseInt(qtd.value, 10) || 1));
+      obs.value = padrao('obs', obs.value);
       mandar.disabled = true; aviso('Enviando...');
       enviarPedido([item], limpo(obs.value)).then(function () {
         medir(este.evento, este.dados); registrar('E-mail', [item], limpo(obs.value)); preencher(painel);
@@ -363,7 +432,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var form = triagem.querySelector('form');
     mandar = botao('flp-email', 'Enviar pedido por e-mail', conferir);
     form.appendChild(falta); form.appendChild(ir); form.appendChild(mandar);
-    triagem.querySelector('.flp-ok').appendChild(botao('flp-email', 'Continuar comprando', function () { sair(); continuar(); }));
+    triagem.querySelector('.flp-ok').appendChild(botao('flp-email', 'Continuar comprando', function () { sair(); }));
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     cx.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); conferir(); } });
     extra.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); conferir(); } });
@@ -422,7 +491,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     CAMPOS.forEach(function (c) { cx.appendChild(campo(c, 'flp-', function () { aviso(''); })); });
     var obs = painel.querySelector('#flp-obs');
     obs.value = contato.obs || '';
-    obs.addEventListener('input', function () { contato.obs = obs.value.trim(); gravar(); });
+    obs.addEventListener('input', function () { contato.obs = padrao('obs', obs.value); gravar(); });
+    obs.addEventListener('change', function () { obs.value = contato.obs || ''; });
     painel.querySelector('.flp-fundo').addEventListener('click', fechar);
     painel.querySelector('.flp-fechar').addEventListener('click', fechar);
     painel.querySelector('.flp-dados').addEventListener('submit', function (e) { e.preventDefault(); enviarEmail(); });
@@ -432,7 +502,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }), painel.querySelector('footer .flp-voltar'));
     painel.querySelector('.flp-avulso').addEventListener('submit', function (e) {
       e.preventDefault();
-      var i = painel.querySelector('#flp-cod'), t = limpo(i.value);
+      var i = painel.querySelector('#flp-cod'), t = window.flpPadrao(i.value, 'codigo');
       if (!t) return;
       adicionar({ nome: t }, 1);
       i.value = '';
@@ -528,6 +598,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       document.head.appendChild(s);
     });
   }
+  /* A Tray recusa marcacao (< e >) e junta a mensagem em um paragrafo: os itens vao separados por =====.
+     A quebra a cada 200 letras nao aparece no e-mail; evita que linhas muito longas cheguem com um espaco no meio de uma palavra.
+     So o campo Empresa sai em linha propria, no fim do e-mail: por isso ele leva os dados do cliente. */
+  function semMarca(t) { return limpo(String(t || '').replace(/[<>]/g, ' ')); }
+  function textoEmail(itens, obs) {
+    return semMarca(['PEDIDO DE COTA\u00c7\u00c3O (' + itens.length + (itens.length > 1 ? ' itens)' : ' item)')].concat(itens.map(function (p, i) {
+      var c = codigos(p);
+      return (i + 1) + ') ' + p.nome + (c ? ' | C\u00f3digo: ' + c : '') + ' | Quantidade: ' + p.qtd + (itens.length > 1 && p.url ? ' | ' + p.url : '');
+    }), obs ? 'OBSERVA\u00c7\u00d5ES: ' + obs : []).join(' ===== '))
+      .replace(/(.{1,200})(?: |$)/g, '$1\n').trim();
+  }
+  function linhaCliente() {
+    var l = [contato.empresa || 'n\u00e3o informada'];
+    [['Nome', contato.nome], ['Finalidade', finalidade()], ['CNPJ', contato.cnpj], ['Cidade/UF', [contato.cidade, contato.uf].filter(Boolean).join('/')], ['E-mail', contato.email]].forEach(function (x) {
+      if (x[1]) l.push(x[0] + ': ' + x[1]);
+    });
+    return semMarca(l.join(' | ')).slice(0, 250);
+  }
   /* Envia os itens com os dados do contato. Rejeita com 'avulso' quando so ha codigos digitados. */
   function enviarPedido(itens, obs) {
     enviando = true;
@@ -541,14 +629,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var chave = (html.match(/storeReCaptcha\.init\(\s*["']([^"']+)/) || [])[1];
       if (!f || !chave) throw 0;
       return captcha(chave).then(function (token) {
-        var v = new URLSearchParams(), linhas = ['PEDIDO DE COTA\u00c7\u00c3O COM ' + itens.length + (itens.length > 1 ? ' ITENS' : ' ITEM'), '', textoLista(true, itens)];
-        if (contato.uso) linhas.push('', 'Finalidade: ' + contato.uso);
-        if (contato.cnpj) linhas.push('', 'CNPJ: ' + contato.cnpj);
-        if (contato.fone) linhas.push('', 'Telefone: ' + contato.fone);
-        if (obs) linhas.push('', 'Observa\u00e7\u00f5es: ' + obs);
-        v.set('user_name', contato.nome); v.set('user_company', contato.empresa || ''); v.set('user_email', contato.email);
+        var v = new URLSearchParams();
+        v.set('user_name', contato.nome); v.set('user_company', linhaCliente()); v.set('user_email', contato.email);
         v.set('user_city', contato.cidade || ''); v.set('user_state', contato.uf || ''); v.set('user_phone', (contato.fone || '').replace(/\s/g, '').slice(0, 14));
-        v.set('message', linhas.join('\n')); v.set('product_id', f.querySelector('[name=product_id]').value);
+        v.set('message', textoEmail(itens, obs)); v.set('product_id', f.querySelector('[name=product_id]').value);
         v.set('g-recaptcha-response', token);
         return fetch(f.getAttribute('action'), { method: 'POST', credentials: 'same-origin', body: v, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
       });
@@ -734,7 +818,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* PROPOSTA INSTITUCIONAL inicio - para desfazer, apague ate "PROPOSTA INSTITUCIONAL fim" */
 ;(function(){
-var SRC='https://raw.githubusercontent.com/juarezskrieger/fotos-tray/449edbb703bc3928439d249567fa175a77d1ef7c/site-na-loja/institucional.json',M={"nav":"<li class=\"fx-i\"><a href=\"/?ver=empresa\"><div class=\"name\">Empresa</div></a></li><li class=\"fx-i s\"><a href=\"/?ver=solucoes\"><div class=\"name\">Solu\u00e7\u00f5es</div></a><div class=\"fx-drop\"><div><b>Por aplica\u00e7\u00e3o</b><a href=\"/?ver=sistemas-hidraulicos\">Sistemas hidr\u00e1ulicos</a><a href=\"/?ver=sistemas-pneumaticos\">Sistemas pneum\u00e1ticos</a><a href=\"/?ver=hidrogenio\">Solu\u00e7\u00f5es para hidrog\u00eanio</a><a href=\"/?ver=industria-4-0\">Ind\u00fastria 4.0</a><a href=\"/?ver=analise-de-oleo\">An\u00e1lise de \u00f3leo</a></div></div></li><li class=\"fx-i s w\"><a href=\"/?ver=servicos\"><div class=\"name\">Servi\u00e7os</div></a><div class=\"fx-drop\"><div><b>Reparos em componentes</b><a href=\"/?ver=reparo-bombas\">Reparo de bombas hidr\u00e1ulicas</a><a href=\"/?ver=reparo-motores\">Reparo de motores hidr\u00e1ulicos</a><a href=\"/?ver=reparo-valvulas\">Reparo de v\u00e1lvulas proporcionais</a><a href=\"/?ver=reparo-cilindros\">Reparo de cilindros hidr\u00e1ulicos</a><a href=\"/?ver=reparo-unidades\">Reparo de unidades hidr\u00e1ulicas</a><a href=\"/?ver=reparo-servomotores\">Reparo de servomotores e drives</a></div><div><b>Servi\u00e7os especiais</b><a href=\"/?ver=servico-de-campo\">Servi\u00e7o de campo</a><a href=\"/?ver=contrato-de-manutencao\">Contrato de manuten\u00e7\u00e3o preventiva</a><a href=\"/?ver=condition-monitoring\">Condition Monitoring</a><a href=\"/?ver=filtracao\">Filtra\u00e7\u00e3o</a><a href=\"/?ver=retrofit\">Retrofit</a></div></div></li><li class=\"fx-i pr\"><a href=\"/?ver=loja\"><div class=\"name\">Produtos</div></a></li><li class=\"fx-i s\"><a href=\"/?ver=marcas\"><div class=\"name\">Marcas</div></a><div class=\"fx-drop\"><div><b>Solu\u00e7\u00f5es por marca</b><a href=\"/?ver=solucoes-bosch-rexroth\">Bosch Rexroth</a><a href=\"/?ver=solucoes-emerson\">Emerson</a><a href=\"/?ver=solucoes-gemels\">Gemels</a><a href=\"/?ver=solucoes-hydrotechnik\">Hydrotechnik</a></div></div></li><li class=\"fx-i\"><a href=\"/?ver=na-pratica\"><div class=\"name\">Na Pr\u00e1tica</div></a></li><li class=\"fx-i s\"><a href=\"/?ver=contato\"><div class=\"name\">Contato</div></a><div class=\"fx-drop\"><div><a href=\"/?ver=contato\">Fale conosco</a><a href=\"/?ver=sac\">SAC</a><a href=\"/?ver=ce-partner\">CE Partner da Bosch Rexroth</a><a href=\"/?ver=trabalhe-conosco\">Trabalhe conosco</a><a href=\"/?ver=ouvidoria\">Ouvidoria</a></div></div></li>","topo":"<div class=\"container\"><p><a href=\"tel:+554721033400\">(47) 2103-3400</a><span>Segunda a sexta, das 8h \u00e0s 12h e das 13h \u00e0s 17h30</span></p><nav aria-label=\"Redes sociais\"><a href=\"https://www.facebook.com/fluipress/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Facebook\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.5 8.5H17V5h-2.5C12 5 10.5 6.7 10.5 9v2.500H8V15h2.500v7H14v-7h2.500l.5-3.500h-3V9.200c0-.4.2-.7.5-.7z\" fill=\"currentColor\" stroke=\"none\"/></svg></a><a href=\"https://www.instagram.com/fluipress/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Instagram\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"3.7\"/><circle cx=\"16.7\" cy=\"7.3\" r=\".6\"/></svg></a><a href=\"https://www.youtube.com/channel/UCJl3W9ppDZ3hPWWRqySOHpQ\" target=\"_blank\" rel=\"noopener\" aria-label=\"YouTube\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"3.5\"/><path d=\"M10.5 9.5v5l4-2.500z\" fill=\"currentColor\"/></svg></a><a href=\"https://www.linkedin.com/company/fluipress-automa-o\" target=\"_blank\" rel=\"noopener\" aria-label=\"LinkedIn\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 10v9M9.5 19v-9M9.5 14c0-2.500 1.5-4 3.7-4S17 11.5 17 14v5M5 6.2v.1\"/></svg></a></nav></div>","acoes":"<button type=\"button\" aria-label=\"Buscar produtos\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5L21 21\"/></svg></button>","mob":"<a class=\"lj\" href=\"/?ver=loja\">Produtos: visitar a loja</a><a href=\"/?ver=empresa\">Empresa</a><details><summary>Solu\u00e7\u00f5es</summary><a href=\"/?ver=solucoes\">Ver tudo</a><a href=\"/?ver=sistemas-hidraulicos\">Sistemas hidr\u00e1ulicos</a><a href=\"/?ver=sistemas-pneumaticos\">Sistemas pneum\u00e1ticos</a><a href=\"/?ver=hidrogenio\">Solu\u00e7\u00f5es para hidrog\u00eanio</a><a href=\"/?ver=industria-4-0\">Ind\u00fastria 4.0</a><a href=\"/?ver=analise-de-oleo\">An\u00e1lise de \u00f3leo</a></details><details><summary>Servi\u00e7os</summary><a href=\"/?ver=servicos\">Ver tudo</a><a href=\"/?ver=reparo-bombas\">Reparo de bombas hidr\u00e1ulicas</a><a href=\"/?ver=reparo-motores\">Reparo de motores hidr\u00e1ulicos</a><a href=\"/?ver=reparo-valvulas\">Reparo de v\u00e1lvulas proporcionais</a><a href=\"/?ver=reparo-cilindros\">Reparo de cilindros hidr\u00e1ulicos</a><a href=\"/?ver=reparo-unidades\">Reparo de unidades hidr\u00e1ulicas</a><a href=\"/?ver=reparo-servomotores\">Reparo de servomotores e drives</a><a href=\"/?ver=servico-de-campo\">Servi\u00e7o de campo</a><a href=\"/?ver=contrato-de-manutencao\">Contrato de manuten\u00e7\u00e3o preventiva</a><a href=\"/?ver=condition-monitoring\">Condition Monitoring</a><a href=\"/?ver=filtracao\">Filtra\u00e7\u00e3o</a><a href=\"/?ver=retrofit\">Retrofit</a></details><details><summary>Marcas</summary><a href=\"/?ver=marcas\">Ver tudo</a><a href=\"/?ver=solucoes-bosch-rexroth\">Bosch Rexroth</a><a href=\"/?ver=solucoes-emerson\">Emerson</a><a href=\"/?ver=solucoes-gemels\">Gemels</a><a href=\"/?ver=solucoes-hydrotechnik\">Hydrotechnik</a></details><a href=\"/?ver=na-pratica\">Na Pr\u00e1tica</a><details><summary>Contato</summary><a href=\"/?ver=contato\">Fale conosco</a><a href=\"/?ver=sac\">SAC</a><a href=\"/?ver=ce-partner\">CE Partner da Bosch Rexroth</a><a href=\"/?ver=trabalhe-conosco\">Trabalhe conosco</a><a href=\"/?ver=ouvidoria\">Ouvidoria</a></details><a href=\"/?ver=orcamento\">Solicitar or\u00e7amento</a>","conta":"<div class=\"hd\"><canvas class=\"fx-flow\" data-flow aria-hidden=\"true\"></canvas><button type=\"button\" class=\"x\" data-x aria-label=\"Fechar\">&times;</button><h2>Sua conta Fluipress</h2><p>Acompanhe pedidos, repita compras e guarde seus endere\u00e7os.</p></div><div class=\"bd\"><h3>J\u00e1 tenho cadastro</h3><p>Entre com e-mail, CPF ou CNPJ.</p><a class=\"fx-btn\" href=\"/my-account/login\"><span>Entrar</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a><hr><h3>Primeira compra</h3><p>O cadastro serve para pessoa f\u00edsica ou empresa.</p><a class=\"fx-btn alt\" href=\"/cadastro\"><span>Criar conta</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a><a class=\"lk\" href=\"/?ver=orcamento\">S\u00f3 quero um or\u00e7amento, sem cadastro</a></div>","hor":"Segunda a sexta, das 8h \u00e0s 12h e das 13h \u00e0s 17h30","fotos":{"/hidraulica":"https://fluipress.com.br/wp-content/uploads/2025/10/188039-A10_Serie-32_0032_rb2_v2_300_editada-1024x681.jpg","/pneumatica":"https://fluipress.com.br/wp-content/uploads/2024/06/Fuehrungszylinder-23537-ib_cbc781284e.jpg","/eletronica":"https://fluipress.com.br/wp-content/uploads/2026/10/Banner-Fluipress.png","/processo":"https://fluipress.com.br/wp-content/uploads/2026/12/Hero-desktop-Emerson-correto.jpg"},"pontes":[["bomba","Sua bomba pode voltar a trabalhar","Antes de trocar, fale com quem repara. A Fluipress faz manuten\u00e7\u00e3o e conserto de bombas hidr\u00e1ulicas.","reparo-bombas","Reparo de bombas","https://fluipress.com.br/wp-content/uploads/2025/11/LES09827-1024x683.jpg"],["motor(es)? (hidraulic|de (pistoes|engrenagem))","Seu motor hidr\u00e1ulico tem conserto?","A Fluipress faz manuten\u00e7\u00e3o e conserto de motores hidr\u00e1ulicos.","reparo-motores","Reparo de motores","https://fluipress.com.br/wp-content/uploads/2025/11/LES09827-1024x683.jpg"],["proporciona|servovalvula","V\u00e1lvula proporcional tamb\u00e9m se repara","A Fluipress faz manuten\u00e7\u00e3o e conserto de v\u00e1lvulas proporcionais.","reparo-valvulas","Reparo de v\u00e1lvulas","https://fluipress.com.br/wp-content/uploads/2025/11/LES09827-1024x683.jpg"],["servomotor|servodrive|inversor|drives","Servomotor ou drive parado?","A Fluipress faz manuten\u00e7\u00e3o e conserto de servomotores e drives.","reparo-servomotores","Reparo de servomotores e drives","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"],["filtro|filtra","\u00d3leo limpo, m\u00e1quina rodando","Al\u00e9m dos elementos filtrantes, a Fluipress cuida da filtra\u00e7\u00e3o do seu \u00f3leo.","filtracao","Conhe\u00e7a a filtra\u00e7\u00e3o","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"],["sensor|medicao|diagnostico|minimess","Saiba da falha antes da parada","Com monitoramento, a equipe acompanha a condi\u00e7\u00e3o da sua m\u00e1quina.","condition-monitoring","Conhe\u00e7a o Condition Monitoring","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"],["pneumatic","Precisa do sistema completo?","A Fluipress projeta e fabrica sistemas pneum\u00e1ticos sob medida.","sistemas-pneumaticos","Sistemas pneum\u00e1ticos","https://fluipress.com.br/wp-content/uploads/2024/06/Fuehrungszylinder-23537-ib_cbc781284e.jpg"],["processo|solenoide|asco","Emerson, com apoio de quem conhece","Conte a aplica\u00e7\u00e3o e a nossa equipe ajuda a escolher o componente certo.","solucoes-emerson","Solu\u00e7\u00f5es Emerson","https://fluipress.com.br/wp-content/uploads/2026/12/Hero-desktop-Emerson-correto.jpg"],["hidraulic","Precisa do sistema completo?","A Fluipress projeta e fabrica unidades e sistemas hidr\u00e1ulicos.","sistemas-hidraulicos","Sistemas hidr\u00e1ulicos","https://fluipress.com.br/wp-content/uploads/2024/06/Prancheta-6-3-1024x844.png"],["","A pe\u00e7a certa e quem sabe instalar","Manuten\u00e7\u00e3o, reparo e projeto de sistemas hidr\u00e1ulicos, pneum\u00e1ticos e eletr\u00f4nicos.","servicos","Conhe\u00e7a os servi\u00e7os","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"]],"vitrines":{"reparo-bombas":["category_id=35","Bombas novas na loja","/hidraulica/bombas-hidraulicas"],"reparo-motores":["category_id=71","Motores novos na loja","/hidraulica/motores-hidraulicos"],"reparo-valvulas":["category_id=21","V\u00e1lvulas proporcionais na loja","/valvulas-hidraulicas/valvulas-direcionais-proporcionais"],"reparo-servomotores":["category_id=23","Servomotores na loja","/eletronica/servomotores"],"filtracao":["category_id=67","Filtros na loja","/hidraulica/filtros-e-elementos-filtrantes"],"condition-monitoring":["category_id=11","Sensores e medi\u00e7\u00e3o na loja","/hidraulica/diagnostico-e-medicao-hidraulica"],"analise-de-oleo":["category_id=67","Filtros na loja","/hidraulica/filtros-e-elementos-filtrantes"],"sistemas-hidraulicos":["category_id=3","V\u00e1lvulas hidr\u00e1ulicas na loja","/valvulas-hidraulicas"],"sistemas-pneumaticos":["category_id=31","V\u00e1lvulas pneum\u00e1ticas na loja","/pneumatica/valvulas-pneumaticas"],"solucoes-bosch-rexroth":["brand=Bosch%20Rexroth","Bosch Rexroth na loja","/bosch-rexroth"],"solucoes-gemels":["brand=Gemels","Gemels na loja","/gemels"],"solucoes-hydrotechnik":["brand=Hydrotechnik","Hydrotechnik na loja","/hydrotechnik"],"solucoes-emerson":["brand=Emerson%20Asco","Emerson na loja","/emerson-asco"]}},S={P:{}},box,home,main,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches,body=document.body,tick=[],T0=document.title,J=null,CH='fx:'+SRC.slice(-70);
+var SRC='https://raw.githubusercontent.com/juarezskrieger/fotos-tray/77cdaf765e9ebd7035c2c8f99f60f377b0df530c/site-na-loja/institucional.json',M={"nav":"<li class=\"fx-i\"><a href=\"/?ver=empresa\"><div class=\"name\">Empresa</div></a></li><li class=\"fx-i s\"><a href=\"/?ver=solucoes\"><div class=\"name\">Solu\u00e7\u00f5es</div></a><div class=\"fx-drop\"><div><b>Por aplica\u00e7\u00e3o</b><a href=\"/?ver=sistemas-hidraulicos\">Sistemas hidr\u00e1ulicos</a><a href=\"/?ver=sistemas-pneumaticos\">Sistemas pneum\u00e1ticos</a><a href=\"/?ver=hidrogenio\">Solu\u00e7\u00f5es para hidrog\u00eanio</a><a href=\"/?ver=industria-4-0\">Ind\u00fastria 4.0</a><a href=\"/?ver=analise-de-oleo\">An\u00e1lise de \u00f3leo</a></div></div></li><li class=\"fx-i s w\"><a href=\"/?ver=servicos\"><div class=\"name\">Servi\u00e7os</div></a><div class=\"fx-drop\"><div><b>Reparos em componentes</b><a href=\"/?ver=reparo-bombas\">Reparo de bombas hidr\u00e1ulicas</a><a href=\"/?ver=reparo-motores\">Reparo de motores hidr\u00e1ulicos</a><a href=\"/?ver=reparo-valvulas\">Reparo de v\u00e1lvulas proporcionais</a><a href=\"/?ver=reparo-cilindros\">Reparo de cilindros hidr\u00e1ulicos</a><a href=\"/?ver=reparo-unidades\">Reparo de unidades hidr\u00e1ulicas</a><a href=\"/?ver=reparo-servomotores\">Reparo de servomotores e drives</a></div><div><b>Servi\u00e7os especiais</b><a href=\"/?ver=servico-de-campo\">Servi\u00e7o de campo</a><a href=\"/?ver=contrato-de-manutencao\">Contrato de manuten\u00e7\u00e3o preventiva</a><a href=\"/?ver=condition-monitoring\">Condition Monitoring</a><a href=\"/?ver=filtracao\">Filtra\u00e7\u00e3o</a><a href=\"/?ver=retrofit\">Retrofit</a></div></div></li><li class=\"fx-i pr\"><a href=\"/?ver=loja\"><div class=\"name\">Produtos</div></a></li><li class=\"fx-i s\"><a href=\"/?ver=marcas\"><div class=\"name\">Marcas</div></a><div class=\"fx-drop\"><div><b>Solu\u00e7\u00f5es por marca</b><a href=\"/?ver=solucoes-bosch-rexroth\">Bosch Rexroth</a><a href=\"/?ver=solucoes-emerson\">Emerson</a><a href=\"/?ver=solucoes-gemels\">Gemels</a><a href=\"/?ver=solucoes-hydrotechnik\">Hydrotechnik</a></div></div></li><li class=\"fx-i\"><a href=\"/?ver=na-pratica\"><div class=\"name\">Na Pr\u00e1tica</div></a></li><li class=\"fx-i s\"><a href=\"/?ver=contato\"><div class=\"name\">Contato</div></a><div class=\"fx-drop\"><div><a href=\"/?ver=contato\">Fale conosco</a><a href=\"/?ver=sac\">SAC</a><a href=\"/?ver=ce-partner\">CE Partner da Bosch Rexroth</a><a href=\"/?ver=trabalhe-conosco\">Trabalhe conosco</a><a href=\"/?ver=ouvidoria\">Ouvidoria</a></div></div></li>","topo":"<div class=\"container\"><p><a href=\"tel:+554721033400\">(47) 2103-3400</a><span>Segunda a sexta, das 8h \u00e0s 12h e das 13h \u00e0s 17h30</span></p><nav aria-label=\"Redes sociais\"><a href=\"https://www.facebook.com/fluipress/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Facebook\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.5 8.5H17V5h-2.5C12 5 10.5 6.7 10.5 9v2.500H8V15h2.500v7H14v-7h2.500l.5-3.500h-3V9.200c0-.4.2-.7.5-.7z\" fill=\"currentColor\" stroke=\"none\"/></svg></a><a href=\"https://www.instagram.com/fluipress/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Instagram\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"3.7\"/><circle cx=\"16.7\" cy=\"7.3\" r=\".6\"/></svg></a><a href=\"https://www.youtube.com/channel/UCJl3W9ppDZ3hPWWRqySOHpQ\" target=\"_blank\" rel=\"noopener\" aria-label=\"YouTube\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"3.5\"/><path d=\"M10.5 9.5v5l4-2.500z\" fill=\"currentColor\"/></svg></a><a href=\"https://www.linkedin.com/company/fluipress-automa-o\" target=\"_blank\" rel=\"noopener\" aria-label=\"LinkedIn\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 10v9M9.5 19v-9M9.5 14c0-2.500 1.5-4 3.7-4S17 11.5 17 14v5M5 6.2v.1\"/></svg></a></nav></div>","acoes":"<button type=\"button\" aria-label=\"Buscar produtos\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5L21 21\"/></svg></button>","mob":"<a class=\"lj\" href=\"/?ver=loja\">Produtos: visitar a loja</a><a href=\"/?ver=empresa\">Empresa</a><details><summary>Solu\u00e7\u00f5es</summary><a href=\"/?ver=solucoes\">Ver tudo</a><a href=\"/?ver=sistemas-hidraulicos\">Sistemas hidr\u00e1ulicos</a><a href=\"/?ver=sistemas-pneumaticos\">Sistemas pneum\u00e1ticos</a><a href=\"/?ver=hidrogenio\">Solu\u00e7\u00f5es para hidrog\u00eanio</a><a href=\"/?ver=industria-4-0\">Ind\u00fastria 4.0</a><a href=\"/?ver=analise-de-oleo\">An\u00e1lise de \u00f3leo</a></details><details><summary>Servi\u00e7os</summary><a href=\"/?ver=servicos\">Ver tudo</a><a href=\"/?ver=reparo-bombas\">Reparo de bombas hidr\u00e1ulicas</a><a href=\"/?ver=reparo-motores\">Reparo de motores hidr\u00e1ulicos</a><a href=\"/?ver=reparo-valvulas\">Reparo de v\u00e1lvulas proporcionais</a><a href=\"/?ver=reparo-cilindros\">Reparo de cilindros hidr\u00e1ulicos</a><a href=\"/?ver=reparo-unidades\">Reparo de unidades hidr\u00e1ulicas</a><a href=\"/?ver=reparo-servomotores\">Reparo de servomotores e drives</a><a href=\"/?ver=servico-de-campo\">Servi\u00e7o de campo</a><a href=\"/?ver=contrato-de-manutencao\">Contrato de manuten\u00e7\u00e3o preventiva</a><a href=\"/?ver=condition-monitoring\">Condition Monitoring</a><a href=\"/?ver=filtracao\">Filtra\u00e7\u00e3o</a><a href=\"/?ver=retrofit\">Retrofit</a></details><details><summary>Marcas</summary><a href=\"/?ver=marcas\">Ver tudo</a><a href=\"/?ver=solucoes-bosch-rexroth\">Bosch Rexroth</a><a href=\"/?ver=solucoes-emerson\">Emerson</a><a href=\"/?ver=solucoes-gemels\">Gemels</a><a href=\"/?ver=solucoes-hydrotechnik\">Hydrotechnik</a></details><a href=\"/?ver=na-pratica\">Na Pr\u00e1tica</a><details><summary>Contato</summary><a href=\"/?ver=contato\">Fale conosco</a><a href=\"/?ver=sac\">SAC</a><a href=\"/?ver=ce-partner\">CE Partner da Bosch Rexroth</a><a href=\"/?ver=trabalhe-conosco\">Trabalhe conosco</a><a href=\"/?ver=ouvidoria\">Ouvidoria</a></details><a href=\"/?ver=orcamento\">Solicitar or\u00e7amento</a>","conta":"<div class=\"hd\"><canvas class=\"fx-flow\" data-flow aria-hidden=\"true\"></canvas><button type=\"button\" class=\"x\" data-x aria-label=\"Fechar\">&times;</button><h2>Sua conta Fluipress</h2><p>Acompanhe pedidos, repita compras e guarde seus endere\u00e7os.</p></div><div class=\"bd\"><h3>J\u00e1 tenho cadastro</h3><p>Entre com e-mail, CPF ou CNPJ.</p><a class=\"fx-btn\" href=\"/my-account/login\"><span>Entrar</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a><hr><h3>Primeira compra</h3><p>O cadastro serve para pessoa f\u00edsica ou empresa.</p><a class=\"fx-btn alt\" href=\"/cadastro\"><span>Criar conta</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a><a class=\"lk\" href=\"/?ver=orcamento\">S\u00f3 quero um or\u00e7amento, sem cadastro</a></div>","hor":"Segunda a sexta, das 8h \u00e0s 12h e das 13h \u00e0s 17h30","fotos":{"/hidraulica":"https://fluipress.com.br/wp-content/uploads/2025/10/188039-A10_Serie-32_0032_rb2_v2_300_editada-1024x681.jpg","/pneumatica":"https://fluipress.com.br/wp-content/uploads/2024/06/Fuehrungszylinder-23537-ib_cbc781284e.jpg","/eletronica":"https://fluipress.com.br/wp-content/uploads/2026/10/Banner-Fluipress.png","/processo":"https://fluipress.com.br/wp-content/uploads/2026/12/Hero-desktop-Emerson-correto.jpg"},"pontes":[["bomba","Sua bomba pode voltar a trabalhar","Antes de trocar, fale com quem repara. A Fluipress faz manuten\u00e7\u00e3o e conserto de bombas hidr\u00e1ulicas.","reparo-bombas","Reparo de bombas","https://fluipress.com.br/wp-content/uploads/2025/11/LES09827-1024x683.jpg"],["motor(es)? (hidraulic|de (pistoes|engrenagem))","Seu motor hidr\u00e1ulico tem conserto?","A Fluipress faz manuten\u00e7\u00e3o e conserto de motores hidr\u00e1ulicos.","reparo-motores","Reparo de motores","https://fluipress.com.br/wp-content/uploads/2025/11/LES09827-1024x683.jpg"],["proporciona|servovalvula","V\u00e1lvula proporcional tamb\u00e9m se repara","A Fluipress faz manuten\u00e7\u00e3o e conserto de v\u00e1lvulas proporcionais.","reparo-valvulas","Reparo de v\u00e1lvulas","https://fluipress.com.br/wp-content/uploads/2025/11/LES09827-1024x683.jpg"],["servomotor|servodrive|inversor|drives","Servomotor ou drive parado?","A Fluipress faz manuten\u00e7\u00e3o e conserto de servomotores e drives.","reparo-servomotores","Reparo de servomotores e drives","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"],["filtro|filtra","\u00d3leo limpo, m\u00e1quina rodando","Al\u00e9m dos elementos filtrantes, a Fluipress cuida da filtra\u00e7\u00e3o do seu \u00f3leo.","filtracao","Conhe\u00e7a a filtra\u00e7\u00e3o","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"],["sensor|medicao|diagnostico|minimess","Saiba da falha antes da parada","Com monitoramento, a equipe acompanha a condi\u00e7\u00e3o da sua m\u00e1quina.","condition-monitoring","Conhe\u00e7a o Condition Monitoring","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"],["pneumatic","Precisa do sistema completo?","A Fluipress projeta e fabrica sistemas pneum\u00e1ticos sob medida.","sistemas-pneumaticos","Sistemas pneum\u00e1ticos","https://fluipress.com.br/wp-content/uploads/2024/06/Fuehrungszylinder-23537-ib_cbc781284e.jpg"],["processo|solenoide|asco","Emerson, com apoio de quem conhece","Conte a aplica\u00e7\u00e3o e a nossa equipe ajuda a escolher o componente certo.","solucoes-emerson","Solu\u00e7\u00f5es Emerson","https://fluipress.com.br/wp-content/uploads/2026/12/Hero-desktop-Emerson-correto.jpg"],["hidraulic","Precisa do sistema completo?","A Fluipress projeta e fabrica unidades e sistemas hidr\u00e1ulicos.","sistemas-hidraulicos","Sistemas hidr\u00e1ulicos","https://fluipress.com.br/wp-content/uploads/2024/06/Prancheta-6-3-1024x844.png"],["","A pe\u00e7a certa e quem sabe instalar","Manuten\u00e7\u00e3o, reparo e projeto de sistemas hidr\u00e1ulicos, pneum\u00e1ticos e eletr\u00f4nicos.","servicos","Conhe\u00e7a os servi\u00e7os","https://fluipress.com.br/wp-content/uploads/2025/11/LES09858-1024x683.jpg"]],"vitrines":{"reparo-bombas":["category_id=35","Bombas novas na loja","/hidraulica/bombas-hidraulicas"],"reparo-motores":["category_id=71","Motores novos na loja","/hidraulica/motores-hidraulicos"],"reparo-valvulas":["category_id=21","V\u00e1lvulas proporcionais na loja","/valvulas-hidraulicas/valvulas-direcionais-proporcionais"],"reparo-servomotores":["category_id=23","Servomotores na loja","/eletronica/servomotores"],"filtracao":["category_id=67","Filtros na loja","/hidraulica/filtros-e-elementos-filtrantes"],"condition-monitoring":["category_id=11","Sensores e medi\u00e7\u00e3o na loja","/hidraulica/diagnostico-e-medicao-hidraulica"],"analise-de-oleo":["category_id=67","Filtros na loja","/hidraulica/filtros-e-elementos-filtrantes"],"sistemas-hidraulicos":["category_id=3","V\u00e1lvulas hidr\u00e1ulicas na loja","/valvulas-hidraulicas"],"sistemas-pneumaticos":["category_id=31","V\u00e1lvulas pneum\u00e1ticas na loja","/pneumatica/valvulas-pneumaticas"],"solucoes-bosch-rexroth":["brand=Bosch%20Rexroth","Bosch Rexroth na loja","/bosch-rexroth"],"solucoes-gemels":["brand=Gemels","Gemels na loja","/gemels"],"solucoes-hydrotechnik":["brand=Hydrotechnik","Hydrotechnik na loja","/hydrotechnik"],"solucoes-emerson":["brand=Emerson%20Asco","Emerson na loja","/emerson-asco"]}},S={P:{}},box,home,main,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches,body=document.body,tick=[],T0=document.title,J=null,CH='fx:'+SRC.slice(-70);
 function $(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function el(t,c,h){var e=document.createElement(t);e.className=c;e.innerHTML=h||'';return e}
 function ver(){return new URLSearchParams(location.search).get('ver')}
@@ -776,7 +860,7 @@ function wire(root){
  if(fine)$('.tl',root).forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;t.style.setProperty('--mx',a*100+'%');t.style.setProperty('--my',b*100+'%');if(!calm&&t.classList.contains('fx-tile'))t.style.transform='perspective(1000px) rotateX('+(.5-b)*5+'deg) rotateY('+(a-.5)*5+'deg)'});t.addEventListener('pointerleave',function(){t.style.transform=''})});
  $('.fx-ba input',root).forEach(function(i){i.addEventListener('input',function(){i.parentNode.style.setProperty('--x',i.value+'%')})});
  $('.fx-hist',root).forEach(function(h){var d=null;h.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')d={x:e.clientX,s:h.scrollLeft}});window.addEventListener('pointermove',function(e){if(d){h.classList.add('drag');h.scrollLeft=d.s-(e.clientX-d.x)}});window.addEventListener('pointerup',function(){d=null;h.classList.remove('drag')});$('[data-h]',root).forEach(function(b){b.onclick=function(){h.scrollBy({left:b.dataset.h*336,behavior:calm?'auto':'smooth'})}})});
- $('[data-orc]',root).forEach(orc);/* fx-zapj: abre a janelinha de WhatsApp da loja */$('a[href*="whatsapp.com"],a[href*="wa.me"]',root).forEach(function(a){var b=el('button',a.className,a.innerHTML);b.type='button';if(a.classList.contains('fx-btn')){b.classList.add('fx-wa');var ic=document.querySelector('.flp-zap-flut svg'),v=b.querySelector('svg');if(ic&&v){v.remove();b.prepend(ic.cloneNode(true))}}b.onclick=function(){var z=document.querySelector('.flp-zap-flut');if(z)z.click()};a.replaceWith(b)});$('[data-car]',root).forEach(car);$('[data-cp]',root).forEach(function(c){c.lastElementChild.addEventListener('input',function(){c.style.setProperty('--x',this.value+'%')})});$('[data-sv]',root).forEach(servicos);$('[data-vid]',root).forEach(video);
+ $('[data-orc]',root).forEach(orc);/* fx-zapj: abre a janelinha de WhatsApp da loja */$('a[href*="whatsapp.com"],a[href*="wa.me"]',root).forEach(function(a){var b=el('button',a.className,a.innerHTML);b.type='button';if(!a.classList.contains('fx-btn'))b.classList.add('fx-wl');else if(1){b.classList.add('fx-wa');var ic=document.querySelector('.flp-zap-flut svg'),v=b.querySelector('svg');if(ic&&v){v.remove();b.prepend(ic.cloneNode(true))}}b.onclick=function(){var z=document.querySelector('.flp-zap-flut');if(z)z.click()};a.replaceWith(b)});$('[data-car]',root).forEach(car);$('[data-cp]',root).forEach(function(c){c.lastElementChild.addEventListener('input',function(){c.style.setProperty('--x',this.value+'%')})});$('[data-sv]',root).forEach(servicos);$('[data-vid]',root).forEach(video);
  onScroll();
 }
 /* cabecalho, painel de produtos e rodape: iguais no site e na loja */
@@ -839,25 +923,32 @@ function car(r){var s=$('.sl',r),d=$('.dt button',r),i=0,p=calm,hv=false,ps=r.qu
  r.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hv=true;st()}});r.addEventListener('pointerleave',function(){hv=false;st()});
  r.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){hv=true;st()}});r.addEventListener('focusout',function(){hv=false;st()});
  var x=null;r.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});r.addEventListener('touchend',function(e){if(x!==null){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>50)go(i+(m<0?1:-1))}x=null},{passive:true});st()}
-/* carrossel de servicos */
-function servicos(r){var t=r.querySelector('.tr'),b=$('.ar button',r),c=r.querySelector('.hd');
- function mede(){var x=c.getBoundingClientRect().left;if(x>0)t.style.setProperty('--sv',x+'px')}
- function lim(){b[0].disabled=t.scrollLeft<8;b[1].disabled=t.scrollLeft>t.scrollWidth-t.clientWidth-8}
- b.forEach(function(e){e.onclick=function(){var w=t.children[1].offsetLeft-t.children[0].offsetLeft;t.scrollBy({left:e.dataset.d*w*Math.max(1,Math.floor(t.clientWidth/w)-1),behavior:calm?'auto':'smooth'})}});
- t.addEventListener('scroll',lim,{passive:true});addEventListener('resize',function(){mede();lim()});mede();lim();setTimeout(function(){mede();lim()},900)}
+/* service: lista e foto */
+function servicos(r){var a=$('li a',r),m=$('.m img',r),i=0,t=null,n=0;
+ function vai(k){i=k;a.forEach(function(e,x){e.classList.toggle('on',x===k)});m.forEach(function(e,x){if(x===k)e.loading='eager';e.classList.toggle('on',x===k)})}
+ function para(){clearInterval(t);t=null;n=99}
+ a.forEach(function(e,k){e.addEventListener('pointerenter',function(v){if(v.pointerType==='mouse'){para();vai(k)}});e.addEventListener('focus',function(){para();vai(k)})});
+ if(calm||!window.IntersectionObserver)return;
+ /* passa uma vez pelas fotos e para */
+ new IntersectionObserver(function(v){var d=v[0].isIntersecting;clearInterval(t);t=null;if(d&&n<a.length)t=setInterval(function(){if(!r.isConnected||++n>=a.length)para();vai((i+1)%a.length)},3200)},{threshold:.4}).observe(r)}
 /* video do primeiro banner: so no computador, sem som, trecho em repeticao; a foto fica por baixo */
 function video(h){var a=h.dataset.vid.split(','),Y='https://www.youtube-nocookie.com',car=h.closest('.fx-car'),sl=h.closest('.sl'),f,run=false,t0=0,ok=false,nt=0,cn=navigator.connection;
  if(calm||innerWidth<=1000||cn&&cn.saveData)return;
  function cmd(n,g){f.contentWindow.postMessage(JSON.stringify({event:'command',func:n,args:g||[]}),Y)}
  function vale(){return sl.classList.contains('on')&&!car.querySelector('[data-p]').classList.contains('on')&&car.getBoundingClientRect().bottom>0&&!document.hidden}
- setTimeout(function(){f=el('iframe');f.title='';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.allow='autoplay';f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src=Y+'/embed/'+a[0]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start='+a[1]+'&origin='+encodeURIComponent(location.origin);
+ function mede(){h.style.setProperty('--ve',Math.max(h.clientWidth/1280,h.clientHeight/720)*1.22)}
+ mede();addEventListener('resize',mede);
+ function inicia(){f=el('iframe');f.title='';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.allow='autoplay';f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src=Y+'/embed/'+a[0]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start='+Math.floor(a[1])+'&origin='+encodeURIComponent(location.origin);
   function ouve(){f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),Y)}f.onload=ouve;h.appendChild(f);
   addEventListener('message',function(e){if(e.origin!==Y||e.source!==f.contentWindow)return;ok=true;var d;try{d=JSON.parse(e.data)}catch(x){return}var n=d.info;if(!n)return;
    if('playerState'in n){var ag=n.playerState===1;if(ag&&!run)t0=Date.now();run=ag}var c=n.currentTime;if(c===undefined)return;
    if(c>=+a[2]-.6)h.classList.remove('v');else if(run&&Date.now()-t0>1300&&c>+a[1]+.9)h.classList.add('v');
    if(c>=+a[2])cmd('seekTo',[+a[1],true])});
-  setInterval(function(){if(!ok){nt++;if(nt%8===0&&nt<25)f.src=f.src;else if(nt<30&&nt%8>1)ouve();return}var q=vale();if(!q&&!sl.classList.contains('on'))h.classList.remove('v');if(q!==run)cmd(q?'playVideo':'pauseVideo')},700)},1200)}
+  setInterval(function(){if(!ok){nt++;if(nt%8===0&&nt<25)f.src=f.src;else if(nt<30&&nt%8>1)ouve();return}var q=vale();if(!q&&!sl.classList.contains('on'))h.classList.remove('v');if(q!==run)cmd(q?'playVideo':'pauseVideo')},700)}
+ /* so depois de a pagina inteira ter carregado */
+ function espera(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(inicia)},1500)}
+ if(document.readyState==='complete')espera();else addEventListener('load',espera,{once:true})}
 /* carrinho e conta */
 function gavetas(){var c=document.querySelector('#sidecart');
  if(c){var hd=c.querySelector('.header-cart');hd.insertAdjacentHTML('afterbegin','<canvas class="fx-flow" aria-hidden="true"></canvas>');flow(hd.firstChild);
@@ -881,7 +972,11 @@ function orc(f){var st=function(n,d){f.style.setProperty('--d',d||1);f.style.set
  f.whats.addEventListener('input',function(){var d=f.whats.value.replace(/\D/g,'').slice(0,11);f.whats.value=d.length>6?'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4):d});
  f.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if('next'in t.dataset&&ok(1)){st(2);f.nome.focus({preventScroll:true})}if('back'in t.dataset)st(1,-1);if('again'in t.dataset){f.reset();st(1,-1)}});
  f.addEventListener('input',function(e){var l=e.target.closest('.bad');if(l&&e.target.value)l.classList.remove('bad')});
- f.addEventListener('submit',function(e){e.preventDefault();if(f.querySelector('[data-step="1"]').hidden===false){if(ok(1))st(2);return}if(!ok(2))return;f.querySelector('pre').textContent=[f.tipo.value,it,f.mensagem.value,'',f.nome.value+', '+f.empresa.value,f.cidade.value+', '+f.estado.value,f.email.value,f.whats.value].filter(function(x,i){return x||i===3}).join('\n');st(3);f.querySelector('.fx-ok').focus({preventScroll:true})})}
+ var TP={nome:'nome',empresa:'empresa',email:'email',whats:'fone',cidade:'cidade',mensagem:'texto'};
+ /* mesma regra da loja: maiusculas, sem acento e sem simbolos (flpPadrao, bloco COTACAO FLUIPRESS) */
+ function padrao(i){var t=i&&TP[i.name];if(t&&window.flpPadrao&&i.value)i.value=flpPadrao(i.value,t)}
+ f.addEventListener('change',function(e){padrao(e.target)});
+ f.addEventListener('submit',function(e){e.preventDefault();Object.keys(TP).forEach(function(n){padrao(f[n])});if(f.querySelector('[data-step="1"]').hidden===false){if(ok(1))st(2);return}if(!ok(2))return;f.querySelector('pre').textContent=[window.flpPadrao?flpPadrao(f.tipo.value,'texto'):f.tipo.value,it,f.mensagem.value,'',f.nome.value+', '+f.empresa.value,f.cidade.value+', '+f.estado.value,f.email.value,f.whats.value].filter(function(x,i){return x||i===3}).join('\n');st(3);f.querySelector('.fx-ok').focus({preventScroll:true})})}
 /* textos das paginas institucionais: guardados na visita, para abrir na hora */
 function carrega(){if(!J){var c=null;try{c=JSON.parse(sessionStorage.getItem(CH))}catch(e){}J=c?Promise.resolve(c):fetch(SRC).then(function(r){return r.json()}).then(function(j){try{sessionStorage.setItem(CH,JSON.stringify(j))}catch(e){}return j})}return J}
 /* abre uma pagina sem recarregar */
