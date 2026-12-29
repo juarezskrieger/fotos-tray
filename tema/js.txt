@@ -1,0 +1,420 @@
+
+/* COTACAO FLUIPRESS inicio: WhatsApp no produto e cotacao com varios itens - para desfazer, apague ate "COTACAO FLUIPRESS fim" */
+(function () {
+  'use strict';
+  var WHATS = '554721033414';
+  var HORARIO = 'Atendimento de segunda a sexta, das 8h \u00e0s 12h e das 13h \u00e0s 17h30.';
+  var CHAVE = 'fluipress-cotacao';
+  var CAMPOS = [
+    ['nome', 'Nome *', 'text', 'name', 200],
+    ['empresa', 'Empresa', 'text', 'organization', 100],
+    ['email', 'E-mail *', 'email', 'email', 100],
+    ['fone', 'Telefone', 'tel', 'tel-national', 15],
+    ['cnpj', 'CNPJ', 'text', 'off', 18],
+    ['cidade', 'Cidade e estado', 'text', 'off', 50]
+  ];
+  var ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.5-.4z"/></svg>';
+  var lista = [], contato = {}, painel, flutuante, voltarFoco, enviando = false;
+
+  function ler() {
+    try {
+      var d = JSON.parse(localStorage.getItem(CHAVE)) || {};
+      lista = Array.isArray(d.lista) ? d.lista : [];
+      contato = d.contato || {};
+    } catch (e) { lista = []; contato = {}; }
+  }
+  function gravar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify({ lista: lista, contato: contato })); } catch (e) {}
+  }
+  function el(tag, classe, texto) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+  function botao(classe, texto, acao) {
+    var b = el('button', classe, texto);
+    b.type = 'button';
+    b.addEventListener('click', acao);
+    return b;
+  }
+  function limpo(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+  function medir(evento, dados) {
+    window.dataLayer = window.dataLayer || [];
+    var o = { event: evento };
+    for (var k in dados) o[k] = dados[k];
+    window.dataLayer.push(o);
+  }
+  function linkWhats(texto) { return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto); }
+
+  /* Le id, modelo e referencia de uma pagina de produto (a aberta ou uma baixada). */
+  function dadosDaPagina(doc) {
+    var form = doc.querySelector('#form_comprar[data-id]');
+    if (!form) return null;
+    var modelo = '';
+    doc.querySelectorAll('.product-infos .infoModelo').forEach(function (s) {
+      if (/^modelo/i.test(limpo(s.textContent)) && s.nextElementSibling) modelo = limpo(s.nextElementSibling.textContent);
+    });
+    var ref = doc.querySelector('#product-reference');
+    return { id: form.getAttribute('data-id'), modelo: modelo, ref: ref ? limpo(ref.textContent).replace(/^-/, '') : '' };
+  }
+  function produtoAberto() {
+    var d = dadosDaPagina(document), h = document.querySelector('h1.product-name');
+    if (!d || !h) return null;
+    var c = document.querySelector('link[rel=canonical]'), i = document.querySelector('.product-images img, .product-gallery img');
+    d.nome = limpo(h.textContent);
+    d.url = c ? c.href : location.origin + location.pathname;
+    d.img = i ? i.src : '';
+    return d;
+  }
+  function codigos(p) {
+    var c = [];
+    if (p.modelo) c.push(p.modelo);
+    if (p.ref && p.ref !== p.modelo) c.push('ref. ' + p.ref);
+    return c.join(' / ');
+  }
+
+  function textoProduto(p) {
+    var c = codigos(p);
+    return 'Ol\u00e1! Quero uma cota\u00e7\u00e3o deste produto da loja:\n\n' + p.nome + (c ? '\nC\u00f3digo: ' + c : '') + '\n' + p.url;
+  }
+  function textoLista(comLinks) {
+    return lista.map(function (p, i) {
+      var c = codigos(p);
+      return (i + 1) + ') ' + p.qtd + ' un. - ' + p.nome + (c ? '\n   C\u00f3digo: ' + c : '') + (comLinks && p.url ? '\n   ' + p.url : '');
+    }).join('\n');
+  }
+  function textoWhats() {
+    var t = 'Ol\u00e1! Quero uma cota\u00e7\u00e3o destes itens da loja:\n\n' + textoLista(lista.length <= 10), extra = [];
+    CAMPOS.forEach(function (c) { if (contato[c[0]]) extra.push(c[1].replace(' *', '') + ': ' + contato[c[0]]); });
+    if (contato.obs) extra.push('Observa\u00e7\u00f5es: ' + contato.obs);
+    return t + (extra.length ? '\n\n' + extra.join('\n') : '');
+  }
+
+  function adicionar(p, qtd) {
+    var ja = lista.filter(function (x) { return p.url ? x.url === p.url : (!x.url && x.nome === p.nome); })[0];
+    if (ja) ja.qtd = Math.min(9999, ja.qtd + qtd);
+    else {
+      ja = { id: p.id || '', nome: p.nome, modelo: p.modelo || '', ref: p.ref || '', url: p.url || '', img: p.img || '', qtd: qtd };
+      lista.push(ja);
+    }
+    gravar(); atualizar();
+    medir('cotacao_adicionar', { cotacao_itens: lista.length });
+    return ja;
+  }
+
+  /* Nas listas a loja nao mostra o codigo nem o id: busca na pagina do produto. */
+  function completar(item) {
+    if (item.id || !item.url) return Promise.resolve();
+    return fetch(item.url, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw 0;
+      return r.arrayBuffer();
+    }).then(function (b) {
+      var html = new TextDecoder('windows-1252').decode(b);
+      var d = dadosDaPagina(new DOMParser().parseFromString(html, 'text/html'));
+      if (d) { item.id = d.id; item.modelo = d.modelo; item.ref = d.ref; gravar(); atualizar(); }
+    }).catch(function () {});
+  }
+
+  /* ---------- painel ---------- */
+  function criarPainel() {
+    painel = el('div', 'flp-cot');
+    painel.hidden = true;
+    painel.innerHTML =
+      '<div class="flp-fundo"></div>' +
+      '<section class="flp-gaveta" role="dialog" aria-modal="true" aria-labelledby="flp-titulo" tabindex="-1">' +
+      '<header><h2 id="flp-titulo">Minha cota\u00e7\u00e3o</h2><button type="button" class="flp-fechar" aria-label="Fechar">\u00d7</button></header>' +
+      '<div class="flp-corpo"><p class="flp-vazio">Sua lista est\u00e1 vazia. Use o bot\u00e3o "Adicionar \u00e0 cota\u00e7\u00e3o" nos produtos ou digite um c\u00f3digo abaixo.</p>' +
+      '<ul class="flp-itens"></ul>' +
+      '<form class="flp-avulso"><label for="flp-cod">N\u00e3o achou o item? Digite o c\u00f3digo</label><div><input id="flp-cod" maxlength="80" autocomplete="off" placeholder="Ex.: 4WE6D"><button type="submit">Incluir</button></div></form>' +
+      '<form class="flp-dados" novalidate><h3>Seus dados</h3><div class="flp-campos"></div>' +
+      '<label for="flp-obs">Observa\u00e7\u00f5es</label><textarea id="flp-obs" rows="3" maxlength="1000"></textarea></form></div>' +
+      '<footer><p class="flp-aviso" role="status"></p><button type="button" class="flp-email">Enviar pedido de cota\u00e7\u00e3o</button>' +
+      '<a class="flp-zap" hidden></a><small></small></footer>' +
+      '<div class="flp-pronto" hidden><h3>Pedido enviado</h3><p>Recebemos sua lista. Nossa equipe responde pelo e-mail informado.</p></div></section>';
+    painel.querySelector('small').textContent = HORARIO;
+    var cx = painel.querySelector('.flp-campos');
+    CAMPOS.forEach(function (c) {
+      var d = el('div'), l = el('label', '', c[1]), i = el('input');
+      i.id = 'flp-' + c[0]; l.htmlFor = i.id; i.type = c[2]; i.autocomplete = c[3]; i.maxLength = c[4];
+      i.value = contato[c[0]] || '';
+      if (/\*/.test(c[1])) i.required = true;
+      i.addEventListener('input', function () { contato[c[0]] = limpo(i.value); i.removeAttribute('aria-invalid'); aviso(''); gravar(); linkDaLista(); });
+      d.appendChild(l); d.appendChild(i); cx.appendChild(d);
+    });
+    var obs = painel.querySelector('#flp-obs');
+    obs.value = contato.obs || '';
+    obs.addEventListener('input', function () { contato.obs = obs.value.trim(); gravar(); linkDaLista(); });
+    painel.querySelector('.flp-fundo').addEventListener('click', fechar);
+    painel.querySelector('.flp-fechar').addEventListener('click', fechar);
+    painel.querySelector('.flp-dados').addEventListener('submit', function (e) { e.preventDefault(); enviarEmail(); });
+    painel.querySelector('.flp-email').addEventListener('click', enviarEmail);
+    painel.querySelector('.flp-zap').addEventListener('click', function () { medir('cotacao_whatsapp', { cotacao_itens: lista.length }); });
+    painel.querySelector('.flp-avulso').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var i = painel.querySelector('#flp-cod'), t = limpo(i.value);
+      if (!t) return;
+      adicionar({ nome: t }, 1);
+      i.value = '';
+    });
+    document.addEventListener('keydown', function (e) {
+      if (painel.hidden) return;
+      if (e.key === 'Escape') return fechar();
+      if (e.key !== 'Tab') return;
+      var f = [].filter.call(painel.querySelectorAll('button,a[href],input,textarea'), function (x) { return x.offsetParent && !x.disabled; });
+      var a = document.activeElement, g = painel.querySelector('.flp-gaveta');
+      if (e.shiftKey && (a === f[0] || a === g)) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    document.body.appendChild(painel);
+  }
+  function abrir() {
+    voltarFoco = document.activeElement;
+    painel.querySelector('.flp-pronto').hidden = true;
+    painel.classList.remove('flp-enviado');
+    aviso('');
+    painel.hidden = false;
+    document.documentElement.classList.add('flp-aberto');
+    painel.querySelector('.flp-gaveta').focus();
+  }
+  function fechar() {
+    painel.hidden = true;
+    document.documentElement.classList.remove('flp-aberto');
+    if (voltarFoco && voltarFoco.isConnected) voltarFoco.focus();
+  }
+  function aviso(t) { painel.querySelector('.flp-aviso').textContent = t; }
+  function linkDaLista() {
+    painel.querySelector('.flp-zap').href = linkWhats(textoWhats());
+  }
+  function atualizar() {
+    var n = lista.length, ul = painel.querySelector('.flp-itens');
+    ul.textContent = '';
+    lista.forEach(function (p) {
+      var li = el('li'), foto = el(p.img ? 'img' : 'span', 'flp-foto'), t = el('div', 'flp-txt'), c = codigos(p), q = el('div', 'flp-qtd'), i = el('input');
+      if (p.img) { foto.src = p.img; foto.alt = ''; }
+      t.appendChild(el('strong', '', p.nome));
+      if (c) t.appendChild(el('span', '', c));
+      i.type = 'number'; i.min = 1; i.max = 9999; i.value = p.qtd; i.setAttribute('aria-label', 'Quantidade de ' + p.nome);
+      function muda(v) { p.qtd = Math.max(1, Math.min(9999, parseInt(v, 10) || 1)); i.value = p.qtd; gravar(); linkDaLista(); }
+      i.addEventListener('change', function () { muda(i.value); });
+      var menos = botao('', '\u2212', function () { muda(p.qtd - 1); }), mais = botao('', '+', function () { muda(p.qtd + 1); });
+      menos.setAttribute('aria-label', 'Diminuir'); mais.setAttribute('aria-label', 'Aumentar');
+      q.appendChild(menos); q.appendChild(i); q.appendChild(mais);
+      q.appendChild(botao('flp-tirar', 'Remover', function () { lista.splice(lista.indexOf(p), 1); gravar(); atualizar(); painel.querySelector('.flp-gaveta').focus(); }));
+      t.appendChild(q); li.appendChild(foto); li.appendChild(t); ul.appendChild(li);
+    });
+    painel.classList.toggle('flp-sem-itens', !n);
+    var b = flutuante.querySelector('.flp-minha');
+    b.hidden = !n;
+    b.textContent = 'Minha cota\u00e7\u00e3o (' + n + ')';
+    linkDaLista();
+    document.querySelectorAll('.flp-add').forEach(marcar);
+  }
+  function marcar(b) {
+    var tem = lista.some(function (x) { return x.url && x.url === b.dataset.url; });
+    b.classList.toggle('flp-tem', tem);
+    var texto = tem ? 'Ver minha cota\u00e7\u00e3o' : 'Adicionar \u00e0 cota\u00e7\u00e3o';
+    if (b.textContent !== texto) b.textContent = texto;
+  }
+
+  /* ---------- envio por e-mail, pelo formulario "Efetue Cotacao" da propria Tray ---------- */
+  function captcha(chave) {
+    return new Promise(function (ok, erro) {
+      var limite = setTimeout(erro, 15000);
+      function usar() {
+        window.grecaptcha.ready(function () {
+          window.grecaptcha.execute(chave, { action: 'submit' }).then(function (t) { clearTimeout(limite); ok(t); }, erro);
+        });
+      }
+      if (window.grecaptcha && window.grecaptcha.execute) return usar();
+      var s = el('script');
+      s.src = 'https://www.recaptcha.net/recaptcha/api.js?render=' + encodeURIComponent(chave);
+      s.onload = usar; s.onerror = erro;
+      document.head.appendChild(s);
+    });
+  }
+  function enviarEmail() {
+    if (enviando) return;
+    if (!lista.length) return aviso('Inclua pelo menos um item na lista.');
+    var ruim = ['nome', 'email'].map(function (k) { return painel.querySelector('#flp-' + k); }).filter(function (i) {
+      var mal = !limpo(i.value) || !i.checkValidity();
+      if (mal) i.setAttribute('aria-invalid', 'true');
+      return mal;
+    });
+    if (ruim.length) { ruim[0].focus(); return aviso(ruim[0].id === 'flp-nome' ? 'Preencha seu nome.' : 'Preencha um e-mail v\u00e1lido.'); }
+    var botaoEnviar = painel.querySelector('.flp-email');
+    enviando = true; botaoEnviar.disabled = true; aviso('Enviando...');
+    var url;
+    Promise.all(lista.map(completar)).then(function () {
+      var base = lista.filter(function (p) { return p.id; })[0];
+      if (!base) throw 'avulso';
+      url = '/mvc/store/product/question?loja=' + document.documentElement.getAttribute('data-store') + '&IdProd=' + encodeURIComponent(base.id);
+      return fetch(url, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+    }).then(function (r) { return r.text(); }).then(function (html) {
+      var f = new DOMParser().parseFromString(html, 'text/html').querySelector('form[data-ajax]');
+      var chave = (html.match(/storeReCaptcha\.init\(\s*["']([^"']+)/) || [])[1];
+      if (!f || !chave) throw 0;
+      return captcha(chave).then(function (token) {
+        var v = new URLSearchParams(), linhas = ['PEDIDO DE COTA\u00c7\u00c3O COM ' + lista.length + (lista.length > 1 ? ' ITENS' : ' ITEM'), '', textoLista(true)];
+        if (contato.cnpj) linhas.push('', 'CNPJ: ' + contato.cnpj);
+        if (contato.fone) linhas.push('', 'Telefone: ' + contato.fone);
+        if (contato.obs) linhas.push('', 'Observa\u00e7\u00f5es: ' + contato.obs);
+        v.set('user_name', contato.nome); v.set('user_company', contato.empresa || ''); v.set('user_email', contato.email);
+        v.set('user_city', contato.cidade || ''); v.set('user_state', ''); v.set('user_phone', (contato.fone || '').replace(/\s/g, '').slice(0, 14));
+        v.set('message', linhas.join('\n')); v.set('product_id', f.querySelector('[name=product_id]').value);
+        v.set('g-recaptcha-response', token);
+        return fetch(f.getAttribute('action'), { method: 'POST', credentials: 'same-origin', body: v, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      });
+    }).then(function (r) {
+      if (!r.ok) throw 0;
+      return r.text();
+    }).then(function (html) {
+      /* A Tray devolve o formulario de novo quando recusa o envio. */
+      if (new DOMParser().parseFromString(html, 'text/html').querySelector('[name=user_name]')) throw 0;
+      medir('cotacao_email', { cotacao_itens: lista.length });
+      lista = []; delete contato.obs; painel.querySelector('#flp-obs').value = '';
+      gravar(); atualizar(); aviso('');
+      painel.classList.add('flp-enviado');
+      painel.querySelector('.flp-pronto').hidden = false;
+      painel.querySelector('.flp-gaveta').focus();
+    }).catch(function (m) {
+      aviso(m === 'avulso' ? 'Para enviar, inclua tamb\u00e9m pelo menos um produto da loja na lista.' : 'N\u00e3o conseguimos confirmar o envio. Sua lista continua aqui: tente de novo.');
+    }).then(function () { enviando = false; botaoEnviar.disabled = false; });
+  }
+
+  /* ---------- botoes na loja ---------- */
+  function botaoAdicionar(pegar, url) {
+    var b = botao('flp-add', '', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (b.classList.contains('flp-tem')) return abrir();
+      completar(adicionar(pegar(), 1));
+    });
+    b.dataset.url = url;
+    marcar(b);
+    return b;
+  }
+  function montar() {
+    var p = produtoAberto(), form = document.querySelector('#form_comprar');
+    if (p && form && !document.querySelector('.flp-produto')) {
+      var cx = el('div', 'flp-produto'), z = el('a', 'flp-zap');
+      z.innerHTML = ICONE + '<span>Cotar pelo WhatsApp</span>';
+      z.target = '_blank'; z.rel = 'noopener'; z.href = linkWhats(textoProduto(p));
+      z.addEventListener('click', function () { medir('whatsapp_produto', { cotacao_codigo: p.modelo || p.ref }); });
+      cx.appendChild(botaoAdicionar(function () { return p; }, p.url));
+      
+      if (form.querySelector('.botao-sob-consulta')) {
+        /* Sem preco: estes botoes entram no lugar do formulario de um item so e do "avise-me". */
+        cx.insertBefore(el('p', '', 'Monte uma lista com tudo o que precisa e pe\u00e7a uma cota\u00e7\u00e3o s\u00f3.'), cx.firstChild);
+        cx.insertBefore(el('h2', '', 'Pre\u00e7o sob consulta'), cx.firstChild);
+        form.classList.add('flp-oculto');
+      } else cx.classList.add('flp-com-preco');
+      form.parentNode.insertBefore(cx, form.nextSibling);
+    }
+    document.querySelectorAll('.product > a.product-info[href]').forEach(function (a) {
+      var c = a.parentNode;
+      if (c.querySelector('.flp-add')) return;
+      c.appendChild(botaoAdicionar(function () {
+        var i = c.querySelector('.image img');
+        return { nome: limpo(a.querySelector('.product-name').textContent), url: a.href, img: i ? i.getAttribute('data-src') || i.src : '' };
+      }, a.href));
+    });
+  }
+  function iniciar() {
+    ler();
+    flutuante = el('div', 'flp-flut');
+    var m = botao('flp-minha', '', abrir), z = el('a', 'flp-zap-flut');
+    z.innerHTML = ICONE; z.target = '_blank'; z.rel = 'noopener';
+    z.setAttribute('aria-label', 'Falar com a Fluipress pelo WhatsApp');
+    z.addEventListener('click', function () {
+      var p = produtoAberto();
+      z.href = linkWhats(p ? textoProduto(p) : 'Ol\u00e1! Estou na loja da Fluipress e preciso de ajuda.');
+      medir('whatsapp_flutuante', {});
+    });
+    z.href = linkWhats('Ol\u00e1! Estou na loja da Fluipress e preciso de ajuda.');
+    flutuante.appendChild(m);
+    document.body.appendChild(flutuante);
+    criarPainel(); montar(); atualizar();
+    var espera;
+    new MutationObserver(function () { clearTimeout(espera); espera = setTimeout(montar, 150); }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('storage', function (e) { if (e.key === CHAVE) { ler(); atualizar(); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { ler(); atualizar(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+/* COTACAO FLUIPRESS fim */
+/* LAYOUT CELULAR FLUIPRESS inicio - para desfazer, apague ate "LAYOUT CELULAR FLUIPRESS fim" */
+;(function(){
+  if(!window.matchMedia('(max-width:767px)').matches)return;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
+  // Nome do produto em tres partes: tipo, modelo e codigo. O texto continua o mesmo.
+  function nome(n){
+    if(n.querySelector('.flc-tipo'))return;
+    var p=n.textContent.trim().replace(/\s+/g,' ').split(' - ');
+    if(p.length<2)return;
+    var ult=p[p.length-1],temCod=/\d/.test(ult)&&!/\s/.test(ult),cod=temCod?p.pop():'';
+    var tipo=p.shift(),modelo=p.join(' - '),sep=' - ';
+    // "Valvula de Retencao Gemels VU G3/8..." : o que vem depois da marca faz parte do modelo
+    var m=/^(.*?\b(?:Rexroth|Gemels|Asco|Aventics|Hydrotechnik|Settima|Trafag|Hengst|Emerson))\s+(.+)$/i.exec(tipo);
+    if(m){tipo=m[1];modelo=m[2]+(modelo?' - '+modelo:'');sep=' ';}
+    if(!modelo&&!cod)return;
+    n.textContent='';
+    n.appendChild(el('span','flc-tipo',tipo));
+    if(modelo){n.appendChild(el('span','flc-sep',sep));n.appendChild(el('span','flc-modelo',modelo));}
+    if(cod){n.appendChild(el('span','flc-sep',' - '));n.appendChild(el('span',modelo?'flc-cod':'flc-modelo',cod));}
+  }
+  function cartoes(){
+    document.querySelectorAll('.list-product .product').forEach(function(p){
+      var n=p.querySelector('.product-name'),a=p.querySelector('a.product-info[href]');
+      if(n)nome(n);
+      if(a&&!p.querySelector('.product-button,.flc-ver')&&p.querySelector('.notify-me')){
+        var v=el('a','flc-ver','Ver e cotar');v.href=a.href;p.appendChild(v);
+      }
+    });
+  }
+  function atalhos(){
+    var menu=document.querySelectorAll('.nav-mobile .first-level>li');
+    var banner=document.querySelector('.section-slideshow');
+    if(banner&&menu.length&&!document.querySelector('.flc-areas')){
+      var d=el('nav','flc-areas');d.setAttribute('aria-label','\u00c1reas da loja');
+      menu.forEach(function(li){var o=li.querySelector('a');if(!o)return;var a=el('a','',o.textContent.trim());a.href=o.href;d.appendChild(a);});
+      banner.parentNode.insertBefore(d,banner.nextSibling);
+    }
+    var info=document.querySelector('.catalog-header .catalog-info');
+    if(!info||document.querySelector('.flc-tipos'))return;
+    var aqui=location.pathname.replace(/\/$/,''),itens=[];
+    document.querySelectorAll('.nav-mobile li').forEach(function(li){
+      var o=li.querySelector(':scope>a');
+      if(!o||o.pathname.replace(/\/$/,'')!==aqui||li.classList.contains('fp-all'))return;
+      var f=li.querySelectorAll(':scope>ul>li:not(.fp-all)>a');
+      if(f.length&&!itens.length)itens=[].slice.call(f);
+    });
+    if(!itens.length)return;
+    var t=el('nav','flc-tipos');t.setAttribute('aria-label','Tipos desta categoria');
+    itens.forEach(function(o){var a=el('a','',o.textContent.trim());a.href=o.href;t.appendChild(a);});
+    info.parentNode.insertBefore(t,info);
+  }
+  function descricao(){
+    var d=document.querySelector('.catalog-header .description');
+    if(!d||d.textContent.trim().length<140||d.querySelector('.flc-mais'))return;
+    var b=el('button','flc-mais','Ler mais');b.type='button';b.setAttribute('aria-expanded','false');
+    d.classList.add('flc-fechado');
+    b.addEventListener('click',function(){var f=d.classList.toggle('flc-fechado');b.textContent=f?'Ler mais':'Ler menos';b.setAttribute('aria-expanded',String(!f));});
+    d.appendChild(b);
+  }
+  function rodape(){
+    document.querySelectorAll('.footer .cols .box').forEach(function(b){
+      var t=b.querySelector(':scope>.title'),l=b.querySelector(':scope>.overflow');
+      if(!t||!l||b.classList.contains('box-infos')||b.classList.contains('flc-dobra'))return;
+      b.classList.add('flc-dobra');t.setAttribute('role','button');t.tabIndex=0;t.setAttribute('aria-expanded','false');
+      function troca(e){e.stopPropagation();t.setAttribute('aria-expanded',String(b.classList.toggle('flc-aberta')));}
+      t.addEventListener('click',troca,true);
+      t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();troca(e);}});
+    });
+    document.querySelectorAll('.footer a[href$="/seguranca"]').forEach(function(a){if(a.textContent.trim()==='Seguranca')a.textContent='Seguran\u00e7a';});
+  }
+  function tudo(){atalhos();descricao();rodape();cartoes();
+    document.querySelectorAll('.list-product').forEach(function(l){var q=0;new MutationObserver(function(){if(!q){q=1;setTimeout(function(){q=0;cartoes();},60);}}).observe(l,{childList:true,subtree:true});});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tudo);else tudo();
+})();
+/* LAYOUT CELULAR FLUIPRESS fim */
