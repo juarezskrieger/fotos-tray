@@ -112,18 +112,18 @@ function servicos(r){var t=r.querySelector('.tr'),b=$('.ar button',r),c=r.queryS
  b.forEach(function(e){e.onclick=function(){var w=t.children[1].offsetLeft-t.children[0].offsetLeft;t.scrollBy({left:e.dataset.d*w*Math.max(1,Math.floor(t.clientWidth/w)-1),behavior:calm?'auto':'smooth'})}});
  t.addEventListener('scroll',lim,{passive:true});addEventListener('resize',function(){mede();lim()});mede();lim();setTimeout(function(){mede();lim()},900)}
 /* video do primeiro banner: so no computador, sem som, trecho em repeticao; a foto fica por baixo */
-function video(h){var a=h.dataset.vid.split(','),Y='https://www.youtube-nocookie.com',car=h.closest('.fx-car'),sl=h.closest('.sl'),f,run=false,t0=0,cn=navigator.connection;
+function video(h){var a=h.dataset.vid.split(','),Y='https://www.youtube-nocookie.com',car=h.closest('.fx-car'),sl=h.closest('.sl'),f,run=false,t0=0,ok=false,nt=0,cn=navigator.connection;
  if(calm||innerWidth<=1000||cn&&cn.saveData)return;
  function cmd(n,g){f.contentWindow.postMessage(JSON.stringify({event:'command',func:n,args:g||[]}),Y)}
  function vale(){return sl.classList.contains('on')&&!car.querySelector('[data-p]').classList.contains('on')&&car.getBoundingClientRect().bottom>0&&!document.hidden}
  setTimeout(function(){f=el('iframe');f.title='';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.allow='autoplay';f.referrerPolicy='strict-origin-when-cross-origin';
   f.src=Y+'/embed/'+a[0]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start='+a[1]+'&origin='+encodeURIComponent(location.origin);
-  f.onload=function(){f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),Y)};h.appendChild(f);
-  addEventListener('message',function(e){if(e.origin!==Y||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}var n=d.info;if(!n)return;
+  function ouve(){f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),Y)}f.onload=ouve;h.appendChild(f);
+  addEventListener('message',function(e){if(e.origin!==Y||e.source!==f.contentWindow)return;ok=true;var d;try{d=JSON.parse(e.data)}catch(x){return}var n=d.info;if(!n)return;
    if('playerState'in n){var ag=n.playerState===1;if(ag&&!run)t0=Date.now();run=ag}var c=n.currentTime;if(c===undefined)return;
    if(c>=+a[2]-.6)h.classList.remove('v');else if(run&&Date.now()-t0>1300&&c>+a[1]+.9)h.classList.add('v');
    if(c>=+a[2])cmd('seekTo',[+a[1],true])});
-  setInterval(function(){var q=vale();if(!q&&!sl.classList.contains('on'))h.classList.remove('v');if(q!==run)cmd(q?'playVideo':'pauseVideo')},700)},1200)}
+  setInterval(function(){if(!ok){nt++;if(nt%8===0&&nt<25)f.src=f.src;else if(nt<30&&nt%8>1)ouve();return}var q=vale();if(!q&&!sl.classList.contains('on'))h.classList.remove('v');if(q!==run)cmd(q?'playVideo':'pauseVideo')},700)},1200)}
 /* carrinho e conta */
 function gavetas(){var c=document.querySelector('#sidecart');
  if(c){var hd=c.querySelector('.header-cart');hd.insertAdjacentHTML('afterbegin','<canvas class="fx-flow" aria-hidden="true"></canvas>');flow(hd.firstChild);
