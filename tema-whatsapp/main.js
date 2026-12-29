@@ -199,12 +199,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function textoProduto(p) {
     var c = codigos(p);
-    return 'Quero uma cota\u00e7\u00e3o deste produto:\n' + p.nome + (c ? '\nC\u00f3digo: ' + c : '') + (p.qtd > 1 ? '\nQuantidade: ' + p.qtd : '') + '\n' + p.url;
+    return 'Quero uma cota\u00e7\u00e3o deste produto:\n' + p.nome + (c ? '\nC\u00f3digo: ' + c : '') + (p.qtd > 1 ? '\nQuantidade: ' + p.qtd : '') + '\n' + linkCartao(p.url);
   }
   function textoLista(comLinks, itens) {
     return (itens || lista).map(function (p, i) {
       var c = codigos(p);
-      return (i + 1) + ') ' + p.qtd + ' un. - ' + p.nome + (c ? '\n   C\u00f3digo: ' + c : '') + (comLinks && p.url ? '\n   ' + p.url : '');
+      return (i + 1) + ') ' + p.qtd + ' un. - ' + p.nome + (c ? '\n   C\u00f3digo: ' + c : '') + (comLinks && p.url ? '\n   ' + linkCartao(p.url) : '');
     }).join('\n');
   }
   function textoCotacao() {
@@ -244,19 +244,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* ---------- WhatsApp: a janela pergunta nome, empresa, cidade e UF, e so depois a conversa abre ---------- */
   function valido(k) { return k === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contato.email || '') : !!contato[k]; }
   function triado() { return TRIAGEM.every(valido); }
+  /* O WhatsApp guarda o cartao (logo e textos) de cada endereco. Trocou a imagem ou o texto do cartao? Aumente o numero. */
+  function linkCartao(u) { return u ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'z=2' : ''; }
+  /* A marca invisivel \u200e segura a linha em branco entre o cartao e a saudacao: sem ela o WhatsApp pode cortar a linha. */
   function mensagem(texto) {
-    return '*Ol\u00e1, vim da loja Fluipress!*\n\n' + (triado() ? 'Nome: ' + contato.nome + '\nEmpresa: ' + contato.empresa +
+    return '\u200e\n*Ol\u00e1, vim da loja Fluipress!*\n\n' + (triado() ? 'Nome: ' + contato.nome + '\nEmpresa: ' + contato.empresa +
       '\nE-mail: ' + contato.email + '\nCidade: ' + contato.cidade + '/' + contato.uf + '\nFinalidade: ' + contato.uso + '\n\n' : '') + texto;
   }
   function paginaAtual() {
     var u = new URL(location.href);
     u.hash = '';
-    Array.from(u.searchParams.keys()).forEach(function (k) { if (/^(utm_|gclid|gbraid|wbraid|fbclid)/.test(k)) u.searchParams.delete(k); });
+    Array.from(u.searchParams.keys()).forEach(function (k) { if (/^(utm_|gclid|gbraid|wbraid|fbclid|z$)/.test(k)) u.searchParams.delete(k); });
     return u.href;
   }
   function textoPagina() {
     var h = document.querySelector('h1'), t = h ? limpo(h.textContent) : '';
-    return 'P\u00e1gina: ' + (t ? t + '\n' : '') + paginaAtual();
+    return 'P\u00e1gina: ' + (t ? t + '\n' : '') + linkCartao(paginaAtual());
   }
   /* Guarda o pedido na planilha sem esperar resposta: se falhar, o atendimento segue igual. */
   function registrar(canal, itens, obs) {
@@ -363,7 +366,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var form = triagem.querySelector('form');
     mandar = botao('flp-email', 'Enviar pedido por e-mail', conferir);
     form.appendChild(falta); form.appendChild(ir); form.appendChild(mandar);
-    triagem.querySelector('.flp-ok').appendChild(botao('flp-email', 'Continuar comprando', function () { sair(); continuar(); }));
+    triagem.querySelector('.flp-ok').appendChild(botao('flp-email', 'Continuar comprando', function () { sair(); }));
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     cx.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); conferir(); } });
     extra.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); conferir(); } });
@@ -528,6 +531,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       document.head.appendChild(s);
     });
   }
+  /* A Tray recusa marcacao (< e >) e junta a mensagem em um paragrafo: os itens vao separados por =====.
+     So o campo Empresa sai em linha propria, no fim do e-mail: por isso ele leva os dados do cliente. */
+  function semMarca(t) { return limpo(String(t || '').replace(/[<>]/g, ' ')); }
+  function textoEmail(itens, obs) {
+    return semMarca(['PEDIDO DE COTA\u00c7\u00c3O (' + itens.length + (itens.length > 1 ? ' itens)' : ' item)')].concat(itens.map(function (p, i) {
+      var c = codigos(p);
+      return (i + 1) + ') ' + p.nome + (c ? ' | C\u00f3digo: ' + c : '') + ' | Quantidade: ' + p.qtd + (itens.length > 1 && p.url ? ' | ' + p.url : '');
+    }), obs ? 'OBSERVA\u00c7\u00d5ES: ' + obs : []).join(' ===== '));
+  }
+  function linhaCliente() {
+    var l = [contato.empresa || 'n\u00e3o informada'];
+    [['Nome', contato.nome], ['Finalidade', contato.uso], ['CNPJ', contato.cnpj], ['Cidade/UF', [contato.cidade, contato.uf].filter(Boolean).join('/')], ['E-mail', contato.email]].forEach(function (x) {
+      if (x[1]) l.push(x[0] + ': ' + x[1]);
+    });
+    return semMarca(l.join(' | ')).slice(0, 250);
+  }
   /* Envia os itens com os dados do contato. Rejeita com 'avulso' quando so ha codigos digitados. */
   function enviarPedido(itens, obs) {
     enviando = true;
@@ -541,14 +560,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var chave = (html.match(/storeReCaptcha\.init\(\s*["']([^"']+)/) || [])[1];
       if (!f || !chave) throw 0;
       return captcha(chave).then(function (token) {
-        var v = new URLSearchParams(), linhas = ['PEDIDO DE COTA\u00c7\u00c3O COM ' + itens.length + (itens.length > 1 ? ' ITENS' : ' ITEM'), '', textoLista(true, itens)];
-        if (contato.uso) linhas.push('', 'Finalidade: ' + contato.uso);
-        if (contato.cnpj) linhas.push('', 'CNPJ: ' + contato.cnpj);
-        if (contato.fone) linhas.push('', 'Telefone: ' + contato.fone);
-        if (obs) linhas.push('', 'Observa\u00e7\u00f5es: ' + obs);
-        v.set('user_name', contato.nome); v.set('user_company', contato.empresa || ''); v.set('user_email', contato.email);
+        var v = new URLSearchParams();
+        v.set('user_name', contato.nome); v.set('user_company', linhaCliente()); v.set('user_email', contato.email);
         v.set('user_city', contato.cidade || ''); v.set('user_state', contato.uf || ''); v.set('user_phone', (contato.fone || '').replace(/\s/g, '').slice(0, 14));
-        v.set('message', linhas.join('\n')); v.set('product_id', f.querySelector('[name=product_id]').value);
+        v.set('message', textoEmail(itens, obs)); v.set('product_id', f.querySelector('[name=product_id]').value);
         v.set('g-recaptcha-response', token);
         return fetch(f.getAttribute('action'), { method: 'POST', credentials: 'same-origin', body: v, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
       });
