@@ -532,13 +532,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     });
   }
   /* A Tray recusa marcacao (< e >) e junta a mensagem em um paragrafo: os itens vao separados por =====.
+     A quebra a cada 200 letras nao aparece no e-mail; evita que linhas muito longas cheguem com um espaco no meio de uma palavra.
      So o campo Empresa sai em linha propria, no fim do e-mail: por isso ele leva os dados do cliente. */
   function semMarca(t) { return limpo(String(t || '').replace(/[<>]/g, ' ')); }
   function textoEmail(itens, obs) {
     return semMarca(['PEDIDO DE COTA\u00c7\u00c3O (' + itens.length + (itens.length > 1 ? ' itens)' : ' item)')].concat(itens.map(function (p, i) {
       var c = codigos(p);
       return (i + 1) + ') ' + p.nome + (c ? ' | C\u00f3digo: ' + c : '') + ' | Quantidade: ' + p.qtd + (itens.length > 1 && p.url ? ' | ' + p.url : '');
-    }), obs ? 'OBSERVA\u00c7\u00d5ES: ' + obs : []).join(' ===== '));
+    }), obs ? 'OBSERVA\u00c7\u00d5ES: ' + obs : []).join(' ===== '))
+      .replace(/(.{1,200})(?: |$)/g, '$1\n').trim();
   }
   function linhaCliente() {
     var l = [contato.empresa || 'n\u00e3o informada'];
