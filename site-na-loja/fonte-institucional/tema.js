@@ -42,19 +42,24 @@ function wire(root){
  if(fine)$('.tl',root).forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;t.style.setProperty('--mx',a*100+'%');t.style.setProperty('--my',b*100+'%');if(!calm&&t.classList.contains('fx-tile'))t.style.transform='perspective(1000px) rotateX('+(.5-b)*5+'deg) rotateY('+(a-.5)*5+'deg)'});t.addEventListener('pointerleave',function(){t.style.transform=''})});
  $('.fx-ba input',root).forEach(function(i){i.addEventListener('input',function(){i.parentNode.style.setProperty('--x',i.value+'%')})});
  $('.fx-hist',root).forEach(function(h){var d=null;h.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')d={x:e.clientX,s:h.scrollLeft}});window.addEventListener('pointermove',function(e){if(d){h.classList.add('drag');h.scrollLeft=d.s-(e.clientX-d.x)}});window.addEventListener('pointerup',function(){d=null;h.classList.remove('drag')});$('[data-h]',root).forEach(function(b){b.onclick=function(){h.scrollBy({left:b.dataset.h*336,behavior:calm?'auto':'smooth'})}})});
- $('[data-orc]',root).forEach(orc);
+ $('[data-orc]',root).forEach(orc);$('[data-car]',root).forEach(car);
  onScroll();
 }
-/* menu institucional: a = faixa no topo, b = botao, c = ao lado do logo */
-var modo=sessionStorage.getItem('fx_menu')||'a';
-function menu(m){modo=m;sessionStorage.setItem('fx_menu',m);var h=document.querySelector('.header'),bg=h&&h.querySelector('.bg'),ln=h&&h.querySelector('.line');if(!ln)return;
- ['a','b','c'].forEach(function(x){document.documentElement.classList.toggle('fx-m'+x,x===m)});$('.fx-top,.fx-painel,.fx-mbtn,.header .line>.fx-inst').forEach(function(e){e.remove()});
- if(m==='a')bg.prepend(el('div','fx-top',S.topo));
- if(m==='c')h.querySelector('.block-logo').after(el('ul','fx-inst',S.nav));
- if(m==='b'){var b=el('button','fx-mbtn','Institucional<i></i>'),p=el('div','fx fx-painel',S.painel);b.type='button';b.setAttribute('aria-expanded','false');h.querySelector('.block-logo').before(b);bg.after(p);flow(p.querySelector('canvas'));
-  var tg=function(o){p.classList.toggle('on',o);b.setAttribute('aria-expanded',o)};b.onclick=function(){tg(!p.classList.contains('on'))};p.addEventListener('click',function(e){if(e.target.closest('a'))tg(false)});document.addEventListener('click',function(e){if(!e.target.closest('.fx-painel,.fx-mbtn'))tg(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')tg(false)})}
- var q=document.querySelector('.fx-sel');if(!q){q=el('div','fx-sel','Rascunho, menu:<button type="button" data-m="a">Faixa no topo</button><button type="button" data-m="b">Bot\u00e3o no canto</button><button type="button" data-m="c">Ao lado do logo</button>');body.appendChild(q);q.addEventListener('click',function(e){if(e.target.dataset.m)menu(e.target.dataset.m)})}
- $('button',q).forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
+/* cabecalho: menu ao lado do logo; nas paginas institucionais, faixa azul-petroleo como no site atual */
+function menu(){var D=document.documentElement,h=document.querySelector('.header'),bg=h&&h.querySelector('.bg'),lg=h&&h.querySelector('.block-logo');if(!lg)return;
+ D.classList.add('fx-mc');bg.prepend(el('div','fx-top',S.topo));lg.after(el('ul','fx-inst',S.nav));var a=el('div','fx-acts',S.acoes),b=a.firstChild;h.querySelector('.fx-inst').after(a);
+ b.onclick=function(){var o=D.classList.toggle('fx-busca'),i=h.querySelector('.search-wrapper input:not([type=hidden])');b.setAttribute('aria-expanded',o);if(o&&i)i.focus()}}
+/* contexto: 1 = institucional, 0 = loja */
+function ctx(n){var c=document.documentElement.classList;c.toggle('fx-in',!!n);c.remove('fx-busca');$('.fx-inst .pr').forEach(function(l){l.classList.toggle('on',!n)})}
+/* banner principal */
+function car(r){var s=$('.sl',r),d=$('.dt button',r),i=0,p=calm,hv=false,ps=r.querySelector('[data-p]');
+ function go(n){n=(n+s.length)%s.length;if(n===i)return;s.forEach(function(e,k){e.classList.toggle('on',k===n);e.inert=k!==n});d.forEach(function(e,k){e.classList.toggle('on',k===n)});i=n}
+ function st(){r.classList.toggle('pa',p||hv);ps.classList.toggle('on',p);ps.setAttribute('aria-label',p?'Continuar':'Pausar')}
+ r.addEventListener('animationend',function(e){if(e.animationName==='fx-dot')go(i+1)});
+ r.addEventListener('click',function(e){var b=e.target.closest('.ct button');if(!b)return;if('p'in b.dataset){p=!p;st()}else if(b.dataset.c)go(i+ +b.dataset.c);else go(+b.dataset.i)});
+ r.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hv=true;st()}});r.addEventListener('pointerleave',function(){hv=false;st()});
+ r.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){hv=true;st()}});r.addEventListener('focusout',function(){hv=false;st()});
+ var x=null;r.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});r.addEventListener('touchend',function(e){if(x!==null){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>50)go(i+(m<0?1:-1))}x=null},{passive:true});st()}
 /* carrinho e conta */
 function gavetas(){var c=document.querySelector('#sidecart');
  if(c){var hd=c.querySelector('.header-cart');hd.insertAdjacentHTML('afterbegin','<canvas class="fx-flow" aria-hidden="true"></canvas>');flow(hd.firstChild);
@@ -81,9 +86,9 @@ function orc(f){var st=function(n,d){f.style.setProperty('--d',d||1);f.style.set
  f.addEventListener('submit',function(e){e.preventDefault();if(f.querySelector('[data-step="1"]').hidden===false){if(ok(1))st(2);return}if(!ok(2))return;f.querySelector('pre').textContent=[f.tipo.value,it,f.mensagem.value,'',f.nome.value+', '+f.empresa.value,f.cidade.value+', '+f.estado.value,f.email.value,f.whats.value].filter(function(x,i){return x||i===3}).join('\n');st(3);f.querySelector('.fx-ok').focus({preventScroll:true})})}
 /* abre uma pagina sem recarregar */
 function show(k,y){
- var f=function(){var ok=Object.prototype.hasOwnProperty.call(S.P,k||'');box.innerHTML=ok?S.P[k]:'';body.classList.toggle('fx-on',ok);
-  document.title=ok?box.querySelector('h1').textContent+' | Fluipress Automa\u00e7\u00e3o Industrial':T0;
-  $('.fx-inst .fx-i').forEach(function(l){l.classList.toggle('on',ok&&!!l.querySelector('a[href="/?ver='+k+'"]'))});
+ var f=function(){var lj=k==='loja',ok=Object.prototype.hasOwnProperty.call(S.P,k||'');box.innerHTML=ok?S.P[k]:'';body.classList.toggle('fx-on',ok);body.classList.toggle('fx-lj',lj);ctx(!lj);if(lj)setTimeout(function(){dispatchEvent(new Event('resize'))},60);
+  document.title=ok?box.querySelector('h1').textContent+' | Fluipress Automa\u00e7\u00e3o Industrial':lj?'Loja online | Fluipress Automa\u00e7\u00e3o Industrial':T0;
+  $('.fx-inst .fx-i').forEach(function(l){l.classList.toggle('on',lj&&l.classList.contains('pr')||ok&&!!l.querySelector('a[href="/?ver='+k+'"]'))});
   document.documentElement.style.scrollBehavior='auto';scrollTo(0,y||0);document.documentElement.style.scrollBehavior='';if(ok)wire(box);else onScroll()};
  if(y!==null&&document.startViewTransition&&!calm)(function(v){[v.ready,v.finished].forEach(function(q){q.catch(function(){})})})(document.startViewTransition(f));else f();
 }
@@ -97,17 +102,17 @@ function init(){
  if(root)main.style.visibility='hidden';
  J.then(function(s){
   S=s;var st=document.createElement('style');st.textContent=s.css;document.head.appendChild(st);if(!calm)document.documentElement.classList.add('fx-js');
-  menu(modo);gavetas();lojaForm();rodape();if(mob)mob.appendChild(el('div','fx-mob',s.mob));
+  menu();ctx(root);gavetas();lojaForm();rodape();if(mob)mob.appendChild(el('div','fx-mob',s.mob));
   $('a.logo').forEach(function(a){a.href='/?ver=inicio'});
   if(!root)return;
   home=el('div','fx fx-home',s.home);box=el('div','fx fx-page');
   var br=main.querySelector('.section-brands'),sl=home.querySelector('[data-slot=brands]');
   if(br){var g='';$('img',br).forEach(function(i){var a=i.closest('a'),m='<img alt="'+(i.alt||'').replace(/"/g,'')+'" src="'+(i.dataset.src||i.src)+'">';g+=a?'<a href="'+a.href+'">'+m+'</a>':m});g=g+g;sl.innerHTML='<div class="tr"><div>'+g+'</div><div aria-hidden="true">'+g+'</div></div>'}
-  ['showcase','slideshow'].forEach(function(n){var e=main.querySelector('.section-'+n);if(e)home.querySelector('[data-slot='+n+']').appendChild(e)});
+  body.classList.add('fx-rt');
   main.prepend(home);main.appendChild(box);
   addEventListener('scroll',sched,{passive:true});addEventListener('resize',sched);wire(home);show(ver(),null);
   history.scrollRestoration='manual';addEventListener('popstate',function(e){show(ver(),e.state&&e.state.y)});
- }).catch(function(e){console.error(e)}).then(function(){main.style.visibility='';if(!home)main.style.animationDelay='0s';sched()});
+ }).catch(function(e){console.error(e)}).then(function(){main.style.visibility='';document.documentElement.classList.add('fx-ok');if(!home)main.style.animationDelay='0s';sched()});
  document.addEventListener('click',function(e){
   var t=e.target.closest?e.target:null,b;if(!t)return;
   if(b=t.closest('[data-yt]')){b.replaceWith(el('div',b.className,'<iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="V\u00eddeo" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1"></iframe>'));return}
