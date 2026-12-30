@@ -1,0 +1,11 @@
+
+/* AVISO DE COOKIES FLUIPRESS */
+.flp-ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;max-width:760px;margin:0 auto;padding:18px 20px;background:#fff;color:#232323;border:1px solid #d5dde2;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);font:400 14px/1.5 var(--font_family,sans-serif);display:flex;gap:18px;align-items:center}
+.flp-ck p{margin:0;flex:1}.flp-ck b{display:block;font-size:16px;color:#0f3d5c;margin-bottom:2px}.flp-ck a{text-decoration:underline;color:#0a6d9b}
+.flp-ck div{display:flex;gap:10px;flex:none}
+.flp-ck button{min-width:104px;height:44px;border-radius:50px;border:2px solid #0a6d9b;background:#fff;color:#0a6d9b;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.flp-ck button:hover,.flp-ck button:focus-visible{background:#0a6d9b;color:#fff}
+.flp-ck-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0;display:block;margin:0 auto}
+@media(max-width:767px){.flp-ck{left:10px;right:10px;bottom:10px;padding:14px;flex-direction:column;align-items:stretch;gap:12px}.flp-ck button{flex:1}}
+.flp-com-ck body{padding-bottom:var(--flp-ck)}.flp-com-ck .flp-flut{bottom:calc(var(--flp-ck) + 16px)}
+/* FIM AVISO DE COOKIES */
