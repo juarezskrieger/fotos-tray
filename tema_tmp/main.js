@@ -324,19 +324,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var h = document.querySelector('h1'), t = h ? limpo(h.textContent) : '';
     return 'P\u00e1gina: ' + (t ? t + '\n' : '') + linkCartao(paginaAtual());
   }
-  /* Guarda o pedido na planilha sem esperar resposta: se falhar, o atendimento segue igual. */
-  function registrar(canal, itens, obs) {
-    if (!PLANILHA) return;
-    var d = { canal: canal, pagina: paginaAtual(), itens: (itens || []).slice(0, 60).map(function (p) {
-      return { qtd: p.qtd || 1, nome: p.nome, codigo: codigos(p), url: p.url || '' };
-    }) };
-    TRIAGEM.concat('fone', 'cnpj', 'obs').forEach(function (k) { d[k] = contato[k] || ''; });
-    d.uso = finalidade();
-    if (obs != null) d.obs = obs;
+  /* Ponto unico de gravacao na planilha de leads: todo formulario com contato do cliente usa window.flpLead(canal, dados).
+     canal = tipo do formulario (ate 30 letras). dados = nome e email (obrigatorios), empresa, cidade, uf, uso, itens, fone, cnpj, obs.
+     Nao espera resposta: se falhar, o atendimento segue igual. Devolve true quando mandou. */
+  function lead(canal, dados) {
+    if (!PLANILHA || !dados || !dados.nome || !dados.email) return false;
+    var d = { canal: String(canal).slice(0, 30), pagina: dados.pagina || paginaAtual(), itens: (dados.itens || []).slice(0, 60) };
+    ['nome', 'empresa', 'email', 'cidade', 'uf', 'uso', 'fone', 'cnpj', 'obs'].forEach(function (k) { d[k] = dados[k] || ''; });
     try {
       fetch(PLANILHA, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }).catch(function () {});
-    } catch (e) {}
+      return true;
+    } catch (e) { return false; }
   }
+  window.flpLead = lead;
+  function registrar(canal, itens, obs) {
+    var d = { itens: (itens || []).map(function (p) { return { qtd: p.qtd || 1, nome: p.nome, codigo: codigos(p), url: p.url || '' }; }) };
+    TRIAGEM.concat('fone', 'cnpj', 'obs').forEach(function (k) { d[k] = contato[k]; });
+    d.uso = finalidade();
+    if (obs != null) d.obs = obs;
+    lead(canal, d);
+  }
+  /* Tela /contato da Tray: grava no momento em que a propria Tray envia, depois de conferir os campos e o reCAPTCHA. */
+  function contatoDaTray() {
+    var f = document.querySelector('form#form1.formulario-contato'), foi = false;
+    if (!f || !window.jQuery) return;
+    window.jQuery(f).on('submit', function () {
+      if (foi) return;
+      function v(n, tipo) { var i = f.elements[n]; return i && i.value ? window.flpPadrao(i.value, tipo).slice(0, 1000) : ''; }
+      foi = lead('Contato', { nome: v('nome_contato', 'nome'), empresa: v('empresa', 'empresa'), email: v('email_contato', 'email'), fone: v('telefone_contato', 'fone'),
+        obs: [v('assunto', 'texto'), v('mensagem_contato', 'texto')].filter(Boolean).join(' - ') });
+    });
+  }
+
   /* E um botao, sem link: nada abre o WhatsApp antes da janela preenchida.
      pedido() devolve { texto, itens, evento, dados } na hora do clique. Com email: true, a janela envia por e-mail. */
   function botaoEmail(classe, rotulo, pedido) {
@@ -730,7 +749,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       flutuante.appendChild(z);
     }
     document.body.appendChild(flutuante);
-    criarRecado(); criarPainel(); criarTriagem(); montar(); atualizar();
+    criarRecado(); criarPainel(); criarTriagem(); montar(); atualizar(); contatoDaTray();
     var espera;
     new MutationObserver(function () { clearTimeout(espera); espera = setTimeout(montar, 150); }).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('storage', function (e) { if (e.key === CHAVE) { ler(); atualizar(); } });
