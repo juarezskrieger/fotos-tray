@@ -395,6 +395,7 @@ html:not(.fx-busca) .header .search-wrapper{display:none!important}.fx-busca .he
 .fx button.fx-wl{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.fx-ct button.fx-wl{color:#fff;font:600 24px/1.2 Outfit,sans-serif;text-decoration:none}@media(max-width:767px){.fx-ct button.fx-wl{font-size:20px}}
 .fx-orc .fx-f :is(input,textarea){text-transform:uppercase}
 .fx-orc .fx-f:not(.bad) :is(input,select,textarea):not(:focus){border-color:#bccad8!important}
+.fx-orc .fx-f input[type=email]{text-transform:lowercase}
 @keyframes fx-mostra{to{visibility:visible}}
 html:not(.fx-ok) .site-main:has(>.section-slideshow){visibility:hidden;min-height:90vh;animation:fx-mostra 0s linear 5s forwards}
 /* PROPOSTA INSTITUCIONAL fim */
