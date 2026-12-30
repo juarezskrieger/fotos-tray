@@ -131,7 +131,7 @@ orcamento:()=>{const f=(n,l,t,a,x)=>`<label class="fx-f${x||''}"><input id="fq-$
 <form class="fx-form" data-orc novalidate><div class="fx-steps" aria-hidden="true"><i></i></div>
 <fieldset data-step="1"><legend>O que você precisa?</legend><div class="fx-chips">${['Comprar um componente','Reparar um equipamento','Projetar um sistema','Serviço em campo','Outro assunto'].map((o,i)=>`<label><input type="radio" name="tipo" value="${o}"${i?'':' checked'}><span>${o}</span></label>`).join('')}</div><div class="fx-itens" hidden></div><label class="fx-f"><textarea id="fq-msg" name="mensagem" rows="5" placeholder=" " required></textarea><span>Código, modelo ou problema</span></label><button type="button" class="fx-btn" data-next><span>Continuar</span>${AR}</button></fieldset>
 <fieldset data-step="2" hidden><legend>Para onde enviamos a proposta?</legend><div class="fx-duo">${f('nome','Seu nome','text','name')}${f('empresa','Empresa','text','organization')}${f('email','E-mail','email','email')}${f('whats','WhatsApp','tel','tel')}${f('cidade','Cidade','text','address-level2')}<label class="fx-f"><select id="fq-estado" name="estado" autocomplete="address-level1" required><option value="" hidden></option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><span>Estado</span></label></div><label class="fx-ck"><input type="checkbox" name="lgpd" required><span>Li e aceito a <a href="${PRIV}" target="_blank" rel="noopener">Política de Privacidade</a></span></label><div class="fx-btns"><button type="button" class="fx-btn alt" data-back><span>Voltar</span></button><button type="submit" class="fx-btn"><span>Enviar pedido</span>${AR}</button></div></fieldset>
-<div class="fx-ok" data-step="3" hidden tabindex="-1"><svg class="ck" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M18 31l8 8 17-18"/></svg><h2>Pedido pronto</h2><p><b>Rascunho: nada foi enviado.</b> Na versão publicada, o pedido chega ao e-mail da equipe comercial neste momento.</p><pre></pre><button type="button" class="fx-btn alt" data-again><span>Preencher de novo</span></button></div>
+<div class="fx-ok" data-step="3" hidden tabindex="-1"><svg class="ck" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M18 31l8 8 17-18"/></svg><h2>Pedido pronto</h2><p><b>Rascunho: nada foi enviado.</b> Na versão publicada, o pedido chega neste momento ao e-mail da equipe comercial e à planilha de leads.</p><pre></pre><button type="button" class="fx-btn alt" data-again><span>Preencher de novo</span></button></div>
 <p class="fx-err" role="alert"></p></form></div></section>`},
 sac:()=>hero('SAC',['Escolha o assunto para abrir o formulário certo.'],'','',['Contato','contato'])+wrap(linkcards([['Garantia','garantia/'],['Distribuição','distribuicao/'],['Serviço sem peça aplicada','servico-sem-peca-aplicada/'],['Serviço com peças aplicadas','servico-com-pecas-aplicadas/'],['Devoluções','devolucoes/'],['Uso e consumo / Ativo imobilizado','uso-e-consumo-ativo-imobilizado/'],['Industrialização / Comercialização','industrializacao-e-comercializacao/'],['Outros','outros/'],['Reclamações, elogios e sugestões','https://app.pipefy.com/public/form/-_0YPrdR']].map(x=>[x[0],/^http/.test(x[1])?x[1]:SITE+x[1]]))),
 'trabalhe-conosco':()=>{const u=SITE+'contato/trabalhe-conosco/';return hero('Trabalhe conosco',['Você já pensou em trabalhar em uma empresa de automação industrial conectada à Indústria 4.0?','Estamos sempre em busca de novos talentos que tenham desejo de inovar e crescer junto conosco.'],'~2025/11/LES09851-1024x683.jpg',btn('Enviar currículo',u),['Contato','contato'])+wrap('<h2>Vagas abertas</h2>'+linkcards([['Aprendiz, Controladoria',u,'Itajaí/SC'],['Estágio, Comercial',u,'Presencial, Curitiba/PR'],['Estágio, Controladoria',u,'Presencial, Itajaí/SC'],['Assistente de PCP',u,'Presencial, Itajaí/SC']])+'<p class="fx-note">Envie o currículo para <a href="mailto:rh-adm@fluipress.com.br">rh-adm@fluipress.com.br</a> com o título da vaga no assunto.</p>')},
@@ -144,7 +144,7 @@ const seg=s=>{const c=D.P[s[0]].cl;return hero(s[1],[s[3]],s[7],btn('Solicitar o
  +wrap(`<h2>Por onde começar</h2><div class="fx-rel">${s[5].map(k=>`<a class="fx-tile tl${k==='solucoes-unipulse'?' cut':''}" ${H('?ver='+k)}>${im(fot4(k))}<h3>${E(name[k])}</h3></a>`).join('')}</div>`,c.length?'tint':'')
  +(c.length?wrap(`<h2>Clientes do segmento</h2><div class="fx-clg">${c.map(u=>im(u,u.replace(/.*\/|\.jpg/g,''))).join('')}</div>`):'')+cta()};
 hub['Empresa']='empresa';hub['Segmentos']='segmentos';
-X.segmentos=()=>hero('Segmentos',['Cada indústria tem o seu desafio. Veja onde a Fluipress atua e por onde começar.'],'',btn('Solicitar orçamento',ORC))+wrap(`<div class="fx-sgs">${D.SG.map(s=>`<a class="tl" ${H('?ver='+s[0])}>${ic4(s[2])}<b>${s[1]}</b><span>${s[3]}</span></a>`).join('')}</div>`)+cta();
+X.segmentos=()=>hero('Segmentos',['Cada indústria tem o seu desafio. Veja onde a Fluipress atua e por onde começar.'],'',btn('Solicitar orçamento',ORC+'&sobre=Segmentos'))+wrap(`<div class="fx-sgs">${D.SG.map(s=>`<a class="tl" ${H('?ver='+s[0])}>${ic4(s[2])}<b>${s[1]}</b><span>${s[3]}</span></a>`).join('')}</div>`)+cta();
 D.SG.forEach(s=>X[s[0]]=()=>seg(s));
 const LGD=RL;
 BR.splice(0,BR.length,
@@ -244,31 +244,31 @@ ART.forEach(a=>{X[a.k]=()=>{const d=a.d.split('-').reverse().join('/');
  const ini=a.ex.map(t=>`<p>${E(t)}</p>`).join('');if(S[0][0]==='Resumo')S[0][1]=ini+S[0][1];else S.unshift(['Resumo',ini]);
  return hero(a.t,['Por Juarez Sodré Krieger, engenheiro da Fluipress. '+d+'.'],a.og.replace(/^.*uploads\//,'~'),'',['Na Prática','na-pratica']).replace('class="fx-ph','class="fx-art fx-ph')+`<div class="c fx-doc side fx-cod fx-txt"><nav class="fx-idx" aria-label="Nesta página"><b>Nesta página</b>${S.map((x,i)=>`<button type="button" data-go="s${i+1}">${x[0]}</button>`).join('')}</nav><div class="fx-body">${S.map((x,i)=>i?lei4('s'+(i+1),x[0],x[1]):`<section class="fx-s rv" id="s1">${x[1]}</section>`).join('')}<p class="fx-note">Conteúdo elaborado com apoio de ferramentas de IA e revisado tecnicamente pelo autor.</p></div></div>`+cta()}});
 /* segmentos */
-const UPI=UP;const PR={
-bombas:['Bombas hidráulicas','Pistões, engrenagens e palhetas','/hidraulica/bombas-hidraulicas','~2026/12/loja-bombas.webp'],
-motores:['Motores hidráulicos','Pistões e engrenagens','/hidraulica/motores-hidraulicos',RL+'p-motor.webp'],
-valvulas:['Válvulas hidráulicas','Direcionais, de pressão e de vazão','/valvulas-hidraulicas','~2026/12/loja-direcional.webp'],
-prop:['Válvulas proporcionais','Controle fino de vazão, pressão e posição','/valvulas-hidraulicas/valvulas-direcionais-proporcionais',RL+'p-prop.webp'],
-acum:['Acumuladores','Bexiga, membrana e acessórios','/hidraulica/acumuladores',RL+'p-acum.webp'],
-filtros:['Filtros e elementos','Pressão, retorno e respiros Hengst','/hidraulica/filtros-e-elementos-filtrantes','~2019/09/csm_HAD8040_14_neu_d0cd303fbe-1.jpg'],
-unid:['Unidades hidráulicas','Projeto, fabricação e reforma','?ver=sistemas-hidraulicos','~2025/10/14.jpg'],
-servo:['Servomotores','Movimento preciso e sincronizado','/eletronica/servomotores','~2026/09/Movimento-1024x1024.jpg'],
-drive:['Servodrives','Acionamento e controle de eixos','/eletronica/servodrives','~2026/10/Rack-Industrial-Rexroth-ctrlX-DRIVE-1024x1024.png'],
-clp:['CLPs e controladores','Controle e E/S na mesma plataforma','/eletronica/controladores-e-clps','~2026/09/Controle.jpg'],
-ihm:['IHMs e painéis','Operação clara na linha','/eletronica/ihm-e-pc-industrial','~2026/10/interface-1024x1024.jpg'],
-cilp:['Cilindros pneumáticos','ISO 15552, compactos e minicilindros','/pneumatica/cilindros-pneumaticos','~2026/11/Pneumatic-Cylinders-Accessories-1024x651.jpg'],
-valp:['Válvulas pneumáticas','Direcionais e sistemas de válvulas','/pneumatica/valvulas-pneumaticas','~2026/11/Pneumatic-Valves-Valve-Systems-1024x651.jpg'],
-ar:['Preparação de ar','Filtros, reguladores e lubrificadores','/pneumatica/preparacao-de-ar','~2026/11/Air-Preparation-1024x651.jpg'],
-vacuo:['Tecnologia de vácuo','Ventosas e geradores para movimentar','?ver=solucoes-aventics','~2026/11/Vacuum-1024x651.jpg'],
-sol:['Válvulas solenoides','Água, ar, gases e fluidos do processo','/processo/valvula-solenoide','~2026/12/Solenoid_Valves-1024x651.jpg'],
-vapor:['Vapor e água quente','Válvulas solenoides para alta temperatura','/processo/valvula-solenoide/valvulas-vapor-e-agua-quente','~2026/12/Solenoid_Valves-1024x651.jpg'],
-gas:['Corte de combustível','Válvulas para queimadores e caldeiras','/processo/valvula-solenoide/valvulas-gas-combustivel','~2026/12/Shutoff_Valves-1024x651.jpg'],
-pulso:['Válvulas de pulso','Limpeza de filtros de mangas','/processo/valvula-de-pulso','~2026/12/Dust_Collector_Valves-1024x651.jpg'],
-ang:['Assento angular','Fechamento robusto para ciclos altos','/processo/valvulas-de-assento-angular','~2026/12/Seat_Valves-1024x651.jpg'],
-esf:['Válvulas de esfera','Alta pressão, em aço carbono e inox','/gemels','~2024/04/Prancheta-1-3-1024x1024.png'],
-tom:['Tomadores de pressão','Medição e coleta de óleo sem parar','/hydrotechnik','~2025/06/minimess-detail2.jpg'],
-forca:['Medição de força','Células de carga e indicadores Unipulse','?ver=solucoes-unipulse','~2020/02/F377A_-_01.png'],
-pos:['Monitoramento de posição','Confirmação de válvula aberta ou fechada','?ver=solucoes-emerson','~2026/11/Valve_Monitoring-1024x651.jpg']};
+const UPI=UP;const PF='https://raw.githubusercontent.com/juarezskrieger/fotos-tray/45d6a4119f17e91dbc1deae87a35d5592473f82a/site-na-loja/img/c-';const PR={
+bombas:['Bombas hidráulicas','Pistões, engrenagens e palhetas','/hidraulica/bombas-hidraulicas',PF+'bombas.webp'],
+motores:['Motores hidráulicos','Pistões e engrenagens','/hidraulica/motores-hidraulicos',PF+'motores.webp'],
+valvulas:['Válvulas hidráulicas','Direcionais, de pressão e de vazão','/valvulas-hidraulicas',PF+'valvulas.webp'],
+prop:['Válvulas proporcionais','Controle fino de vazão, pressão e posição','/valvulas-hidraulicas/valvulas-direcionais-proporcionais',PF+'prop.webp'],
+acum:['Acumuladores','Bexiga, membrana e acessórios','/hidraulica/acumuladores',PF+'acum.webp'],
+filtros:['Filtros e elementos','Pressão, retorno e respiros Hengst','/hidraulica/filtros-e-elementos-filtrantes',PF+'filtros.webp'],
+unid:['Unidades hidráulicas','Projeto, fabricação e reforma','?ver=sistemas-hidraulicos',PF+'unid.webp'],
+servo:['Servomotores','Movimento preciso e sincronizado','/eletronica/servomotores',PF+'servo.webp'],
+drive:['Servodrives','Acionamento e controle de eixos','/eletronica/servodrives',PF+'drive.webp'],
+clp:['CLPs e controladores','Controle e E/S na mesma plataforma','/eletronica/controladores-e-clps',PF+'clp.webp'],
+ihm:['IHMs e painéis','Operação clara na linha','/eletronica/ihm-e-pc-industrial',PF+'ihm.webp'],
+cilp:['Cilindros pneumáticos','ISO 15552, compactos e minicilindros','/pneumatica/cilindros-pneumaticos',PF+'cilp.webp'],
+valp:['Válvulas pneumáticas','Direcionais e sistemas de válvulas','/pneumatica/valvulas-pneumaticas',PF+'valp.webp'],
+ar:['Preparação de ar','Filtros, reguladores e lubrificadores','/pneumatica/preparacao-de-ar',PF+'ar.webp'],
+vacuo:['Tecnologia de vácuo','Ventosas e geradores para movimentar','?ver=solucoes-aventics',PF+'vacuo.webp'],
+sol:['Válvulas solenoides','Água, ar, gases e fluidos do processo','/processo/valvula-solenoide',PF+'sol.webp'],
+vapor:['Vapor e água quente','Válvulas solenoides para alta temperatura','/processo/valvula-solenoide/valvulas-vapor-e-agua-quente',PF+'vapor.webp'],
+gas:['Corte de combustível','Válvulas para queimadores e caldeiras','/processo/valvula-solenoide/valvulas-gas-combustivel',PF+'gas.webp'],
+pulso:['Válvulas de pulso','Limpeza de filtros de mangas','/processo/valvula-de-pulso',PF+'pulso.webp'],
+ang:['Assento angular','Fechamento robusto para ciclos altos','/processo/valvulas-de-assento-angular',PF+'ang.webp'],
+esf:['Válvulas de esfera','Alta pressão, em aço carbono e inox','/gemels',PF+'esf.webp'],
+tom:['Tomadores de pressão','Medição e coleta de óleo sem parar','/hydrotechnik',PF+'tom.webp'],
+forca:['Medição de força','Células de carga e indicadores Unipulse','?ver=solucoes-unipulse',PF+'forca.webp'],
+pos:['Monitoramento de posição','Confirmação de válvula aberta ou fechada','?ver=solucoes-emerson',PF+'pos.webp']};
 const a6=(t,k)=>`<a href="/?ver=${k}">${t}</a>`;
 const S6={
 'papel-e-celulose':{p:'Na fábrica de papel, a máquina trabalha dia e noite e uma parada custa caro. A hidráulica ajusta a força das prensas e a posição dos rolos, e o resultado aparece na folha: umidade, espessura e tensão uniformes.',
@@ -754,7 +754,7 @@ X[s[0]]=()=>hero(s[1],[z.l],s[7],btn('Solicitar orçamento',ORC+'&sobre='+encode
 +wrap(`<h2 id="etapas">${z.et}</h2><p class="fx-s7s">O que acontece em cada etapa e onde entram os nossos componentes.</p><div class="fx-s7e">${z.e.map((x,i)=>`<article><div class="q"><i>${i+1}</i><h3>${x[0]}</h3><p>${x[1]}</p></div><ul>${x[2].map(y=>`<li><span class="t${y[0]}">${TEC[y[0]][0]}</span><p>${y[1]}</p>${l7(y[2]+AR,y[3])}</li>`).join('')}</ul></article>`).join('')}</div>`)
 +wrap(`<h2 id="falhas">O que costuma parar a fábrica</h2><div class="fx-sin">${z.s.map(r=>`<div><h3>${r[0]}</h3><p><b>Causa comum</b>${r[1]}.</p><p><b>O que fazer</b>${r[2]}.</p></div>`).join('')}</div>`,'tint')
 +wrap(`<h2 id="escolha">Como escolher para este ambiente</h2><div class="fx-apl">${z.q.map(a=>`<div><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('')}</div>`)
-+wrap(`<h2 id="produtos">Produtos para este segmento</h2>${card4(z.pr.map(k=>PR[k]))}`,'fx-p6')
++wrap(`<h2 id="produtos">Produtos para este segmento</h2>${card4(z.pr.map(k=>PR[k]))}<p class="fx-fi">Fotos ilustrativas.</p>`,'fx-p6')
 +wrap(`<h2>Serviços na oficina e na sua planta</h2><div class="fx-rel r4">${z.sv.map(k=>`<a class="fx-tile tl" ${H('?ver='+k)}>${im(fot4(k))}<h3>${E(name[k])}</h3></a>`).join('')}</div>`)
 +(z.a?wrap(`<h2>Na Prática</h2>${linkcards(z.a.map(k=>{const a=ART.find(x=>x.k===k);return[a.t,'?ver='+k,a.a?'Artigo técnico':'Projeto entregue']}))}`):'')
 +`<section class="fx-sec deep fx-env"><div class="c"><div><h2>Para um orçamento mais rápido</h2><p>Envie o que você tiver. A equipe completa com você.</p>${btn('Solicitar orçamento',ORC+'&sobre='+encodeURIComponent('Segmento '+s[1]))}</div><ul>${ENVI.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`});
