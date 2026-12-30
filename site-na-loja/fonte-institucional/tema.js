@@ -100,13 +100,14 @@ function tablet(){var D=document.documentElement,b=document.querySelector('.head
 function car(r){var s=$('.sl',r),d=$('.dt button',r),i=0,p=calm,hv=false,ps=r.querySelector('[data-p]');
  function go(n){n=(n+s.length)%s.length;if(n===i)return;s.forEach(function(e,k){e.classList.toggle('on',k===n);e.inert=k!==n});d.forEach(function(e,k){e.classList.toggle('on',k===n)});i=n;r.dispatchEvent(new Event('fx-go'))}
  function st(){r.classList.toggle('pa',p||hv);ps.classList.toggle('on',p);ps.setAttribute('aria-label',p?'Continuar':'Pausar')}
+ r.addEventListener('fx-prox',function(){go(i+1)});
  r.addEventListener('animationend',function(e){if(e.animationName==='fx-dot')go(i+1)});
  r.addEventListener('click',function(e){var b=e.target.closest('.ct button');if(!b)return;if('p'in b.dataset){p=!p;st()}else if(b.dataset.c)go(i+ +b.dataset.c);else go(+b.dataset.i)});
  r.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){hv=true;st()}});r.addEventListener('focusout',function(){hv=false;st()});
  var x=null;r.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});r.addEventListener('touchend',function(e){if(x!==null){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>50)go(i+(m<0?1:-1))}x=null},{passive:true});st()}
 /* service: lista e foto */
 function servicos(r){var a=$('li a',r),m=$('.m img',r),i=0,t=null,ve=false,ps=false,ul=r.querySelector('ul');
- function vai(k){i=k;a.forEach(function(e,x){e.classList.toggle('on',x===k)});m.forEach(function(e,x){if(x===k||x===(k+1)%m.length)e.loading='eager';e.classList.toggle('on',x===k)})}
+ function vai(k){i=k;a.forEach(function(e,x){e.classList.toggle('on',x===k)});m.forEach(function(e,x){if(x===k||x===(k+1)%m.length)e.loading='eager';e.classList.toggle('on',x===k)});var q=r.querySelector('.sn b');if(q)q.textContent=k+1}
  function anda(){clearInterval(t);t=null;if(ve&&!ps&&!calm)t=setInterval(function(){if(!r.isConnected){clearInterval(t);return}vai((i+1)%a.length)},3200)}
  a.forEach(function(e,k){e.addEventListener('pointerenter',function(v){if(v.pointerType==='mouse')vai(k)});e.addEventListener('focus',function(){vai(k)})});
  $('.sn button',r).forEach(function(b){b.onclick=function(){vai((i+ +b.dataset.s+a.length)%a.length);anda()}});
@@ -115,29 +116,40 @@ function servicos(r){var a=$('li a',r),m=$('.m img',r),i=0,t=null,ve=false,ps=fa
  ul.addEventListener('focusin',function(){ps=true;anda()});ul.addEventListener('focusout',function(){ps=false;anda()});
  if(window.IntersectionObserver)new IntersectionObserver(function(v){ve=v[0].isIntersecting;anda()},{threshold:.3}).observe(r)}
 /* video do primeiro banner: so no computador, sem som, trecho em repeticao; a foto fica por baixo */
-function video(h){var a=h.dataset.vid.split(','),Y='https://www.youtube-nocookie.com',car=h.closest('.fx-car'),sl=h.closest('.sl'),f,run=false,t0=0,ok=false,nt=0,cn=navigator.connection;
+function video(h){var a=h.dataset.vid.split(','),A=+a[1],F=+a[2],Y='https://www.youtube-nocookie.com',car=h.closest('.fx-car'),sl=h.closest('.sl'),bar=car.querySelector('.dt button i'),cn=navigator.connection,
+ f,ok=false,run=false,t0=0,nt=0,ns=0,ini=false,vis=false,c0=A,uc=0,ut=0,lim=0,morto=false,sai;
  if(calm||innerWidth<=1000||cn&&cn.saveData)return;
- function cmd(n,g){f.contentWindow.postMessage(JSON.stringify({event:'command',func:n,args:g||[]}),Y)}
- function vale(){return sl.classList.contains('on')&&!car.querySelector('[data-p]').classList.contains('on')&&car.getBoundingClientRect().bottom>0&&!document.hidden}
- /* a barra de tempo so anda quando o video aparece, e dura ate o fim do trecho; sem video em 7 s, segue o tempo normal */
- var bar=car.querySelector('.dt button i'),pt=false,tm;
- function solta(s){pt=false;clearTimeout(tm);bar.style.animationDuration=s?s.toFixed(2)+'s':'';car.classList.remove('ev')}
- function segura(){pt=true;car.classList.add('ev');clearTimeout(tm);tm=setTimeout(function(){if(pt){solta(0);car.classList.add('sv')}},7000)}
- function visto(c){if(!pt&&!car.classList.contains('sv'))return;car.classList.remove('sv');car.classList.add('ev');void bar.offsetWidth;solta(Math.max(3,+a[2]-.35-c))}
- car.addEventListener('fx-go',function(){h.classList.remove('v');car.classList.remove('pv');if(sl.classList.contains('on')){segura();if(f){cmd('seekTo',[+a[1],true]);cmd('playVideo');t0=Date.now()}}else{pt=false;clearTimeout(tm);car.classList.remove('ev');if(f)cmd('pauseVideo')}});
- segura();
+ [Y,'https://i.ytimg.com','https://www.youtube.com'].forEach(function(u){var l=el('link');l.rel='preconnect';l.href=u;document.head.appendChild(l)});
+ function cmd(n,g){if(f)f.contentWindow.postMessage(JSON.stringify({event:'command',func:n,args:g||[]}),Y)}
+ function on(){return sl.classList.contains('on')}
+ function livre(){return!car.classList.contains('pa')&&car.getBoundingClientRect().bottom>0&&!document.hidden}
+ function prox(){car.dispatchEvent(new Event('fx-prox'))}
+ /* quem manda no tempo deste banner e o proprio video: a barra segue a posicao dele e a troca so acontece no fim do trecho.
+    Espera ate 10 s pelo video (7 s dos outros + 3 s); se ele travar por 8 s no meio, passa adiante */
+ function entra(){clearTimeout(sai);ini=vis=false;h.classList.remove('v');car.classList.remove('vd');
+  if(morto){bar.style.animationDuration='10s';return}
+  car.classList.add('ev');lim=Date.now()+(f?10000:20000);t0=Date.now();cmd('seekTo',[A,true]);cmd('playVideo')}
+ function deixa(){vis=false;car.classList.remove('vd','ev');clearTimeout(sai);sai=setTimeout(function(){h.classList.remove('v');cmd('pauseVideo');cmd('seekTo',[A,true])},800)}
+ car.addEventListener('fx-go',function(){on()?entra():deixa()});entra();
+ function tempo(c){if(!on()||morto)return;
+  if(!ini){if(c<A-2||c>A+3)return;ini=true;uc=c;ut=Date.now()}
+  if(c>uc+.01)ut=Date.now();uc=c;
+  if(vis){car.style.setProperty('--vp',Math.min(1,(c-c0)/(F-.35-c0)).toFixed(4));if(c>=F-.35)prox()}
+  else if(run&&Date.now()-t0>1300&&c>A+.9){vis=true;c0=c;ut=Date.now();car.style.setProperty('--vp',0);h.classList.add('v');car.classList.remove('ev');car.classList.add('vd')}}
+ var tk=setInterval(function(){if(!car.isConnected){clearInterval(tk);return}if(!on())return;var n=Date.now();
+  if(!livre()){lim+=250;ut+=250;return}
+  if(vis){if(n-ut>8000)prox()}else if(!morto&&n>lim+(run?4000:0)){if(!ok)morto=true;prox()}},250);
  function mede(){h.style.setProperty('--ve',Math.max(h.clientWidth/1280,h.clientHeight/720)*1.22)}
  mede();addEventListener('resize',mede);
  function inicia(){f=el('iframe');f.title='';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.allow='autoplay';f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src=Y+'/embed/'+a[0]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start='+Math.floor(a[1])+'&origin='+encodeURIComponent(location.origin);
-  function ouve(){f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),Y)}f.onload=ouve;h.appendChild(f);
-  addEventListener('message',function(e){if(e.origin!==Y||e.source!==f.contentWindow)return;ok=true;var d;try{d=JSON.parse(e.data)}catch(x){return}var n=d.info;if(!n)return;
-   if('playerState'in n){var ag=n.playerState===1;if(ag&&!run)t0=Date.now();run=ag;car.classList.toggle('pv',!ag&&h.classList.contains('v')&&sl.classList.contains('on'))}var c=n.currentTime;if(c===undefined)return;
-   if(!sl.classList.contains('on'))return;if(c>=+a[2]-.3)h.classList.remove('v');else if(run&&Date.now()-t0>1300&&c>+a[1]+.9&&!h.classList.contains('v')){h.classList.add('v');visto(c)}
-   if(c>=+a[2])cmd('seekTo',[+a[1],true])});
-  setInterval(function(){if(!ok){nt++;if(nt%8===0&&nt<25)f.src=f.src;else if(nt<30&&nt%8>1)ouve();return}var q=vale();if(!q&&!sl.classList.contains('on'))h.classList.remove('v');if(q!==run)cmd(q?'playVideo':'pauseVideo')},700)}
+  f.src=Y+'/embed/'+a[0]+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&start='+Math.floor(A)+'&origin='+encodeURIComponent(location.origin);
+  function ouve(){f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),Y)}f.onload=ouve;h.appendChild(f);lim=Date.now()+10000;
+  addEventListener('message',function(e){if(e.origin!==Y||e.source!==f.contentWindow)return;ok=true;morto=false;var d;try{d=JSON.parse(e.data)}catch(x){return}var n=d.info;if(!n)return;
+   if('playerState'in n){var ag=n.playerState===1;if(ag&&!run)t0=Date.now();run=ag}if(n.currentTime!==undefined)tempo(n.currentTime)});
+  setInterval(function(){if(!ok){nt++;if(nt%8===0&&nt<25)f.src=f.src;else if(nt<30&&nt%8>1)ouve();return}
+   var q=on()&&livre();if(q&&!ini&&++ns%4===0)cmd('seekTo',[A,true]);if(q!==run&&(on()||run&&!h.classList.contains('v')))cmd(q?'playVideo':'pauseVideo')},700)}
  /* so depois de a pagina inteira ter carregado */
- function espera(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(inicia)},1500)}
+ function espera(){setTimeout(inicia,300)}
  if(document.readyState==='complete')espera();else addEventListener('load',espera,{once:true})}
 /* carrinho e conta */
 function gavetas(){var c=document.querySelector('#sidecart');
