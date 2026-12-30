@@ -705,6 +705,15 @@ a.fx-card.lk{color:inherit;text-decoration:none}.fx-card.lk h3{color:var(--fx-d)
 .fx-p6 .fx-cards{grid-template-columns:repeat(4,1fr)}.fx-env .c{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}.fx-env h2{margin-bottom:10px}.fx-env p{font-size:18px;margin:0 0 22px}.fx-env ul{margin:0;padding:0;list-style:none}.fx-env li{padding:15px 0 15px 36px;border-bottom:1px solid #ffffff2e;font-size:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fe3ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") no-repeat 0 50%/22px}
 @media(max-width:1000px){.fx-irm{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;margin:0 -20px 30px;padding:10px 20px;background:#fff;scrollbar-width:none}.fx-irm b{display:none}.fx-irm a{flex:none;padding:10px 16px;border:0;border-radius:40px;background:var(--fx-t)}.fx-irm a[aria-current]{background:var(--fx-b);color:#fff}.fx-cv,.fx-body.fx-ouv,.fx-caso{grid-template-columns:minmax(0,1fr)}.fx-p6 .fx-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:767px){.fx-sin>div{grid-template-columns:1fr;gap:10px}.fx-env .c,.fx-prz{grid-template-columns:1fr}.fx-nfd dl{grid-template-columns:1fr 1fr}.fx-nfd dl>div:first-child{grid-column:1/-1}.fx-p6 .fx-cards{gap:14px}.fx-p6 .fx-card h3{font-size:18px}.fx-p6 .fx-card p{font-size:15px}.fx-txt .fx-tab{min-width:620px}}
+
+/* clientes por segmento */
+.fx-clg{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.fx-clg>span{display:grid;place-items:center;aspect-ratio:9/5;padding:22px 28px;border-radius:16px;background:#fff;overflow:hidden}.fx-clg>span.e{background:#0b2340}.fx-clg>span img{width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:contain}.fx-clg>span.j{padding:0}.fx-clg>span.j img{transform:scale(1.05)}
+.fx-mq img.j{transform:scale(1.7)}
+.fx-vg .fx-btn{margin-top:16px}
+@media(min-width:1200px){.fx-sgs{grid-template-columns:repeat(5,1fr)}.fx-sgs a{padding:24px 20px}}
+@media(min-width:641px) and (max-width:1199px){.fx-sgs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.fx-clg{grid-template-columns:1fr 1fr;gap:10px}.fx-clg>span{padding:16px 18px}}
+.fx-drop>div:has(>a:nth-child(13)){display:grid;grid-template-rows:repeat(8,auto);grid-auto-flow:column;column-gap:14px}
 @keyframes fx-mostra{to{visibility:visible}}
 html:not(.fx-ok) .site-main:has(>.section-slideshow){visibility:hidden;min-height:90vh;animation:fx-mostra 0s linear 5s forwards}
 /* PROPOSTA INSTITUCIONAL fim */
