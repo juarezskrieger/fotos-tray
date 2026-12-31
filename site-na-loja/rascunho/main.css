@@ -259,6 +259,15 @@ html .cart-sidebar .botao-commerce{background:#0a4fc0!important;border-color:#0a
 .fbusca-form .suggestion{display:none!important}.fbusca-form.fbusca-tray .suggestion:has(.suggestion-product){display:block!important}
 @media(max-width:767.9px){.header:has(.fbusca-lista:not([hidden])){position:relative;z-index:60}}
 
+/* FILTROS RECOLHIDOS FLUIPRESS inicio (para desfazer, apague ate "FILTROS RECOLHIDOS FLUIPRESS fim") */
+html:not(.flp-fr) .smart-filter :is(.filter-block-properties,.filter-block-prices) .filter-list,.smart-filter .filter-title.closed+.filter-list{display:none}
+.smart-filter .filter-block:has(>.filter-title.closed),html:not(.flp-fr) .smart-filter :is(.filter-block-properties,.filter-block-prices){margin-bottom:0;padding-bottom:0}
+.smart-filter .filter-title:hover{color:var(--color_base)}
+.smart-filter .filter-title:focus-visible{outline:2px solid var(--color_base);outline-offset:2px;border-radius:6px}
+.smart-filter .filter-button{position:sticky;bottom:12px;z-index:3;margin-top:16px;box-shadow:0 0 0 8px var(--flp-ff,#fff),0 12px 0 8px var(--flp-ff,#fff)}
+@media(min-width:768px){.fx-on .smart-filter,body:has(.fx-inst) .smart-filter{--flp-ff:#edf5f9}}
+@media(max-width:767px){.smart-filter .filter-title{min-height:48px}.catalog-cols .sidebar-category .smart-filter .filters{overflow:visible}}
+/* FILTROS RECOLHIDOS FLUIPRESS fim */
 /* PROPOSTA INSTITUCIONAL inicio - um so visual para site e loja; para desfazer, apague ate "PROPOSTA INSTITUCIONAL fim" */
 :root{--fx-d:#0b2340;--fx-b:#0a6d9b;--fx-l:#0b7cab;--fx-c:#6fe3ff;--fx-k:#0c1a2e;--fx-t:#edf5f9;--fx-e:cubic-bezier(.2,.8,.2,1)}
 /* cores da loja: azul do logotipo vira o azul-petroleo do site */
