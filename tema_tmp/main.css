@@ -258,3 +258,30 @@ html .cart-sidebar .botao-commerce{background:#0a4fc0!important;border-color:#0a
 /* BUSCA AJUSTE 29-12 */
 .fbusca-form .suggestion{display:none!important}.fbusca-form.fbusca-tray .suggestion:has(.suggestion-product){display:block!important}
 @media(max-width:767.9px){.header:has(.fbusca-lista:not([hidden])){position:relative;z-index:60}}
+/* AVISO DE COOKIES FLUIPRESS */
+.flp-ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;max-width:760px;margin:0 auto;padding:18px 20px;background:#fff;color:#232323;border:1px solid #d5dde2;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);font:400 14px/1.5 var(--font_family,sans-serif);display:flex;gap:18px;align-items:center}
+.flp-ck p{margin:0;flex:1}.flp-ck b{display:block;font-size:16px;color:#0f3d5c;margin-bottom:2px}.flp-ck a{text-decoration:underline;color:#0a6d9b}
+.flp-ck div{display:flex;gap:10px;flex:none}
+.flp-ck button{min-width:104px;height:44px;border-radius:50px;border:2px solid #0a6d9b;background:#fff;color:#0a6d9b;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.flp-ck button:hover,.flp-ck button:focus-visible{background:#0a6d9b;color:#fff}
+.flp-ck-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0;display:block;margin:0 auto}
+@media(max-width:767px){.flp-ck{left:10px;right:10px;bottom:10px;padding:14px;flex-direction:column;align-items:stretch;gap:12px}.flp-ck button{flex:1}}
+.flp-com-ck body{padding-bottom:var(--flp-ck)}.flp-com-ck .flp-flut{bottom:calc(var(--flp-ck) + 16px)}
+/* FIM AVISO DE COOKIES */
+/* FILTROS RECOLHIDOS FLUIPRESS inicio (para desfazer, apague ate "FILTROS RECOLHIDOS FLUIPRESS fim") */
+html:not(.flp-fr) .smart-filter :is(.filter-block-properties,.filter-block-prices) .filter-list,.smart-filter .filter-title.closed+.filter-list{display:none}
+.smart-filter .filter-block:has(>.filter-title.closed),html:not(.flp-fr) .smart-filter :is(.filter-block-properties,.filter-block-prices){margin-bottom:0;padding-bottom:0}
+.smart-filter .filter-title:hover{color:var(--color_base)}
+.smart-filter .filter-title:focus-visible{outline:2px solid var(--color_base);outline-offset:2px;border-radius:6px}
+.smart-filter .filter-button{position:sticky;bottom:12px;z-index:3;margin-top:16px;box-shadow:0 0 0 8px #fff,0 12px 0 8px #fff}
+@media(min-width:768px){.flp-com-ck .smart-filter .filter-button{bottom:calc(var(--flp-ck) + 20px)}}
+@media(max-width:767px){.smart-filter .filter-title{min-height:48px}.catalog-cols .sidebar-category .smart-filter .filters{overflow:visible}}
+/* FILTROS RECOLHIDOS FLUIPRESS fim */
+
+/* ESPACO COMPRAR E COTACAO inicio (31/12): no computador e no tablet, 10px entre os dois botoes e a mesma largura */
+@media(min-width:768px){
+.product:has(>.flp-add) .actions{padding:0 20px!important;height:auto!important}
+.product:has(>.flp-add) .product-button{width:100%!important;max-width:none!important;margin:0!important}
+.product>.flp-add{width:calc(100% - 40px)!important;max-width:none!important;margin:10px auto 16px!important}
+}
+/* ESPACO COMPRAR E COTACAO fim */
